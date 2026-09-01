@@ -176,3 +176,5 @@ html[dir="rtl"] .prose h2{letter-spacing:0}
 /* language switch pill */
 .langswitch{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-wash);border:1px solid var(--accent-mid);border-radius:20px;padding:5px 15px;margin:12px 0 4px}
 .langswitch:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 20%,var(--surface))}
+
+html[dir="rtl"] .q-opt{text-align:right}

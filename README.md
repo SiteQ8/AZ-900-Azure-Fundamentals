@@ -18,6 +18,7 @@ A complete, free study resource for the **AZ-900** exam, built for a training by
 - **Printable one page PDF handout**: [AZ-900-Quick-Reference.pdf](AZ-900-Quick-Reference.pdf), a dense quick reference for the room.
 - **Arabic study notes** for the three domains, the cheat sheet, the labs, and the exam strategy, with a language switch on each page.
 - **Arabic printable PDF handout**: [AZ-900-Quick-Reference-AR.pdf](AZ-900-Quick-Reference-AR.pdf).
+- **Arabic practice quiz**, 25 interactive questions with Arabic explanations.
 
 ## Exam facts
 

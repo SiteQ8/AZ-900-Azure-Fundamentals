@@ -209,13 +209,15 @@
   if (quizEl) {
     var data = [];
     try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var I18N = { letters: ["A", "B", "C", "D", "E", "F"], prog: "Question {i} of {n}", ok: "Correct.", no: "Not quite.", next: "Next question", res: "See your result", pass: "That is a passing score. You are ready, keep it up.", fail: "Below the 70 percent pass mark, review the notes and try again.", retry: "Try again" };
+    try { var i18nEl = d.getElementById("quiz-i18n"); if (i18nEl) { var ov = JSON.parse(i18nEl.textContent); for (var k in ov) I18N[k] = ov[k]; } } catch (e) {}
     var i = 0, score = 0, answered = false;
     var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
       opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
       next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
       bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
       progwrap = d.getElementById("q-progwrap");
-    var letters = ["A", "B", "C", "D", "E", "F"];
+    var letters = I18N.letters;
     function render() {
       answered = false;
       var it = data[i];
@@ -230,7 +232,7 @@
       });
       fb.style.display = "none"; fb.className = "q-fb";
       next.style.display = "none";
-      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      pv.textContent = I18N.prog.replace("{i}", i + 1).replace("{n}", data.length);
       if (bar) bar.style.width = (i / data.length * 100) + "%";
     }
     function choose(idx, btn) {
@@ -246,9 +248,9 @@
       if (!correct) btn.classList.add("wrong");
       fb.style.display = "block";
       fb.className = "q-fb " + (correct ? "ok" : "no");
-      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      fb.innerHTML = "<b>" + (correct ? I18N.ok : I18N.no) + "</b> " + it.why;
       next.style.display = "inline-flex";
-      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      next.textContent = (i < data.length - 1) ? I18N.next : I18N.res;
       if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
     }
     function showResult() {
@@ -256,12 +258,12 @@
       result.style.display = "block";
       var pct = Math.round(score / data.length * 100);
       var pass = pct >= 70;
-      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      var msg = pass ? I18N.pass : I18N.fail;
       result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
         + '<div class="q-score">' + score + " / " + data.length + '</div>'
         + '<div class="q-pct">' + pct + '%</div>'
         + '<p class="q-final">' + msg + "</p>"
-        + '<button class="q-retry">Try again</button>';
+        + '<button class="q-retry">' + I18N.retry + "</button>";
       if (pass) confetti();
       result.querySelector(".q-retry").addEventListener("click", function () {
         i = 0; score = 0; result.style.display = "none"; card.style.display = "";

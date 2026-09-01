@@ -72,6 +72,7 @@ AR = {
     "cheat-sheet": ("المرجع السريع", "مراجعة سريعة من صفحة واحدة تغطي كل النطاقات، اقرأها صباح الاختبار."),
     "labs": ("المختبرات العملية", "سبعة تمارين قصيرة في الحساب المجاني تجعل المفاهيم ملموسة، مع تنظيف في النهاية كي لا تُحاسب."),
     "exam-strategy": ("استراتيجية يوم الاختبار", "كيف تقرأ الأسئلة وتدير الدقائق الخمس والأربعين وتتجنب الفخاخ الشائعة، وماذا تفعل قبل الموعد وبعده."),
+    "quiz": ("اختبار تدريبي بالعربية", "25 سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، مع شرح لكل إجابة ونتيجة في النهاية."),
 }
 
 CHROME = ('<div class="progress" id="progress"></div>\n'
@@ -154,8 +155,8 @@ def build_page(page):
         fh.write(out)
 
 
-def parse_quiz():
-    text = open(os.path.join(HERE, "content", "quiz.md"), encoding="utf-8").read()
+def parse_quiz(relpath="quiz.md"):
+    text = open(os.path.join(HERE, "content", relpath), encoding="utf-8").read()
     questions = []
     cur = None
     for line in text.splitlines():
@@ -177,6 +178,7 @@ def build_quiz(page):
     out += nav("../", [("Home", "../"), ("Cheat sheet", "cheat-sheet.html"), ("Resources", "resources.html")])
     out += '<main class="wrap prose quiz-page" style="--cat:#e11d48">\n'
     out += '<div class="phead"><span class="pico">\U0001F3AF</span><h1>Practice Quiz</h1></div>\n'
+    out += '<a class="langswitch" href="ar/quiz.html">العربية</a>\n'
     out += ('<p class="quiz-intro">' + str(len(data)) + ' exam style questions across the three domains. '
             'Pick an answer to see whether it is right and why, then move to the next. '
             'Aim for 70 percent or more, the exam pass mark.</p>\n')
@@ -206,6 +208,36 @@ def build_ar_page(slug):
     out += page_footer("../../", "العودة إلى كل الأقسام", "&rarr;")
     out += "</main>\n" + site_footer() + "</body></html>\n"
     with open(os.path.join(HERE, "content", "ar", slug + ".html"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+
+
+def build_ar_quiz():
+    data = parse_quiz("ar/quiz.md")
+    ar_title, ar_desc = AR["quiz"]
+    i18n = {"letters": ["\u0623", "\u0628", "\u062c", "\u062f", "\u0647\u0640", "\u0648"],
+            "prog": "السؤال {i} من {n}", "ok": "إجابة صحيحة.", "no": "ليست صحيحة.",
+            "next": "السؤال التالي", "res": "شاهد نتيجتك",
+            "pass": "هذه درجة نجاح، أنت جاهز فواصل على هذا المستوى.",
+            "fail": "أقل من حد النجاح 70 بالمئة، راجع الملاحظات وحاول مجددًا.",
+            "retry": "أعد المحاولة"}
+    out = head(ar_title + " | " + COURSE, ar_desc, "../../style.css", rtl=True)
+    out += nav("../../", [("الرئيسية", "../../"), ("الملاحظات", "01-cloud-concepts.html")])
+    out += '<main class="wrap prose quiz-page" style="--cat:#e11d48">\n'
+    out += '<div class="phead"><span class="pico">\U0001F3AF</span><h1>' + esc(ar_title) + "</h1></div>\n"
+    out += '<a class="langswitch" href="../quiz.html">English</a>\n'
+    out += '<p class="quiz-intro">' + str(len(data)) + ' سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، اختر إجابة لترى صحتها وسببها ثم انتقل إلى التالي، واستهدف 70 بالمئة فأكثر وهو حد النجاح.</p>\n'
+    out += '<div id="quiz">\n'
+    out += '<div id="q-progwrap"><div class="q-progbar"><span id="q-bar"></span></div><span id="q-prog"></span></div>\n'
+    out += '<div id="q-card" class="q-card"><div id="q-text" class="q-text"></div>'
+    out += '<div id="q-opts" class="q-opts"></div>'
+    out += '<div id="q-fb" class="q-fb"></div>'
+    out += '<button id="q-next" class="q-next"></button></div>\n'
+    out += '<div id="q-result" class="q-result"></div>\n'
+    out += '<script id="quiz-i18n" type="application/json">' + json.dumps(i18n, ensure_ascii=False) + "</script>\n"
+    out += '<script id="quiz-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+    out += page_footer("../../", "العودة إلى كل الأقسام", "&rarr;")
+    out += "</main>\n" + site_footer() + "</body></html>\n"
+    with open(os.path.join(HERE, "content", "ar", "quiz.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
 
 
@@ -284,7 +316,10 @@ def build():
         else:
             build_page(p)
     for slug in AR:
-        build_ar_page(slug)
+        if slug == "quiz":
+            build_ar_quiz()
+        else:
+            build_ar_page(slug)
     build_index()
     print("built index.html and", len(PAGES), "pages,", len(parse_quiz()), "quiz questions")
 
