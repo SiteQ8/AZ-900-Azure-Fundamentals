@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Practice Quiz | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="Twenty five exam style questions across the three domains, with an explanation for every answer and a score at the end.">
+<meta property="og:title" content="Practice Quiz | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="Twenty five exam style questions across the three domains, with an explanation for every answer and a score at the end.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../">Home</a><a href="cheat-sheet.html">Cheat sheet</a><a href="resources.html">Resources</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose quiz-page" style="--cat:#e11d48">
+<div class="phead"><span class="pico">🎯</span><h1>Practice Quiz</h1></div>
+<p class="quiz-intro">25 exam style questions across the three domains. Pick an answer to see whether it is right and why, then move to the next. Aim for 70 percent or more, the exam pass mark.</p>
+<div id="quiz">
+<div id="q-progwrap"><div class="q-progbar"><span id="q-bar"></span></div><span id="q-prog"></span></div>
+<div id="q-card" class="q-card"><div id="q-text" class="q-text"></div><div id="q-opts" class="q-opts"></div><div id="q-fb" class="q-fb"></div><button id="q-next" class="q-next"></button></div>
+<div id="q-result" class="q-result"></div>
+<script id="quiz-data" type="application/json">[{"q": "Which cloud service type gives you the most control over the operating system?", "opts": [{"t": "Infrastructure as a Service (IaaS)", "c": true}, {"t": "Platform as a Service (PaaS)", "c": false}, {"t": "Software as a Service (SaaS)", "c": false}, {"t": "Function as a Service", "c": false}], "why": "IaaS rents you the raw infrastructure and you manage the OS and everything above it, so it gives the most control."}, {"q": "In the shared responsibility model, which item is always your responsibility, in every service type?", "opts": [{"t": "The physical datacenter", "c": false}, {"t": "The physical network", "c": false}, {"t": "Your data, accounts, and identities", "c": true}, {"t": "The physical hosts", "c": false}], "why": "You always own your data, accounts, identities, and devices, no matter the service type. The provider always owns the physical layer."}, {"q": "A company wants a bigger virtual machine to handle more load. What is this an example of?", "opts": [{"t": "Scaling up (vertical scaling)", "c": true}, {"t": "Scaling out (horizontal scaling)", "c": false}, {"t": "Load balancing", "c": false}, {"t": "Geo replication", "c": false}], "why": "Adding more power to one machine is scaling up, or vertical scaling. Adding more machines is scaling out."}, {"q": "Which cost type describes an upfront purchase of physical servers?", "opts": [{"t": "Capital expenditure (CapEx)", "c": true}, {"t": "Operational expenditure (OpEx)", "c": false}, {"t": "Consumption based cost", "c": false}, {"t": "Reserved cost", "c": false}], "why": "A large upfront purchase of physical assets is CapEx. The cloud shifts spending to OpEx, paid as you use."}, {"q": "Which deployment model combines a private datacenter with the public cloud?", "opts": [{"t": "Public cloud", "c": false}, {"t": "Private cloud", "c": false}, {"t": "Hybrid cloud", "c": true}, {"t": "Community cloud", "c": false}], "why": "Hybrid cloud combines public and private so workloads can run in either and move between them."}, {"q": "What is the correct order of the Azure management hierarchy, from top to bottom?", "opts": [{"t": "Management group, subscription, resource group, resource", "c": true}, {"t": "Subscription, management group, resource, resource group", "c": false}, {"t": "Resource group, subscription, management group, resource", "c": false}, {"t": "Resource, resource group, subscription, management group", "c": false}], "why": "Management groups contain subscriptions, which contain resource groups, which contain resources."}, {"q": "What protects an application from a single datacenter failure within one region?", "opts": [{"t": "Region pairs", "c": false}, {"t": "Availability zones", "c": true}, {"t": "Resource groups", "c": false}, {"t": "Management groups", "c": false}], "why": "Availability zones are physically separate datacenters inside a region, so spreading across them survives a datacenter failure."}, {"q": "Which service should you use to run a web application without managing servers?", "opts": [{"t": "Azure Virtual Machines", "c": false}, {"t": "Azure App Service", "c": true}, {"t": "Azure Container Instances", "c": false}, {"t": "Azure Virtual Desktop", "c": false}], "why": "App Service is PaaS for hosting web apps and APIs with no server management, with built in scaling."}, {"q": "You need a private, dedicated connection to Azure that does not use the public internet. Which service?", "opts": [{"t": "VPN Gateway", "c": false}, {"t": "ExpressRoute", "c": true}, {"t": "VNet peering", "c": false}, {"t": "Azure DNS", "c": false}], "why": "ExpressRoute is a private dedicated line to Azure. VPN Gateway also connects on-premises to Azure, but over the public internet with encryption."}, {"q": "Which storage service is best for large amounts of unstructured data such as images and backups?", "opts": [{"t": "Blob storage", "c": true}, {"t": "Azure Files", "c": false}, {"t": "Queue storage", "c": false}, {"t": "Table storage", "c": false}], "why": "Blob storage is designed for massive unstructured data like images, video, backups, and logs."}, {"q": "Which blob access tier has the lowest storage cost for rarely accessed, offline data?", "opts": [{"t": "Hot", "c": false}, {"t": "Cool", "c": false}, {"t": "Cold", "c": false}, {"t": "Archive", "c": true}], "why": "Archive has the lowest storage cost but the highest access cost and retrieval time, for rarely accessed offline data."}, {"q": "Which redundancy option copies your data to the paired region for the highest resilience?", "opts": [{"t": "LRS", "c": false}, {"t": "ZRS", "c": false}, {"t": "GZRS", "c": true}, {"t": "Snapshot", "c": false}], "why": "Geo zone redundant storage (GZRS) combines zone redundancy in your region with a copy in the paired region, the most resilient option."}, {"q": "What is the difference between authentication and authorization?", "opts": [{"t": "Authentication proves who you are, authorization decides what you can do", "c": true}, {"t": "Authentication decides what you can do, authorization proves who you are", "c": false}, {"t": "They are the same thing", "c": false}, {"t": "Authentication applies only to devices", "c": false}], "why": "Authentication proves identity, authorization grants permissions. Authentication comes first."}, {"q": "What is the current name of Azure's cloud identity service, formerly Azure Active Directory?", "opts": [{"t": "Microsoft Entra ID", "c": true}, {"t": "Active Directory Domain Services", "c": false}, {"t": "Microsoft Purview", "c": false}, {"t": "Azure Arc", "c": false}], "why": "Azure Active Directory was renamed Microsoft Entra ID. It is not the same as on-premises Active Directory Domain Services."}, {"q": "Which feature applies sign in rules based on signals such as user, location, and risk?", "opts": [{"t": "Single sign on", "c": false}, {"t": "Role based access control", "c": false}, {"t": "Conditional Access", "c": true}, {"t": "Multi factor authentication", "c": false}], "why": "Conditional Access evaluates signals like user, device, location, and risk to decide whether and how to allow sign in."}, {"q": "RBAC grants access by assigning a role at a scope. Which is NOT a valid scope?", "opts": [{"t": "Management group", "c": false}, {"t": "Subscription", "c": false}, {"t": "Resource group", "c": false}, {"t": "Availability zone", "c": true}], "why": "RBAC scopes are management group, subscription, resource group, and resource. An availability zone is not an assignment scope."}, {"q": "Which tool estimates the cost of Azure services before you deploy them?", "opts": [{"t": "Pricing Calculator", "c": true}, {"t": "TCO Calculator", "c": false}, {"t": "Azure Advisor", "c": false}, {"t": "Cost Management", "c": false}], "why": "The Pricing Calculator estimates the cost of services you plan to deploy. The TCO Calculator compares on-premises with Azure."}, {"q": "You want to prevent a critical resource from being deleted but still allow edits. What do you use?", "opts": [{"t": "A ReadOnly lock", "c": false}, {"t": "A CanNotDelete lock", "c": true}, {"t": "Azure Policy", "c": false}, {"t": "A tag", "c": false}], "why": "A CanNotDelete lock blocks deletion while allowing changes. A ReadOnly lock blocks both changes and deletion."}, {"q": "Which service enforces rules such as allowed regions and reports on compliance across your resources?", "opts": [{"t": "Azure Policy", "c": true}, {"t": "Resource locks", "c": false}, {"t": "Microsoft Purview", "c": false}, {"t": "Azure Advisor", "c": false}], "why": "Azure Policy enforces rules on resources and reports which resources are compliant."}, {"q": "You need to manage servers that run on-premises and in another cloud from Azure. Which service?", "opts": [{"t": "Azure Migrate", "c": false}, {"t": "Azure Arc", "c": true}, {"t": "Azure Monitor", "c": false}, {"t": "ExpressRoute", "c": false}], "why": "Azure Arc extends Azure management and governance to resources outside Azure, including on-premises and other clouds."}, {"q": "Which tool gives personalized recommendations across cost, security, reliability, and performance?", "opts": [{"t": "Azure Advisor", "c": true}, {"t": "Service Health", "c": false}, {"t": "Azure Monitor", "c": false}, {"t": "Azure Policy", "c": false}], "why": "Azure Advisor analyzes your resources and recommends improvements across those categories."}, {"q": "Where do you check whether an Azure outage is affecting your specific resources?", "opts": [{"t": "Azure Advisor", "c": false}, {"t": "Azure Service Health", "c": true}, {"t": "Pricing Calculator", "c": false}, {"t": "Microsoft Purview", "c": false}], "why": "Service Health shows the status of Azure services, including outages and planned maintenance, for your subscription and resources."}, {"q": "Which component of Azure Monitor lets you query and analyze collected log data?", "opts": [{"t": "Application Insights", "c": false}, {"t": "Log Analytics", "c": true}, {"t": "Azure Advisor", "c": false}, {"t": "Service Health", "c": false}], "why": "Log Analytics is the part of Azure Monitor used to query and analyze log data. Application Insights focuses on application performance."}, {"q": "What is the passing score for the AZ-900 exam?", "opts": [{"t": "70 out of 100", "c": false}, {"t": "700 out of 1000", "c": true}, {"t": "800 out of 1000", "c": false}, {"t": "600 out of 1000", "c": false}], "why": "AZ-900 uses a scaled score, and you need 700 on a scale that goes up to 1000 to pass."}, {"q": "Which serverless option runs small pieces of event driven code and charges only while it runs?", "opts": [{"t": "Azure Virtual Machines", "c": false}, {"t": "Azure App Service", "c": false}, {"t": "Azure Functions", "c": true}, {"t": "Azure Kubernetes Service", "c": false}], "why": "Azure Functions runs event driven code on demand, and you pay only for the time it executes."}]</script>
+<div class="pagefoot"><a href="../">&larr; Back to all sections</a><span class="fdot"></span><a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals/edit/main/content/quiz.md">Improve this page</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>

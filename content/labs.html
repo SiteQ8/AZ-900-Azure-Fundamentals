@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Hands on Labs | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="Seven short exercises in the Azure free account that make the concepts real, with clean up so you are not charged.">
+<meta property="og:title" content="Hands on Labs | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="Seven short exercises in the Azure free account that make the concepts real, with clean up so you are not charged.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../">Home</a><a href="quiz.html">Quiz</a><a href="cheat-sheet.html">Cheat sheet</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose" style="--cat:#0ea5b7">
+<div class="phead"><span class="pico">🧪</span><h1>Hands on Labs</h1></div>
+<blockquote class="reveal">
+<p>The AZ-900 exam has <strong>no hands on labs</strong>, but doing a few builds the intuition that makes the concepts stick. All of these fit inside the free account, and you delete resources at the end so you are not charged.</p>
+</blockquote>
+<h2 class="reveal">Before you start: create a free Azure account</h2>
+<ol>
+<li>Go to the Azure free account page and sign up with a Microsoft account.</li>
+<li>You get a credit to spend in the first 30 days, 12 months of popular services free, and a set of always free services.</li>
+<li>A credit or debit card is used for identity verification only, and you are not charged unless you upgrade.</li>
+</ol>
+<h2 class="reveal">Lab 1: Tour the portal and Cloud Shell</h2>
+<ol>
+<li>Sign in to the Azure portal.</li>
+<li>Explore the menu: All services, Resource groups, Subscriptions, Cost Management.</li>
+<li>Open <strong>Cloud Shell</strong> from the top bar, choose Bash or PowerShell, and run <code>az account show</code> (CLI) or <code>Get-AzContext</code> (PowerShell).</li>
+<li>Notice you did not install anything, the tools are already there.</li>
+</ol>
+<h2 class="reveal">Lab 2: Resource group and storage</h2>
+<ol>
+<li>Create a <strong>resource group</strong> named <code>rg-az900-lab</code>.</li>
+<li>Inside it, create a <strong>storage account</strong> (standard, locally redundant storage).</li>
+<li>Open the storage account, create a <strong>blob container</strong>, and upload any file.</li>
+<li>Change the blob <strong>access tier</strong> from Hot to Cool and back, and read the tier descriptions.</li>
+</ol>
+<h2 class="reveal">Lab 3: Create and delete a virtual machine</h2>
+<ol>
+<li>Create a small <strong>Virtual Machine</strong> (the smallest size) in the same resource group.</li>
+<li>Look at the options you are asked for: region, size, disk, networking. This is IaaS responsibility in action.</li>
+<li><strong>Delete the VM and its disk</strong> right away so it does not run up cost. Better yet, delete the whole resource group when the lab is done.</li>
+</ol>
+<h2 class="reveal">Lab 4: Estimate cost</h2>
+<ol>
+<li>Open the <strong>Pricing Calculator</strong> and add a virtual machine and a storage account, then change the region and size to see cost move.</li>
+<li>Open the <strong>TCO Calculator</strong> and enter a small on-premises setup to compare it with Azure.</li>
+</ol>
+<h2 class="reveal">Lab 5: Governance basics</h2>
+<ol>
+<li>On your resource group, add a <strong>tag</strong> such as <code>project = az900</code>.</li>
+<li>Add a <strong>resource lock</strong> of type ReadOnly, then try to delete a resource and watch it get blocked. Remove the lock afterward.</li>
+<li>Open <strong>Azure Policy</strong> and assign a built in policy such as allowed locations, then review the compliance view.</li>
+</ol>
+<h2 class="reveal">Lab 6: Identity and access</h2>
+<ol>
+<li>Open <strong>Microsoft Entra ID</strong> and create a test user.</li>
+<li>Go to your resource group, open <strong>Access control (IAM)</strong>, and assign the <strong>Reader</strong> role to that user. This is RBAC and least privilege.</li>
+</ol>
+<h2 class="reveal">Lab 7: Monitoring and recommendations</h2>
+<ol>
+<li>Open <strong>Azure Advisor</strong> and read its recommendations across cost, security, reliability, and performance.</li>
+<li>Open <strong>Service Health</strong> to see the status of Azure services for your subscription.</li>
+<li>Open <strong>Azure Monitor</strong> and look at metrics for a resource you created.</li>
+</ol>
+<h2 class="reveal">Clean up</h2>
+<p>Delete the resource group <code>rg-az900-lab</code>. Deleting the group deletes everything inside it, so you return to zero cost.</p>
+<h2 class="reveal">Finish with the official practice assessment</h2>
+<p>Take Microsoft's free AZ-900 practice assessment (linked in Resources) until you score comfortably above the pass mark.</p>
+<div class="pagefoot"><a href="../">&larr; Back to all sections</a><span class="fdot"></span><a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals/edit/main/content/labs.md">Improve this page</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>

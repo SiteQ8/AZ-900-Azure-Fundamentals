@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Domain 2: Architecture and Services | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="Regions and availability zones, the management hierarchy and Resource Manager, and compute, networking, storage, and identity services.">
+<meta property="og:title" content="Domain 2: Architecture and Services | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="Regions and availability zones, the management hierarchy and Resource Manager, and compute, networking, storage, and identity services.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../">Home</a><a href="quiz.html">Quiz</a><a href="cheat-sheet.html">Cheat sheet</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose" style="--cat:#6b4fc9">
+<div class="phead"><span class="pico">🏗️</span><h1>Domain 2: Architecture and Services</h1></div>
+<span class="wbadge">35 to 40% of the exam</span>
+<blockquote class="reveal">
+<p><strong>Domain 2 of 3, and the largest at 35 to 40 percent.</strong> It is broad: architecture, compute, networking, storage, and identity. Focus on "which service would you use when," not just names.</p>
+</blockquote>
+<h2 class="reveal">Core architectural components</h2>
+<h3>Regions, region pairs, and availability zones</h3>
+<ul>
+<li>A <strong>region</strong> is a set of datacenters in one geographic area (for example, West Europe). You deploy resources into a region.</li>
+<li>A <strong>region pair</strong> is two regions in the same geography (usually 300 or more miles apart) that Azure links for resilience. Updates roll out to one at a time, and some services replicate to the pair for disaster recovery.</li>
+<li><strong>Availability zones</strong> are physically separate datacenters within a single region, each with independent power, cooling, and networking. Spreading resources across zones protects an app from a datacenter failure.</li>
+<li><strong>Sovereign regions</strong> are isolated instances of Azure (for example, Azure Government or Azure China) for specific compliance needs.</li>
+</ul>
+<h3>Management hierarchy (top to bottom)</h3>
+<ol>
+<li><strong>Management groups:</strong> containers to organize multiple subscriptions and apply governance (like policy) across them.</li>
+<li><strong>Subscriptions:</strong> a billing and access boundary that holds resources. Costs are reported and limits are applied per subscription.</li>
+<li><strong>Resource groups:</strong> logical containers that hold related resources for an application. A resource lives in exactly one resource group, and deleting the group deletes everything in it.</li>
+<li><strong>Resources:</strong> the individual services you create, such as a VM, a database, or a storage account.</li>
+</ol>
+<p><strong>Azure Resource Manager (ARM)</strong> is the deployment and management layer that all requests pass through, whether from the portal, CLI, PowerShell, or templates. It enforces access control and lets you deploy resources together as a group using <strong>ARM templates</strong> (infrastructure as code).</p>
+<h2 class="reveal">Compute services</h2>
+<ul>
+<li><strong>Virtual Machines (VMs):</strong> IaaS, full control over the OS. Use when you need a specific configuration or to lift and shift a server.</li>
+<li><strong>Virtual Machine Scale Sets:</strong> a group of identical, load balanced VMs that scale automatically with demand.</li>
+<li><strong>Availability sets:</strong> spread VMs across fault and update domains inside a datacenter to avoid downtime from hardware failure or maintenance.</li>
+<li><strong>Azure App Service:</strong> PaaS for hosting web apps, APIs, and mobile backends without managing servers, with built in scaling and deployment.</li>
+<li><strong>Azure Container Instances (ACI):</strong> run a single container quickly, serverless, without managing infrastructure.</li>
+<li><strong>Azure Kubernetes Service (AKS):</strong> managed Kubernetes for orchestrating many containers at scale.</li>
+<li><strong>Azure Functions:</strong> serverless, event driven code that runs on demand, and you pay only while it runs.</li>
+<li><strong>Azure Virtual Desktop:</strong> a full desktop and app virtualization service running in Azure, delivered to any device.</li>
+</ul>
+<p>Rule of thumb: <strong>VM</strong> for full control, <strong>App Service</strong> for web apps, <strong>Containers</strong> to package and scale, <strong>Functions</strong> for small event driven tasks.</p>
+<h2 class="reveal">Networking services</h2>
+<ul>
+<li><strong>Virtual Network (VNet):</strong> your private network in Azure, divided into <strong>subnets</strong>, where your resources communicate securely.</li>
+<li><strong>VNet peering:</strong> connect two VNets so they communicate as one network.</li>
+<li><strong>VPN Gateway:</strong> an encrypted connection between your on-premises network and Azure over the public internet.</li>
+<li><strong>ExpressRoute:</strong> a private, dedicated connection to Azure that does not go over the public internet, for higher reliability and speed.</li>
+<li><strong>Azure DNS:</strong> hosting for your DNS domains, resolving names to IP addresses on Azure infrastructure.</li>
+<li><strong>Load balancing</strong> distributes traffic across resources for availability and performance.</li>
+</ul>
+<p>VPN Gateway goes over the internet and is encrypted, ExpressRoute is a private line that does not. That contrast is a common exam point.</p>
+<h2 class="reveal">Storage services</h2>
+<p>Everything lives in a <strong>storage account</strong>. The main data services are:
+- <strong>Blob storage:</strong> massive amounts of unstructured data such as images, video, backups, and logs.
+- <strong>Azure Files:</strong> fully managed file shares you can mount like a network drive.
+- <strong>Queue storage:</strong> messages between application components.
+- <strong>Table storage:</strong> large amounts of structured, non relational (NoSQL) data.
+- <strong>Disk storage:</strong> virtual disks attached to VMs.</p>
+<h3>Blob access tiers (by how often you read the data)</h3>
+<div class="tablewrap reveal"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Use for</th>
+<th>Cost profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot</td>
+<td>Frequently accessed data</td>
+<td>Higher storage cost, lowest access cost</td>
+</tr>
+<tr>
+<td>Cool</td>
+<td>Infrequently accessed, kept 30+ days</td>
+<td>Lower storage, higher access cost</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>Rarely accessed, kept 90+ days</td>
+<td>Even lower storage, higher access cost</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>Rarely accessed, offline, kept 180+ days</td>
+<td>Lowest storage, highest access and retrieval time</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Redundancy (how many copies, and where)</h3>
+<ul>
+<li><strong>LRS (Locally redundant):</strong> three copies in one datacenter. Cheapest, least resilient.</li>
+<li><strong>ZRS (Zone redundant):</strong> copies across availability zones in one region.</li>
+<li><strong>GRS (Geo redundant):</strong> LRS in your region plus a copy in the paired region.</li>
+<li><strong>GZRS (Geo zone redundant):</strong> ZRS in your region plus a copy in the paired region. Most resilient.</li>
+</ul>
+<h3>Moving data into Azure</h3>
+<ul>
+<li><strong>AzCopy:</strong> command line tool to copy data to and from storage.</li>
+<li><strong>Azure Storage Explorer:</strong> a graphical app to manage storage.</li>
+<li><strong>Azure File Sync:</strong> centralize file shares in Azure while keeping local access.</li>
+<li><strong>Azure Migrate:</strong> assess and migrate servers, databases, and apps to Azure.</li>
+<li><strong>Azure Data Box:</strong> a physical appliance Microsoft ships to you for moving very large amounts of data offline.</li>
+</ul>
+<h2 class="reveal">Identity, access, and security</h2>
+<ul>
+<li><strong>Microsoft Entra ID</strong> (formerly Azure Active Directory) is Azure's cloud identity and access service. It manages users, groups, and sign in to Azure and thousands of apps.</li>
+<li><strong>Authentication</strong> proves who you are. <strong>Authorization</strong> decides what you are allowed to do. Authentication first, then authorization.</li>
+<li><strong>Single sign on (SSO):</strong> sign in once and access many applications.</li>
+<li><strong>Multi factor authentication (MFA):</strong> require more than one proof of identity, such as a password plus a code on your phone.</li>
+<li><strong>Conditional Access:</strong> apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).</li>
+<li><strong>Microsoft Entra ID vs Active Directory Domain Services (AD DS):</strong> Entra ID is cloud based and built for web and modern apps, AD DS is the traditional on-premises directory. They are not the same, and are often connected in a hybrid setup.</li>
+<li><strong>External identities:</strong> let guests and partners (B2B) or customers (B2C) sign in.</li>
+</ul>
+<h3>Role based access control (RBAC)</h3>
+<p>RBAC grants the <strong>least privilege</strong> each person needs by assigning <strong>roles</strong> at a <strong>scope</strong> (management group, subscription, resource group, or resource). A role plus a person plus a scope makes a role assignment, and access inherits down the hierarchy.</p>
+<h3>Zero Trust and defense in depth</h3>
+<ul>
+<li><strong>Zero Trust:</strong> never trust automatically, always verify every request, and assume breach.</li>
+<li><strong>Defense in depth:</strong> layer protections (identity, network, compute, application, data) so if one fails the next holds.</li>
+<li><strong>Microsoft Defender for Cloud:</strong> monitors your security posture, gives a secure score, and protects workloads across Azure, on-premises, and other clouds.</li>
+</ul>
+<h2 class="reveal">Domain 2 quick recap</h2>
+<ul>
+<li>Hierarchy: management groups hold subscriptions, which hold resource groups, which hold resources, all through Azure Resource Manager.</li>
+<li>Regions group datacenters, availability zones protect within a region, region pairs protect across regions.</li>
+<li>Compute: VM for control, App Service for web apps, containers to scale, Functions for events.</li>
+<li>VPN Gateway is encrypted over the internet, ExpressRoute is a private line.</li>
+<li>Storage tiers trade storage cost for access cost, redundancy trades cost for resilience (LRS to GZRS).</li>
+<li>Entra ID handles identity, MFA and Conditional Access strengthen sign in, RBAC grants least privilege at a scope.</li>
+</ul>
+<div class="pagefoot"><a href="../">&larr; Back to all sections</a><span class="fdot"></span><a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals/edit/main/content/02-architecture-services.md">Improve this page</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Domain 1: Cloud Concepts | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="Cloud computing, the benefits of the cloud, service types (IaaS, PaaS, SaaS), deployment models, and the shared responsibility model.">
+<meta property="og:title" content="Domain 1: Cloud Concepts | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="Cloud computing, the benefits of the cloud, service types (IaaS, PaaS, SaaS), deployment models, and the shared responsibility model.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../">Home</a><a href="quiz.html">Quiz</a><a href="cheat-sheet.html">Cheat sheet</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose" style="--cat:#0078D4">
+<div class="phead"><span class="pico">☁️</span><h1>Domain 1: Cloud Concepts</h1></div>
+<span class="wbadge">25 to 30% of the exam</span>
+<blockquote class="reveal">
+<p><strong>Domain 1 of 3.</strong> This is the smallest domain, but it builds the vocabulary for everything else, so start here.</p>
+</blockquote>
+<h2 class="reveal">What is cloud computing</h2>
+<p>Cloud computing is delivering computing services (servers, storage, databases, networking, software, and more) over the internet, and paying only for what you use. Instead of buying and running your own datacenter, you rent capacity from a provider like Microsoft Azure and consume it on demand.</p>
+<h2 class="reveal">The shared responsibility model</h2>
+<p>Security and operations are split between you and the cloud provider, and the split changes with the service type. A simple rule: <strong>you are always responsible for your data, your accounts and identities, and your devices.</strong> The provider is always responsible for the physical datacenter, the physical network, and the physical hosts.</p>
+<div class="tablewrap reveal"><table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>On-premises</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data, identities, accounts</td>
+<td>You</td>
+<td>You</td>
+<td>You</td>
+<td>You</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>You</td>
+<td>You</td>
+<td>Shared</td>
+<td>Provider</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>You</td>
+<td>You</td>
+<td>Provider</td>
+<td>Provider</td>
+</tr>
+<tr>
+<td>Physical hosts, network, datacenter</td>
+<td>You</td>
+<td>Provider</td>
+<td>Provider</td>
+<td>Provider</td>
+</tr>
+</tbody>
+</table></div>
+<p>The further you move toward SaaS, the more the provider handles and the less you do.</p>
+<h2 class="reveal">Cloud service types</h2>
+<ul>
+<li><strong>IaaS (Infrastructure as a Service):</strong> you rent the raw infrastructure (virtual machines, storage, networks) and manage the OS and everything above it. Most control, most responsibility. Example: an Azure Virtual Machine.</li>
+<li><strong>PaaS (Platform as a Service):</strong> you get a managed platform to build and run apps without managing the OS or servers. Example: Azure App Service, Azure SQL Database.</li>
+<li><strong>SaaS (Software as a Service):</strong> you use finished software over the internet and manage almost nothing. Example: Microsoft 365.</li>
+</ul>
+<p>Memory aid: <strong>IaaS = you manage most, SaaS = you manage least, PaaS = in between.</strong></p>
+<h2 class="reveal">Cloud deployment models</h2>
+<ul>
+<li><strong>Public cloud:</strong> services run on the provider's shared infrastructure and are offered to anyone. No CapEx, high scalability, you do not control the hardware.</li>
+<li><strong>Private cloud:</strong> cloud infrastructure used by a single organization, on your own datacenter or hosted. More control and can meet strict requirements, but you carry the cost and maintenance.</li>
+<li><strong>Hybrid cloud:</strong> combines public and private so workloads can move between them. Flexible: keep sensitive systems private, burst to public for scale.</li>
+<li>You will also hear <strong>multi-cloud</strong> (using more than one provider) and <strong>Azure Arc</strong> (manage resources across on-premises, multi-cloud, and edge from Azure).</li>
+</ul>
+<h2 class="reveal">The consumption-based model, and CapEx vs OpEx</h2>
+<ul>
+<li><strong>Capital expenditure (CapEx):</strong> a large upfront purchase of physical assets, like buying servers. On-premises is CapEx heavy.</li>
+<li><strong>Operational expenditure (OpEx):</strong> paying for a service as you use it, an ongoing cost. The cloud is OpEx.</li>
+<li>The <strong>consumption-based model</strong> means you pay only for the resources you use, scale up or down as needed, and stop paying when you stop using. No wasted capacity, and cost becomes predictable and easier to plan.</li>
+</ul>
+<h2 class="reveal">Benefits of the cloud (know these well)</h2>
+<ul>
+<li><strong>High availability:</strong> services stay running with minimal downtime, backed by service level agreements.</li>
+<li><strong>Scalability:</strong> add capacity to meet demand, either <strong>vertically</strong> (scale up, a bigger machine) or <strong>horizontally</strong> (scale out, more machines).</li>
+<li><strong>Elasticity:</strong> scale automatically up and down as load changes, so you pay for what you actually need.</li>
+<li><strong>Reliability:</strong> the system keeps working and recovers from failures, helped by a distributed, global design.</li>
+<li><strong>Predictability:</strong> predictable performance (through scaling) and predictable cost (through the consumption model and cost tools).</li>
+<li><strong>Security:</strong> a shared model plus a huge set of built in security tools and global compliance certifications.</li>
+<li><strong>Governance:</strong> enforce standards and stay compliant at scale with policies and templates.</li>
+<li><strong>Manageability:</strong> manage resources through the portal, command line, or code, and let the platform manage infrastructure for you.</li>
+</ul>
+<h2 class="reveal">Domain 1 quick recap</h2>
+<ul>
+<li>Cloud computing is on demand, pay as you go computing over the internet.</li>
+<li>Service types: IaaS, PaaS, SaaS, in decreasing order of what you manage.</li>
+<li>Deployment models: public, private, hybrid.</li>
+<li>CapEx is upfront and physical, OpEx is ongoing and consumption based.</li>
+<li>In the shared responsibility model, you always own your data, identities, and devices.</li>
+</ul>
+<div class="pagefoot"><a href="../">&larr; Back to all sections</a><span class="fdot"></span><a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals/edit/main/content/01-cloud-concepts.md">Improve this page</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>
