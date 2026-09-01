@@ -1,4 +1,4 @@
-> A one page memory refresher. Skim it the morning of the exam.
+> A one page memory refresher. Skim it the morning of the exam, or [download the printable one sheet PDF](../AZ-900-Quick-Reference.pdf) to hand out in the room.
 
 ## Service types, by what you manage
 - **IaaS:** you manage OS and up (most control). Example: Virtual Machine.

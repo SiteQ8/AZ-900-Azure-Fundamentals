@@ -15,6 +15,7 @@ A complete, free study resource for the **AZ-900** exam, built for a training by
 - **Practice quiz**, 60 interactive exam style questions with explanations.
 - **Glossary** of the acronyms and terms that matter.
 - **Resources**, the official Microsoft learning path, exam page, and free practice assessment.
+- **Printable one page PDF handout**: [AZ-900-Quick-Reference.pdf](AZ-900-Quick-Reference.pdf), a dense quick reference for the room.
 
 ## Exam facts
 
