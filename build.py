@@ -119,8 +119,7 @@ def md_body(path):
 
 
 def page_footer(edit):
-    return ('<div class="pagefoot"><a href="../">&larr; Back to all sections</a>'
-            '<span class="fdot"></span><a href="' + edit + '">Improve this page</a></div>\n')
+    return '<div class="pagefoot"><a href="../">&larr; Back to all sections</a></div>\n'
 
 
 def build_page(page):

@@ -37,17 +37,6 @@ Always confirm current details on the [official exam page](https://learn.microso
 
 The site has a light and a dark theme, a reading progress bar, and an interactive quiz.
 
-## How it is built
-
-Every page is written in Markdown in [`content/`](content/). A small generator, [`build.py`](build.py), renders the notes (with tables), builds the landing and the agenda, and generates the quiz. Shared behavior lives in [`app.js`](app.js).
-
-```
-pip install markdown
-python3 build.py
-```
-
-Zero framework. The only build dependency is the `markdown` package.
-
 ## License
 
 MIT. Study material for educational use. Microsoft, Azure, and AZ-900 are trademarks of Microsoft.
