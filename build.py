@@ -73,6 +73,8 @@ AR = {
     "labs": ("المختبرات العملية", "سبعة تمارين قصيرة في الحساب المجاني تجعل المفاهيم ملموسة، مع تنظيف في النهاية كي لا تُحاسب."),
     "exam-strategy": ("استراتيجية يوم الاختبار", "كيف تقرأ الأسئلة وتدير الدقائق الخمس والأربعين وتتجنب الفخاخ الشائعة، وماذا تفعل قبل الموعد وبعده."),
     "quiz": ("اختبار تدريبي بالعربية", "25 سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، مع شرح لكل إجابة ونتيجة في النهاية."),
+    "glossary": ("مسرد المصطلحات", "الاختصارات كما ستراها في الاختبار بالإنجليزية، ومعها الشرح المختصر بالعربية."),
+    "resources": ("المصادر", "مسار Microsoft الرسمي وصفحة الاختبار والتقييم التجريبي المجاني وأدوات التجربة العملية."),
 }
 
 CHROME = ('<div class="progress" id="progress"></div>\n'
@@ -96,7 +98,9 @@ def head(title, desc, css, rtl=False):
         '<meta property="og:title" content="' + esc(title) + '">\n'
         '<meta property="og:description" content="' + esc(desc) + '">\n'
         '<meta property="og:type" content="website">\n'
-        '<meta name="twitter:card" content="summary">\n'
+        '<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">\n'
