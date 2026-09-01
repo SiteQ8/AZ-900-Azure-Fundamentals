@@ -242,3 +242,178 @@
 - [x] Hybrid cloud
 - [ ] Community cloud
 > Hybrid cloud keeps some workloads private while using the public cloud for scale, and supports gradual migration.
+
+## Automatically adjusting capacity up and down as demand changes is called what?
+- [ ] Scaling up
+- [x] Elasticity
+- [ ] Redundancy
+- [ ] Load balancing
+> Elasticity is scaling automatically with demand, so you pay for what you actually need at any moment.
+
+## What does high availability provide?
+- [x] Services that stay running with minimal downtime
+- [ ] Lower storage cost
+- [ ] Faster data entry
+- [ ] Automatic code writing
+> High availability keeps services running with minimal downtime, often backed by a service level agreement.
+
+## Which service orchestrates and manages many containers at scale?
+- [ ] Azure Container Instances
+- [x] Azure Kubernetes Service
+- [ ] Azure App Service
+- [ ] Azure Functions
+> AKS is managed Kubernetes for orchestrating many containers. Container Instances runs a single container.
+
+## Which service is a group of identical, load balanced VMs that scale automatically?
+- [x] Virtual Machine Scale Sets
+- [ ] Availability sets
+- [ ] Availability zones
+- [ ] Resource groups
+> Virtual Machine Scale Sets provide a set of identical VMs that scale out and in automatically with demand.
+
+## What is the main purpose of an availability set?
+- [x] Spread VMs across fault and update domains to avoid downtime inside a datacenter
+- [ ] Copy data to another region
+- [ ] Estimate cost before deployment
+- [ ] Encrypt traffic to on-premises
+> An availability set spreads VMs across fault and update domains so hardware failure or maintenance does not take them all down.
+
+## Why does Azure link two regions as a region pair?
+- [x] For resilience, including staggered updates and disaster recovery
+- [ ] To lower the price of storage
+- [ ] To provide single sign on
+- [ ] To manage tags
+> Region pairs improve resilience, with updates rolled out to one region at a time and replication for disaster recovery.
+
+## What is the purpose of a management group?
+- [x] Organize and apply governance across multiple subscriptions
+- [ ] Hold the files of one application
+- [ ] Estimate total cost of ownership
+- [ ] Store unstructured data
+> Management groups sit above subscriptions and let you apply governance, like policy, across many of them at once.
+
+## What are tags used for in Azure?
+- [x] Labeling resources to organize them and report on cost
+- [ ] Encrypting data at rest
+- [ ] Connecting virtual networks
+- [ ] Blocking deletion of resources
+> Tags are name and value labels you attach to resources to organize them and to break down cost by things like project or department.
+
+## Which tool lets you set a budget and get alerts as you approach a spending limit?
+- [x] Microsoft Cost Management
+- [ ] Pricing Calculator
+- [ ] Azure Advisor
+- [ ] Azure Monitor
+> Microsoft Cost Management analyzes spending and lets you set budgets with alerts. The Pricing Calculator only estimates in advance.
+
+## Which tool compares the cost of running on-premises with running in Azure?
+- [ ] Pricing Calculator
+- [x] Total Cost of Ownership (TCO) Calculator
+- [ ] Cost Management
+- [ ] Azure Advisor
+> The TCO Calculator compares on-premises cost with Azure. The Pricing Calculator estimates the cost of Azure services you plan to deploy.
+
+## Which service helps you govern and understand your data, including classification?
+- [x] Microsoft Purview
+- [ ] Azure Policy
+- [ ] Microsoft Defender for Cloud
+- [ ] Azure Monitor
+> Microsoft Purview governs data across the organization, including classification and lineage.
+
+## What is Azure Cloud Shell?
+- [x] A browser based shell with Azure tools preinstalled, running CLI or PowerShell
+- [ ] A physical device for moving data
+- [ ] A private network connection
+- [ ] A storage redundancy option
+> Cloud Shell is a browser based shell with the Azure command line tools already installed, in either Bash with CLI or PowerShell.
+
+## Which part of Azure Monitor focuses on the performance and behavior of your applications?
+- [ ] Log Analytics
+- [x] Application Insights
+- [ ] Service Health
+- [ ] Azure Advisor
+> Application Insights monitors application performance and behavior. Log Analytics is for querying collected log data.
+
+## Which service monitors your security posture and gives a secure score?
+- [x] Microsoft Defender for Cloud
+- [ ] Azure Advisor
+- [ ] Microsoft Purview
+- [ ] Azure Policy
+> Microsoft Defender for Cloud assesses your security posture, provides a secure score, and protects workloads.
+
+## What does single sign on (SSO) allow?
+- [x] Signing in once to access many applications
+- [ ] Using two passwords for one app
+- [ ] Encrypting a virtual network
+- [ ] Storing files offline
+> Single sign on lets a user authenticate once and then access many applications without signing in again.
+
+## Which external identity option lets customers sign in to your app?
+- [ ] Business to business (B2B)
+- [x] Business to consumer (B2C)
+- [ ] Role based access control
+- [ ] Conditional Access
+> Business to consumer lets customers sign in, while business to business is for partners and guests.
+
+## You must move a very large amount of data to Azure where the network would be too slow. What do you use?
+- [x] Azure Data Box
+- [ ] AzCopy
+- [ ] Azure DNS
+- [ ] Azure Advisor
+> Azure Data Box is a physical appliance Microsoft ships to you to move very large amounts of data offline.
+
+## Which service assesses and migrates on-premises servers, databases, and apps to Azure?
+- [x] Azure Migrate
+- [ ] Azure Arc
+- [ ] Azure Monitor
+- [ ] Azure Policy
+> Azure Migrate provides a central place to assess and migrate servers, databases, and applications to Azure.
+
+## What is the core idea of Zero Trust?
+- [x] Never trust automatically, always verify, and assume breach
+- [ ] Trust everything inside the corporate network
+- [ ] Remove all passwords
+- [ ] Store three copies of data
+> Zero Trust verifies every request explicitly, grants least privilege, and assumes a breach could already have happened.
+
+## What does the defense in depth model do?
+- [x] Layers multiple protections so if one fails the next still holds
+- [ ] Uses a single strong firewall
+- [ ] Replaces authentication with authorization
+- [ ] Lowers the cost of storage
+> Defense in depth uses layered protections across identity, network, compute, application, and data.
+
+## What is Azure Resource Manager?
+- [x] The deployment and management layer that all Azure requests pass through
+- [ ] A tool to estimate cost
+- [ ] A type of storage account
+- [ ] A monitoring dashboard
+> Azure Resource Manager is the layer that handles every request from the portal, CLI, PowerShell, or templates, and enforces access control.
+
+## Which is a simpler language for Azure infrastructure as code that compiles to ARM templates?
+- [x] Bicep
+- [ ] Kubernetes
+- [ ] PowerShell
+- [ ] AzCopy
+> Bicep is a more readable language for declaring Azure resources, and it compiles down to ARM templates.
+
+## Which storage service is best for mounting a shared drive across machines?
+- [ ] Blob storage
+- [x] Azure Files
+- [ ] Queue storage
+- [ ] Table storage
+> Azure Files provides fully managed file shares you can mount like a network drive. Blob is for unstructured object data.
+
+## Which storage service is designed for messages passed between application components?
+- [ ] Blob storage
+- [ ] Azure Files
+- [x] Queue storage
+- [ ] Disk storage
+> Queue storage holds messages that application components exchange, which helps decouple parts of a system.
+
+## Which service delivers a full virtual desktop from Azure to any device?
+- [x] Azure Virtual Desktop
+- [ ] Azure App Service
+- [ ] Azure Functions
+- [ ] Azure Container Instances
+> Azure Virtual Desktop provides desktop and app virtualization running in Azure, delivered to any device.
