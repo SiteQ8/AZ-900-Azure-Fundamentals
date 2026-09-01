@@ -196,7 +196,8 @@ def build_index():
     out += ('<div class="meta"><span class="mpill">\U0001F468\u200D\U0001F3EB Instructor: <b>' + esc(INSTRUCTOR) + '</b></span>'
             '<span class="mpill">\U0001F4C5 Training: <b>' + esc(DATE) + '</b></span></div>\n')
     out += '<div class="cta"><a class="btn btn-primary" href="#modules">Start studying &darr;</a>'
-    out += '<a class="btn btn-ghost" href="content/quiz.html">Take the practice quiz</a></div>\n'
+    out += '<a class="btn btn-ghost" href="content/quiz.html">Take the practice quiz</a>'
+    out += '<a class="btn btn-ghost" href="AZ-900-Quick-Reference.pdf">\U0001F4C4 Printable one page PDF</a></div>\n'
     out += "</header>\n"
     # exam facts strip
     out += '<div class="facts reveal">'
