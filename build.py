@@ -257,7 +257,7 @@ def build_index():
                 '<span class="go">Open &rarr;</span></a>\n')
     out += "</div></section>\n"
     # agenda
-    out += '<section id="arabic"><div class="sec-head"><h2>Arabic study notes</h2><p>The core domain notes in Arabic, for Arabic speaking students. \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629.</p></div>\n'
+    out += '<section id="arabic"><div class="sec-head"><h2>Arabic study notes</h2><p>The core domain notes in Arabic, for Arabic speaking students. \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629. &middot; <a href="AZ-900-Quick-Reference-AR.pdf">\u0627\u0644\u0645\u0631\u062c\u0639 \u0627\u0644\u0633\u0631\u064a\u0639 \u0644\u0644\u0637\u0628\u0627\u0639\u0629 PDF</a></p></div>\n'
     out += '<div class="cards">\n'
     for slug in AR:
         apg = next(p for p in PAGES if p["slug"] == slug)
