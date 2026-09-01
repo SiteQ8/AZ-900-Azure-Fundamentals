@@ -118,12 +118,11 @@ def md_body(path):
     return body
 
 
-def page_footer(edit):
+def page_footer():
     return '<div class="pagefoot"><a href="../">&larr; Back to all sections</a></div>\n'
 
 
 def build_page(page):
-    edit = "https://github.com/" + REPO + "/edit/main/content/" + page["file"]
     out = head(page["title"] + " | " + COURSE, page["desc"], "../style.css")
     out += nav("../", [("Home", "../"), ("Quiz", "quiz.html"), ("Cheat sheet", "cheat-sheet.html")])
     out += '<main class="wrap prose" style="--cat:' + page["color"] + '">\n'
@@ -132,7 +131,7 @@ def build_page(page):
     if badge:
         out += badge + "\n"
     out += md_body(os.path.join(HERE, "content", page["file"])) + "\n"
-    out += page_footer(edit)
+    out += page_footer()
     out += "</main>\n" + site_footer() + "</body></html>\n"
     with open(os.path.join(HERE, "content", page["slug"] + ".html"), "w", encoding="utf-8") as fh:
         fh.write(out)
@@ -157,7 +156,6 @@ def parse_quiz():
 
 def build_quiz(page):
     data = parse_quiz()
-    edit = "https://github.com/" + REPO + "/edit/main/content/" + page["file"]
     out = head("Practice Quiz | " + COURSE, page["desc"], "../style.css")
     out += nav("../", [("Home", "../"), ("Cheat sheet", "cheat-sheet.html"), ("Resources", "resources.html")])
     out += '<main class="wrap prose quiz-page" style="--cat:#e11d48">\n'
@@ -173,7 +171,7 @@ def build_quiz(page):
     out += '<button id="q-next" class="q-next"></button></div>\n'
     out += '<div id="q-result" class="q-result"></div>\n'
     out += '<script id="quiz-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
-    out += page_footer(edit)
+    out += page_footer()
     out += "</main>\n" + site_footer() + "</body></html>\n"
     with open(os.path.join(HERE, "content", "quiz.html"), "w", encoding="utf-8") as fh:
         fh.write(out)
