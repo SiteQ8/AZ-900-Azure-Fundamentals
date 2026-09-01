@@ -29,6 +29,16 @@
 
 Rule of thumb: **VM** for full control, **App Service** for web apps, **Containers** to package and scale, **Functions** for small event driven tasks.
 
+### What a virtual machine needs
+
+When you create a VM, Azure also creates or attaches the resources it depends on: a **size** (how much CPU and memory), an **operating system disk** and optional **data disks**, a **network interface**, a **virtual network and subnet**, an optional **public IP address**, and a **network security group** that controls what traffic is allowed in and out.
+
+### Choosing where to host an application
+
+- **Virtual Machines:** full control of the OS and installed software, and the most responsibility.
+- **Containers (ACI or AKS):** package the app with its dependencies so it runs the same anywhere, and scale it easily.
+- **App Service (web apps):** managed hosting for web apps and APIs with the least infrastructure to manage.
+
 ## Networking services
 
 - **Virtual Network (VNet):** your private network in Azure, divided into **subnets**, where your resources communicate securely.
@@ -36,6 +46,7 @@ Rule of thumb: **VM** for full control, **App Service** for web apps, **Containe
 - **VPN Gateway:** an encrypted connection between your on-premises network and Azure over the public internet.
 - **ExpressRoute:** a private, dedicated connection to Azure that does not go over the public internet, for higher reliability and speed.
 - **Azure DNS:** hosting for your DNS domains, resolving names to IP addresses on Azure infrastructure.
+- **Public and private endpoints:** a public endpoint is reachable over the internet, while a **private endpoint** gives a service a private IP address inside your virtual network so its traffic stays on the Azure backbone and never touches the public internet.
 - **Load balancing** distributes traffic across resources for availability and performance.
 
 VPN Gateway goes over the internet and is encrypted, ExpressRoute is a private line that does not. That contrast is a common exam point.
@@ -48,6 +59,10 @@ Everything lives in a **storage account**. The main data services are:
 - **Queue storage:** messages between application components.
 - **Table storage:** large amounts of structured, non relational (NoSQL) data.
 - **Disk storage:** virtual disks attached to VMs.
+
+### Storage account types
+
+Most data lives in a **general purpose v2** account, which supports blobs, files, queues, and tables. Performance comes in two tiers: **Standard** (on hard disks, for most workloads) and **Premium** (on solid state disks, for low latency needs such as busy databases).
 
 ### Blob access tiers (by how often you read the data)
 | Tier | Use for | Cost profile |
@@ -76,8 +91,10 @@ Everything lives in a **storage account**. The main data services are:
 - **Authentication** proves who you are. **Authorization** decides what you are allowed to do. Authentication first, then authorization.
 - **Single sign on (SSO):** sign in once and access many applications.
 - **Multi factor authentication (MFA):** require more than one proof of identity, such as a password plus a code on your phone.
+- **Passwordless authentication:** sign in without a password using something you have and something you are, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.
 - **Conditional Access:** apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).
 - **Microsoft Entra ID vs Active Directory Domain Services (AD DS):** Entra ID is cloud based and built for web and modern apps, AD DS is the traditional on-premises directory. They are not the same, and are often connected in a hybrid setup.
+- **Microsoft Entra Domain Services:** managed domain services in Azure (such as domain join and group policy) without you having to build and patch your own domain controllers.
 - **External identities:** let guests and partners (B2B) or customers (B2C) sign in.
 
 ### Role based access control (RBAC)

@@ -49,6 +49,25 @@ Memory aid: **IaaS = you manage most, SaaS = you manage least, PaaS = in between
 - **Governance:** enforce standards and stay compliant at scale with policies and templates.
 - **Manageability:** manage resources through the portal, command line, or code, and let the platform manage infrastructure for you.
 
+## Choosing a cloud model, by use case
+
+- **Public cloud** suits startups, variable or unpredictable demand, and anyone who wants no hardware to buy and fast, cheap scale.
+- **Private cloud** suits strict regulatory or data residency needs, or legacy systems that require full control of the environment.
+- **Hybrid cloud** suits keeping sensitive data on-premises while bursting to the public cloud for scale, and migrating gradually rather than all at once.
+
+## Choosing a service type, by use case
+
+- **IaaS** when you need to lift and shift an existing server, want full control of the operating system, or run test and development environments.
+- **PaaS** when you want to build and ship applications quickly and focus on your code instead of servers.
+- **SaaS** when you just need finished software such as email or collaboration, with no maintenance at all.
+
+## Cloud pricing models
+
+- **Pay as you go:** pay for exactly what you use with no commitment, best for variable or short lived workloads.
+- **Reservations:** commit to one or three years for a large discount on steady, predictable workloads.
+- **Spot pricing:** deep discounts on spare capacity for workloads that can tolerate interruption, such as batch jobs.
+- **Azure Hybrid Benefit:** reuse existing Windows Server and SQL Server licenses to lower cost.
+
 ## Domain 1 quick recap
 
 - Cloud computing is on demand, pay as you go computing over the internet.

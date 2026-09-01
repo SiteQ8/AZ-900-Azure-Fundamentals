@@ -47,6 +47,10 @@ Portal for learning and one off tasks, command line and code for repeatable auto
 
 Quick contrast: **Advisor** recommends improvements, **Service Health** tells you if Azure itself has a problem, **Azure Monitor** collects and analyzes your telemetry.
 
+## Why infrastructure as code helps
+
+Declaring your resources in an ARM template or a Bicep file makes deployments **repeatable**, so you get the same result every time, **consistent** across environments like test and production, and **reviewable and version controlled** like any other code. You describe the desired state, and Azure Resource Manager makes it real.
+
 ## Domain 3 quick recap
 
 - Cost depends on type, size, region, and egress. Estimate with the Pricing and TCO calculators, control with Cost Management, budgets, and tags.

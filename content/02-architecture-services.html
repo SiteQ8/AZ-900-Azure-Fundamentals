@@ -52,6 +52,14 @@
 <li><strong>Azure Virtual Desktop:</strong> a full desktop and app virtualization service running in Azure, delivered to any device.</li>
 </ul>
 <p>Rule of thumb: <strong>VM</strong> for full control, <strong>App Service</strong> for web apps, <strong>Containers</strong> to package and scale, <strong>Functions</strong> for small event driven tasks.</p>
+<h3>What a virtual machine needs</h3>
+<p>When you create a VM, Azure also creates or attaches the resources it depends on: a <strong>size</strong> (how much CPU and memory), an <strong>operating system disk</strong> and optional <strong>data disks</strong>, a <strong>network interface</strong>, a <strong>virtual network and subnet</strong>, an optional <strong>public IP address</strong>, and a <strong>network security group</strong> that controls what traffic is allowed in and out.</p>
+<h3>Choosing where to host an application</h3>
+<ul>
+<li><strong>Virtual Machines:</strong> full control of the OS and installed software, and the most responsibility.</li>
+<li><strong>Containers (ACI or AKS):</strong> package the app with its dependencies so it runs the same anywhere, and scale it easily.</li>
+<li><strong>App Service (web apps):</strong> managed hosting for web apps and APIs with the least infrastructure to manage.</li>
+</ul>
 <h2 class="reveal">Networking services</h2>
 <ul>
 <li><strong>Virtual Network (VNet):</strong> your private network in Azure, divided into <strong>subnets</strong>, where your resources communicate securely.</li>
@@ -59,6 +67,7 @@
 <li><strong>VPN Gateway:</strong> an encrypted connection between your on-premises network and Azure over the public internet.</li>
 <li><strong>ExpressRoute:</strong> a private, dedicated connection to Azure that does not go over the public internet, for higher reliability and speed.</li>
 <li><strong>Azure DNS:</strong> hosting for your DNS domains, resolving names to IP addresses on Azure infrastructure.</li>
+<li><strong>Public and private endpoints:</strong> a public endpoint is reachable over the internet, while a <strong>private endpoint</strong> gives a service a private IP address inside your virtual network so its traffic stays on the Azure backbone and never touches the public internet.</li>
 <li><strong>Load balancing</strong> distributes traffic across resources for availability and performance.</li>
 </ul>
 <p>VPN Gateway goes over the internet and is encrypted, ExpressRoute is a private line that does not. That contrast is a common exam point.</p>
@@ -69,6 +78,8 @@
 - <strong>Queue storage:</strong> messages between application components.
 - <strong>Table storage:</strong> large amounts of structured, non relational (NoSQL) data.
 - <strong>Disk storage:</strong> virtual disks attached to VMs.</p>
+<h3>Storage account types</h3>
+<p>Most data lives in a <strong>general purpose v2</strong> account, which supports blobs, files, queues, and tables. Performance comes in two tiers: <strong>Standard</strong> (on hard disks, for most workloads) and <strong>Premium</strong> (on solid state disks, for low latency needs such as busy databases).</p>
 <h3>Blob access tiers (by how often you read the data)</h3>
 <div class="tablewrap reveal"><table>
 <thead>
@@ -122,8 +133,10 @@
 <li><strong>Authentication</strong> proves who you are. <strong>Authorization</strong> decides what you are allowed to do. Authentication first, then authorization.</li>
 <li><strong>Single sign on (SSO):</strong> sign in once and access many applications.</li>
 <li><strong>Multi factor authentication (MFA):</strong> require more than one proof of identity, such as a password plus a code on your phone.</li>
+<li><strong>Passwordless authentication:</strong> sign in without a password using something you have and something you are, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.</li>
 <li><strong>Conditional Access:</strong> apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).</li>
 <li><strong>Microsoft Entra ID vs Active Directory Domain Services (AD DS):</strong> Entra ID is cloud based and built for web and modern apps, AD DS is the traditional on-premises directory. They are not the same, and are often connected in a hybrid setup.</li>
+<li><strong>Microsoft Entra Domain Services:</strong> managed domain services in Azure (such as domain join and group policy) without you having to build and patch your own domain controllers.</li>
 <li><strong>External identities:</strong> let guests and partners (B2B) or customers (B2C) sign in.</li>
 </ul>
 <h3>Role based access control (RBAC)</h3>

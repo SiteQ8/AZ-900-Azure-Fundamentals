@@ -12,7 +12,7 @@ A complete, free study resource for the **AZ-900** exam, built for a training by
   - Domain 3: Azure Management and Governance (30 to 35%)
 - **Cheat sheet**, a one page memory refresher for exam day.
 - **Hands on labs**, seven short exercises in the Azure free account.
-- **Practice quiz**, 25 interactive exam style questions with explanations.
+- **Practice quiz**, 35 interactive exam style questions with explanations.
 - **Glossary** of the acronyms and terms that matter.
 - **Resources**, the official Microsoft learning path, exam page, and free practice assessment.
 

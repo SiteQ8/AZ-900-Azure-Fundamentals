@@ -39,7 +39,7 @@ PAGES = [
      "desc": "Seven short exercises in the Azure free account that make the concepts real, with clean up so you are not charged."},
     {"slug": "quiz", "file": "quiz.md", "icon": "\U0001F3AF",
      "title": "Practice Quiz", "color": "#e11d48", "kind": "quiz",
-     "desc": "Twenty five exam style questions across the three domains, with an explanation for every answer and a score at the end."},
+     "desc": "Thirty five exam style questions across the three domains, with an explanation for every answer and a score at the end."},
     {"slug": "glossary", "file": "glossary.md", "icon": "\U0001F4D6",
      "title": "Glossary", "color": "#64748b", "kind": "doc",
      "desc": "The acronyms and terms that show up most on AZ-900, in plain language."},

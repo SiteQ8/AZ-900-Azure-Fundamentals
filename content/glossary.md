@@ -45,3 +45,17 @@
 - **Azure Monitor:** collects metrics and logs (with Log Analytics, Alerts, Application Insights).
 - **SLA (Service Level Agreement):** the provider's commitment to uptime and performance.
 - **TCO (Total Cost of Ownership):** the full cost of a solution, used to compare on-premises with cloud.
+- **Reservation:** a one or three year commitment to a resource for a large discount on steady workloads.
+- **Spot pricing:** deeply discounted spare capacity for workloads that can be interrupted.
+- **Azure Hybrid Benefit:** reusing existing Windows Server or SQL Server licenses to reduce cost.
+- **Public endpoint:** a service address reachable over the public internet.
+- **Private endpoint:** a private IP for a service inside your virtual network, keeping traffic off the public internet.
+- **Network security group (NSG):** rules that allow or deny network traffic to and from Azure resources.
+- **Passwordless authentication:** signing in without a password using Windows Hello, the Authenticator app, or a security key.
+- **Microsoft Entra Domain Services:** managed domain services in Azure, such as domain join and group policy, with no domain controllers to run.
+- **General purpose v2:** the standard storage account type, supporting blobs, files, queues, and tables.
+- **Premium storage:** storage on solid state disks for low latency workloads, versus Standard on hard disks.
+- **Availability set:** a grouping that spreads VMs across fault and update domains to reduce downtime.
+- **Fault domain:** a group of hardware sharing a power and network source, isolated from other fault domains.
+- **Update domain:** a group of resources updated together during planned maintenance, one domain at a time.
+- **Bicep:** a simpler language for writing Azure infrastructure as code that compiles to ARM templates.
