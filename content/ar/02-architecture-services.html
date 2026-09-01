@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>البنية والخدمات في Azure | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية.">
+<meta property="og:title" content="البنية والخدمات في Azure | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../../">الرئيسية</a><a href="../quiz.html">الاختبار</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose" style="--cat:#6b4fc9">
+<div class="phead"><span class="pico">🏗️</span><h1>البنية والخدمات في Azure</h1></div>
+<a class="langswitch" href="../02-architecture-services.html">English</a>
+<blockquote class="reveal">
+<p>النطاق الثاني من ثلاثة، وهو الأكبر بنسبة 35 إلى 40 بالمئة، وهو واسع يشمل البنية والحوسبة والشبكات والتخزين والهوية، ولذلك ركّز على أي خدمة تناسب أي حالة لا على الأسماء وحدها.</p>
+</blockquote>
+<h2 class="reveal">المكوّنات المعمارية الأساسية</h2>
+<h3>المناطق وأزواج المناطق ومناطق التوافر</h3>
+<ul>
+<li><strong>المنطقة (Region)</strong> مجموعة من مراكز البيانات في نطاق جغرافي واحد تنشر فيها مواردك.</li>
+<li><strong>زوج المناطق (Region pair)</strong> منطقتان في الجغرافيا نفسها تربطهما Azure للمرونة، فتُطرح التحديثات على واحدة تلو الأخرى وتتكرّر بعض الخدمات إلى الزوج للتعافي من الكوارث.</li>
+<li><strong>مناطق التوافر (Availability zones)</strong> مراكز بيانات منفصلة ماديًا داخل المنطقة الواحدة، لكل منها طاقة وتبريد وشبكة مستقلة، فتوزيع الموارد عليها يحمي التطبيق من فشل مركز بيانات.</li>
+<li><strong>المناطق السيادية</strong> نسخ معزولة من Azure لاحتياجات امتثال محددة مثل Azure Government.</li>
+</ul>
+<h3>التسلسل الإداري من الأعلى للأسفل</h3>
+<ol>
+<li><strong>مجموعات الإدارة (Management groups):</strong> حاويات تنظّم عدة اشتراكات وتطبّق الحوكمة عليها.</li>
+<li><strong>الاشتراكات (Subscriptions):</strong> حدود للفوترة والوصول تحوي الموارد، فتُحسب التكاليف وتُطبّق الحدود لكل اشتراك.</li>
+<li><strong>مجموعات الموارد (Resource groups):</strong> حاويات منطقية تجمع موارد تطبيق واحد، والمورد يقع في مجموعة واحدة فقط، وحذف المجموعة يحذف كل ما فيها.</li>
+<li><strong>الموارد (Resources):</strong> الخدمات التي تنشئها كجهاز افتراضي أو قاعدة بيانات أو حساب تخزين.</li>
+</ol>
+<p><strong>Azure Resource Manager (ARM)</strong> هو طبقة النشر والإدارة التي تمرّ عبرها كل الطلبات سواء من البوابة أو سطر الأوامر أو القوالب، فتفرض التحكم في الوصول وتتيح نشر الموارد معًا عبر قوالب ARM بوصفها بنية تحتية كشيفرة.</p>
+<h2 class="reveal">خدمات الحوسبة</h2>
+<ul>
+<li><strong>Virtual Machines:</strong> بنية تحتية كخدمة بتحكم كامل في نظام التشغيل، تستخدمها حين تحتاج إعدادًا محددًا أو نقل خادم قائم.</li>
+<li><strong>Virtual Machine Scale Sets:</strong> مجموعة أجهزة افتراضية متطابقة وموزّعة الحمل تتوسّع تلقائيًا مع الطلب.</li>
+<li><strong>Availability sets:</strong> توزّع الأجهزة على نطاقات الأعطال والتحديث داخل مركز البيانات لتفادي التوقّف بسبب عطل أو صيانة.</li>
+<li><strong>Azure App Service:</strong> منصة كخدمة لاستضافة تطبيقات الويب وواجهات البرمجة دون إدارة خوادم، مع توسّع مدمج.</li>
+<li><strong>Azure Container Instances (ACI):</strong> تشغيل حاوية واحدة بسرعة دون إدارة بنية.</li>
+<li><strong>Azure Kubernetes Service (AKS):</strong> Kubernetes مُدار لتنسيق كثير من الحاويات على نطاق واسع.</li>
+<li><strong>Azure Functions:</strong> شيفرة بلا خادم تعمل عند وقوع حدث، وتدفع فقط أثناء تشغيلها.</li>
+<li><strong>Azure Virtual Desktop:</strong> سطح مكتب وتطبيقات افتراضية تعمل في Azure وتصل إلى أي جهاز.</li>
+</ul>
+<p>قاعدة عملية: <strong>VM</strong> للتحكم الكامل، و<strong>App Service</strong> لتطبيقات الويب، و<strong>الحاويات</strong> للتحزيم والتوسّع، و<strong>Functions</strong> للمهام المدفوعة بالأحداث.</p>
+<h3>ما يحتاجه الجهاز الافتراضي</h3>
+<p>حين تنشئ جهازًا افتراضيًا تُنشأ أو تُربط موارد يعتمد عليها: <strong>حجم</strong> يحدد المعالج والذاكرة، و<strong>قرص نظام تشغيل</strong> وأقراص بيانات اختيارية، و<strong>بطاقة شبكة</strong>، و<strong>شبكة افتراضية ومقطع</strong>، و<strong>عنوان IP عام</strong> إن لزم، و<strong>مجموعة أمان شبكة</strong> تتحكم في حركة المرور المسموحة.</p>
+<h3>أين تستضيف التطبيق</h3>
+<ul>
+<li><strong>Virtual Machines:</strong> تحكم كامل في نظام التشغيل والبرامج، وأكبر مسؤولية.</li>
+<li><strong>الحاويات (ACI أو AKS):</strong> تحزم التطبيق مع اعتمادياته فيعمل كما هو في أي مكان ويتوسّع بسهولة.</li>
+<li><strong>App Service:</strong> استضافة مُدارة لتطبيقات الويب بأقل بنية تحتية تديرها.</li>
+</ul>
+<h2 class="reveal">خدمات الشبكات</h2>
+<ul>
+<li><strong>Virtual Network (VNet):</strong> شبكتك الخاصة في Azure، مقسّمة إلى <strong>مقاطع (subnets)</strong> تتواصل مواردك عبرها بأمان.</li>
+<li><strong>VNet peering:</strong> يربط شبكتين افتراضيتين لتتواصلا كشبكة واحدة.</li>
+<li><strong>VPN Gateway:</strong> اتصال مشفّر بين شبكتك داخل المؤسسة و Azure عبر الإنترنت العام.</li>
+<li><strong>ExpressRoute:</strong> اتصال خاص ومخصص بـ Azure لا يمرّ عبر الإنترنت العام، لموثوقية وسرعة أعلى.</li>
+<li><strong>Azure DNS:</strong> استضافة نطاقاتك وترجمة الأسماء إلى عناوين IP على بنية Azure.</li>
+<li><strong>النقاط العامة والخاصة (endpoints):</strong> النقطة العامة تُوصل عبر الإنترنت، بينما <strong>النقطة الخاصة</strong> تمنح الخدمة عنوان IP خاصًا داخل شبكتك فتبقى حركتها على شبكة Azure الداخلية.</li>
+</ul>
+<p>الفرق المتكرر في الاختبار: <strong>VPN Gateway</strong> مشفّر ويمرّ عبر الإنترنت، و<strong>ExpressRoute</strong> خط خاص لا يمرّ عبره.</p>
+<h2 class="reveal">خدمات التخزين</h2>
+<p>كل شيء يقع في <strong>حساب تخزين (storage account)</strong>، وأهم خدمات البيانات:
+- <strong>Blob:</strong> كميات هائلة من البيانات غير المهيكلة كالصور والفيديو والنسخ الاحتياطية.
+- <strong>Azure Files:</strong> مشاركات ملفات مُدارة تركّبها كمحرّك شبكة.
+- <strong>Queue:</strong> رسائل بين مكوّنات التطبيق.
+- <strong>Table:</strong> كميات كبيرة من البيانات المهيكلة غير العلائقية.
+- <strong>Disk:</strong> أقراص افتراضية تُربط بالأجهزة.</p>
+<h3>أنواع حسابات التخزين</h3>
+<p>معظم البيانات في حساب <strong>general purpose v2</strong> الذي يدعم blobs و files و queues و tables، وطبقتا الأداء هما <strong>Standard</strong> على الأقراص الصلبة لأغلب الأحمال، و<strong>Premium</strong> على أقراص الحالة الصلبة لزمن استجابة منخفض.</p>
+<h3>طبقات الوصول لـ Blob</h3>
+<div class="tablewrap reveal"><table>
+<thead>
+<tr>
+<th>الطبقة</th>
+<th>الاستخدام</th>
+<th>ملمح التكلفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot</td>
+<td>بيانات يُوصل إليها كثيرًا</td>
+<td>تخزين أعلى ووصول أقل</td>
+</tr>
+<tr>
+<td>Cool</td>
+<td>نادرة الوصول، تُحفظ 30 يومًا فأكثر</td>
+<td>تخزين أقل ووصول أعلى</td>
+</tr>
+<tr>
+<td>Cold</td>
+<td>نادرة جدًا، تُحفظ 90 يومًا فأكثر</td>
+<td>تخزين أقل ووصول أعلى</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>نادرة جدًا وغير متصلة، 180 يومًا فأكثر</td>
+<td>أقل تخزين وأعلى وصول ووقت استرجاع</td>
+</tr>
+</tbody>
+</table></div>
+<h3>خيارات التكرار</h3>
+<ul>
+<li><strong>LRS:</strong> ثلاث نسخ في مركز بيانات واحد، الأرخص والأقل مرونة.</li>
+<li><strong>ZRS:</strong> نسخ عبر مناطق التوافر في منطقة واحدة.</li>
+<li><strong>GRS:</strong> نسخ في منطقتك ونسخة في المنطقة المزدوجة.</li>
+<li><strong>GZRS:</strong> يجمع تكرار المناطق مع نسخة في المنطقة المزدوجة، وهو الأكثر مرونة.</li>
+</ul>
+<h3>نقل البيانات إلى Azure</h3>
+<ul>
+<li><strong>AzCopy</strong> أداة سطر أوامر للنسخ من وإلى التخزين، و<strong>Storage Explorer</strong> تطبيق رسومي، و<strong>Azure File Sync</strong> لمركزة المشاركات، و<strong>Azure Migrate</strong> لتقييم الخوادم والتطبيقات ونقلها، و<strong>Azure Data Box</strong> جهاز مادي تشحنه Microsoft لنقل كميات ضخمة دون اتصال.</li>
+</ul>
+<h2 class="reveal">الهوية والوصول والأمن</h2>
+<ul>
+<li><strong>Microsoft Entra ID</strong> (المعروف سابقًا بـ Azure Active Directory) خدمة الهوية والوصول السحابية في Azure، تدير المستخدمين والمجموعات وتسجيل الدخول إلى Azure وآلاف التطبيقات.</li>
+<li><strong>المصادقة (Authentication)</strong> تثبت من أنت، و<strong>التخويل (Authorization)</strong> يحدّد ما يُسمح لك به، والمصادقة أولًا ثم التخويل.</li>
+<li><strong>الدخول الموحّد (SSO):</strong> تسجّل الدخول مرة واحدة فتصل إلى تطبيقات كثيرة.</li>
+<li><strong>المصادقة متعددة العوامل (MFA):</strong> تطلب أكثر من دليل على هويتك كرمز على هاتفك مع كلمة المرور.</li>
+<li><strong>المصادقة بلا كلمة مرور (Passwordless):</strong> تسجيل دخول دون كلمة مرور عبر Windows Hello أو تطبيق Authenticator أو مفتاح أمان، وهو أأمن وأسهل.</li>
+<li><strong>Conditional Access:</strong> يطبّق قواعد الدخول حسب إشارات كالمستخدم والموقع والجهاز والمخاطرة، مثل طلب MFA من خارج المكتب.</li>
+<li><strong>Microsoft Entra Domain Services:</strong> خدمات نطاق مُدارة في Azure كالانضمام للنطاق وسياسة المجموعة دون تشغيل وحدات تحكم نطاق بنفسك، وهي غير Active Directory Domain Services التقليدية داخل المؤسسة.</li>
+<li><strong>الهويات الخارجية:</strong> تتيح دخول الشركاء والضيوف والعملاء.</li>
+</ul>
+<h3>التحكم في الوصول المبني على الأدوار (RBAC)</h3>
+<p>يمنح RBAC كل شخص أقل صلاحية يحتاجها عبر إسناد <strong>دور</strong> عند <strong>نطاق</strong> يكون مجموعة إدارة أو اشتراكًا أو مجموعة موارد أو موردًا، ويُورَّث الوصول إلى ما تحت النطاق.</p>
+<h3>الثقة الصفرية والدفاع في العمق</h3>
+<ul>
+<li><strong>الثقة الصفرية:</strong> لا تثق تلقائيًا، وتحقّق من كل طلب، وافترض حدوث اختراق.</li>
+<li><strong>الدفاع في العمق:</strong> طبقات حماية متعددة من هوية وشبكة وحوسبة وتطبيق وبيانات، فإن سقطت واحدة صمدت التي تليها.</li>
+<li><strong>Microsoft Defender for Cloud:</strong> يراقب وضعك الأمني ويمنحك درجة أمان ويحمي الأحمال عبر Azure وخارجها.</li>
+</ul>
+<h2 class="reveal">خلاصة سريعة</h2>
+<ul>
+<li>التسلسل: مجموعات الإدارة تحوي الاشتراكات التي تحوي مجموعات الموارد التي تحوي الموارد، كلها عبر Azure Resource Manager.</li>
+<li>المناطق تجمع مراكز البيانات، ومناطق التوافر تحمي داخل المنطقة، وأزواج المناطق تحمي عبر المناطق.</li>
+<li>الحوسبة: VM للتحكم، و App Service لتطبيقات الويب، والحاويات للتوسّع، و Functions للأحداث.</li>
+<li>VPN Gateway مشفّر عبر الإنترنت، و ExpressRoute خط خاص.</li>
+<li>طبقات التخزين تقايض تكلفة التخزين بتكلفة الوصول، والتكرار يقايض التكلفة بالمرونة من LRS إلى GZRS.</li>
+<li>Entra ID يدير الهوية، و MFA و Conditional Access يقوّيان الدخول، و RBAC يمنح أقل صلاحية عند نطاق.</li>
+</ul>
+<div class="pagefoot"><a href="../../">&rarr; العودة إلى كل الأقسام</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>

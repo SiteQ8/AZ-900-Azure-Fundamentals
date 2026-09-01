@@ -16,6 +16,7 @@ A complete, free study resource for the **AZ-900** exam, built for a training by
 - **Glossary** of the acronyms and terms that matter.
 - **Resources**, the official Microsoft learning path, exam page, and free practice assessment.
 - **Printable one page PDF handout**: [AZ-900-Quick-Reference.pdf](AZ-900-Quick-Reference.pdf), a dense quick reference for the room.
+- **Arabic study notes** for the three domains and the cheat sheet, for Arabic speaking students, with a language switch on each page.
 
 ## Exam facts
 

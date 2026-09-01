@@ -163,3 +163,16 @@ section{padding:44px 0}
   .navlinks a:not(.theme-toggle){display:none}
   .q-card{padding:20px}
 }
+
+/* ===== Arabic / RTL pages ===== */
+html[dir="rtl"] body{font-family:'IBM Plex Sans Arabic','Inter',sans-serif}
+html[dir="rtl"] .prose,html[dir="rtl"] .phead,html[dir="rtl"] .sec-head{text-align:right}
+html[dir="rtl"] .prose ul,html[dir="rtl"] .prose ol{margin:0 22px 18px 0}
+html[dir="rtl"] .prose th,html[dir="rtl"] .prose td{text-align:right}
+html[dir="rtl"] .prose blockquote{border-left:0;border-right:4px solid var(--accent);border-radius:10px 0 0 10px}
+html[dir="rtl"] .progress{left:auto;right:0}
+html[dir="rtl"] .prose h2{letter-spacing:0}
+
+/* language switch pill */
+.langswitch{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-wash);border:1px solid var(--accent-mid);border-radius:20px;padding:5px 15px;margin:12px 0 4px}
+.langswitch:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 20%,var(--surface))}

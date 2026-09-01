@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>الإدارة والحوكمة | AZ-900: Microsoft Azure Fundamentals</title>
+<meta name="description" content="إدارة التكلفة، والحوكمة بـ Policy والأقفال، ونشر الموارد، والمراقبة بـ Azure Monitor.">
+<meta property="og:title" content="الإدارة والحوكمة | AZ-900: Microsoft Azure Fundamentals">
+<meta property="og:description" content="إدارة التكلفة، والحوكمة بـ Policy والأقفال، ونشر الموارد، والمراقبة بـ Azure Monitor.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<nav class="nav"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../../">الرئيسية</a><a href="../quiz.html">الاختبار</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
+<main class="wrap prose" style="--cat:#0b8a6b">
+<div class="phead"><span class="pico">⚙️</span><h1>الإدارة والحوكمة</h1></div>
+<a class="langswitch" href="../03-management-governance.html">English</a>
+<blockquote class="reveal">
+<p>النطاق الثالث من ثلاثة بنسبة 30 إلى 35 بالمئة، ويقلّل كثيرون من دراسته لأن أدواته خاصة بـ Azure بلا مقابل عام، ولذلك أعطه من الوقت مثل النطاق الثاني.</p>
+</blockquote>
+<h2 class="reveal">إدارة التكلفة</h2>
+<h3>ما يؤثر في تكلفتك</h3>
+<ul>
+<li><strong>نوع المورد وحجمه وإعداداته</strong>، فالجهاز الأكبر أغلى.</li>
+<li><strong>المنطقة</strong>، فالأسعار تختلف بين المناطق، ونقل البيانات بينها قد يضيف تكلفة.</li>
+<li><strong>الوارد والصادر:</strong> الداخل عادة مجاني، والخارج غالبًا مدفوع.</li>
+<li><strong>نموذج الفوترة:</strong> دفع حسب الاستخدام أو حجوزات أو Azure Hybrid Benefit.</li>
+</ul>
+<h3>أدوات التقدير والضبط</h3>
+<ul>
+<li><strong>Pricing Calculator:</strong> يقدّر تكلفة الخدمات قبل نشرها.</li>
+<li><strong>TCO Calculator:</strong> يقارن تكلفة التشغيل داخل المؤسسة بتكلفتها في Azure.</li>
+<li><strong>Microsoft Cost Management:</strong> يحلّل الإنفاق الفعلي ويضبط <strong>الميزانيات</strong> وينبّهك عند الاقتراب من الحد.</li>
+<li><strong>الوسوم (Tags):</strong> تسميات باسم وقيمة تُلصق بالموارد كالقسم أو المشروع لتنظيم التكلفة والتقرير عنها.</li>
+</ul>
+<p>الحجوزات والتسعير الفوري يخفضان التكلفة، فالحجز التزام لسنة أو ثلاث مقابل خصم، والفوري يستخدم السعة الفائضة بثمن زهيد للأحمال التي تحتمل الانقطاع.</p>
+<h2 class="reveal">الحوكمة والامتثال</h2>
+<ul>
+<li><strong>Azure Policy:</strong> يفرض قواعد على الموارد مثل السماح بمناطق معينة أو اشتراط وسم، ويقرّر مدى الامتثال عبر مواردك.</li>
+<li><strong>أقفال الموارد (Resource locks):</strong> تمنع التغيير أو الحذف غير المقصود، فقفل <strong>CanNotDelete</strong> يسمح بالتعديل ويمنع الحذف، وقفل <strong>ReadOnly</strong> يمنع الاثنين، وتُطبّق الأقفال حتى على المالكين.</li>
+<li><strong>Microsoft Purview:</strong> يحكم بياناتك ويفهمها عبر المؤسسة بما في ذلك التصنيف والنسب.</li>
+</ul>
+<p>القاعدة تعمل مع القفل، فالقاعدة تفرض كيف تبدو الموارد، والقفل يحمي ما هو قائم فعلًا.</p>
+<h2 class="reveal">إدارة الموارد ونشرها</h2>
+<ul>
+<li><strong>بوابة Azure (Portal):</strong> الوحدة الرسومية على الويب لإدارة كل شيء.</li>
+<li><strong>Azure Cloud Shell:</strong> صدفة على المتصفح بأدوات مثبّتة مسبقًا تعمل بـ <strong>Azure CLI</strong> أو <strong>Azure PowerShell</strong>.</li>
+<li><strong>Azure CLI و PowerShell:</strong> طرق سطر أوامر لأتمتة الإدارة من جهازك.</li>
+<li><strong>Azure Arc:</strong> يمدّ إدارة Azure وحوكمتها إلى خوادم و Kubernetes وخدمات خارج Azure سواء داخل المؤسسة أو في سحب أخرى.</li>
+<li><strong>قوالب ARM و Bicep:</strong> بنية تحتية كشيفرة، تصف ما تريده في ملف فتصبح عمليات النشر قابلة للتكرار ومتّسقة.</li>
+</ul>
+<p>البوابة للتعلّم والمهام المفردة، وسطر الأوامر والشيفرة للأتمتة المتكررة على نطاق واسع.</p>
+<h2 class="reveal">لماذا تفيد البنية التحتية كشيفرة</h2>
+<p>وصف مواردك في قالب ARM أو ملف Bicep يجعل النشر <strong>قابلًا للتكرار</strong> فتحصل على النتيجة نفسها كل مرة، و<strong>متّسقًا</strong> بين البيئات كالاختبار والإنتاج، و<strong>قابلًا للمراجعة وحفظ الإصدارات</strong> كأي شيفرة، فأنت تصف الحالة المطلوبة و Azure Resource Manager يحققها.</p>
+<h2 class="reveal">المراقبة</h2>
+<ul>
+<li><strong>Azure Advisor:</strong> توصيات مخصصة عبر التكلفة والأمن والموثوقية والأداء والتميّز التشغيلي.</li>
+<li><strong>Azure Service Health:</strong> حالة خدمات Azure التي تؤثر فيك بما في ذلك الأعطال والصيانة المخططة لمواردك.</li>
+<li><strong>Azure Monitor:</strong> المنصّة التي تجمع المقاييس والسجلات من مواردك، وتشمل:</li>
+<li><strong>Log Analytics:</strong> استعلام السجلات المجموعة وتحليلها.</li>
+<li><strong>تنبيهات Azure Monitor:</strong> إشعار أو إجراء عند تحقّق شرط.</li>
+<li><strong>Application Insights:</strong> مراقبة أداء تطبيقاتك وسلوكها.</li>
+</ul>
+<p>فرق سريع: <strong>Advisor</strong> يوصي بتحسينات، و<strong>Service Health</strong> يخبرك إن كان في Azure نفسه مشكلة، و<strong>Azure Monitor</strong> يجمع بياناتك ويحلّلها.</p>
+<h2 class="reveal">خلاصة سريعة</h2>
+<ul>
+<li>التكلفة تعتمد على النوع والحجم والمنطقة والصادر، قدّرها بـ Pricing و TCO، واضبطها بـ Cost Management والميزانيات والوسوم.</li>
+<li>Azure Policy يفرض القواعد ويقرّر الامتثال، والأقفال تمنع التغيير أو الحذف.</li>
+<li>تُدار عبر البوابة و Cloud Shell و CLI و PowerShell و Arc والبنية التحتية كشيفرة.</li>
+<li>Advisor يوصي، و Service Health يبلّغ حالة Azure، و Azure Monitor يجمع ويحلّل.</li>
+</ul>
+<div class="pagefoot"><a href="../../">&rarr; العودة إلى كل الأقسام</a></div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
+<script>(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add("js");
+  var slice = function (x) { return Array.prototype.slice.call(x); };
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* theme toggle (initial theme is set by an inline script in <head>) */
+  var tbtn = d.getElementById("theme-toggle");
+  function setIcon() {
+    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  }
+  setIcon();
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("az900-theme", next); } catch (e) {}
+    setIcon();
+  });
+
+  /* reading progress + back to top */
+  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
+  function onScroll() {
+    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
+    if (totop) totop.classList.toggle("show", scrollY > 500);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+
+  /* scroll reveal */
+  var reveals = slice(d.querySelectorAll(".reveal"));
+  if (!reduce && "IntersectionObserver" in window && reveals.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add("in"); });
+
+  /* animated counters */
+  var counters = slice(d.querySelectorAll("[data-count]"));
+  function runCounter(el) {
+    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
+    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+    });
+  }
+  if ("IntersectionObserver" in window && counters.length) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { co.observe(el); });
+  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
+    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
+    var parts = [];
+    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
+    var t0 = performance.now();
+    (function frame(ts) {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
+      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
+    })(t0);
+  }
+
+  /* multiple choice quiz */
+  var quizEl = d.getElementById("quiz");
+  if (quizEl) {
+    var data = [];
+    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
+    var i = 0, score = 0, answered = false;
+    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
+      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
+      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
+      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
+      progwrap = d.getElementById("q-progwrap");
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    function render() {
+      answered = false;
+      var it = data[i];
+      qtext.textContent = it.q;
+      opts.innerHTML = "";
+      it.opts.forEach(function (o, idx) {
+        var b = d.createElement("button");
+        b.className = "q-opt";
+        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
+        b.addEventListener("click", function () { choose(idx, b); });
+        opts.appendChild(b);
+      });
+      fb.style.display = "none"; fb.className = "q-fb";
+      next.style.display = "none";
+      pv.textContent = "Question " + (i + 1) + " of " + data.length;
+      if (bar) bar.style.width = (i / data.length * 100) + "%";
+    }
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+      var it = data[i], correct = it.opts[idx].c;
+      if (correct) score++;
+      var buttons = slice(opts.querySelectorAll(".q-opt"));
+      buttons.forEach(function (b, j) {
+        b.classList.add("done");
+        if (it.opts[j].c) b.classList.add("correct");
+      });
+      if (!correct) btn.classList.add("wrong");
+      fb.style.display = "block";
+      fb.className = "q-fb " + (correct ? "ok" : "no");
+      fb.innerHTML = "<b>" + (correct ? "Correct." : "Not quite.") + "</b> " + it.why;
+      next.style.display = "inline-flex";
+      next.textContent = (i < data.length - 1) ? "Next question" : "See your result";
+      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
+    }
+    function showResult() {
+      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
+      result.style.display = "block";
+      var pct = Math.round(score / data.length * 100);
+      var pass = pct >= 70;
+      var msg = pass ? "That is a passing score. You are ready, keep it up." : "Below the 70 percent pass mark, review the notes and try again.";
+      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
+        + '<div class="q-score">' + score + " / " + data.length + '</div>'
+        + '<div class="q-pct">' + pct + '%</div>'
+        + '<p class="q-final">' + msg + "</p>"
+        + '<button class="q-retry">Try again</button>';
+      if (pass) confetti();
+      result.querySelector(".q-retry").addEventListener("click", function () {
+        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
+        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
+    render();
+  }
+})();
+</script>
+</body></html>

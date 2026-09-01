@@ -65,6 +65,13 @@ AGENDA = [
 FACTS = [(3, "Domains"), (700, "Score to pass, of 1000"), (45, "Minutes, about"),
          (50, "Questions, about"), (99, "USD to sit the exam")]
 
+AR = {
+    "01-cloud-concepts": ("مفاهيم السحابة", "الحوسبة السحابية وفوائدها، وأنواع الخدمات ونماذج النشر، ونموذج المسؤولية المشتركة."),
+    "02-architecture-services": ("البنية والخدمات في Azure", "المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية."),
+    "03-management-governance": ("الإدارة والحوكمة", "إدارة التكلفة، والحوكمة بـ Policy والأقفال، ونشر الموارد، والمراقبة بـ Azure Monitor."),
+    "cheat-sheet": ("المرجع السريع", "مراجعة سريعة من صفحة واحدة تغطي كل النطاقات، اقرأها صباح الاختبار."),
+}
+
 CHROME = ('<div class="progress" id="progress"></div>\n'
           '<button class="totop" id="totop" aria-label="Back to top">\u2191</button>\n')
 THEME_INIT = "<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>\n"
@@ -74,9 +81,11 @@ def esc(s):
     return html.escape(str(s))
 
 
-def head(title, desc, css):
+def head(title, desc, css, rtl=False):
+    arfont = ('<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">\n') if rtl else ""
+    htmlopen = '<html lang="ar" dir="rtl">' if rtl else '<html lang="en">'
     return (
-        '<!doctype html>\n<html lang="en"><head>\n'
+        '<!doctype html>\n' + htmlopen + '<head>\n'
         '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         + THEME_INIT +
         '<title>' + esc(title) + '</title>\n'
@@ -88,6 +97,7 @@ def head(title, desc, css):
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">\n'
+        + arfont +
         '<link rel="stylesheet" href="' + css + '">\n'
         '</head>\n<body>\n' + CHROME
     )
@@ -121,8 +131,8 @@ def md_body(path):
     return body
 
 
-def page_footer():
-    return '<div class="pagefoot"><a href="../">&larr; Back to all sections</a></div>\n'
+def page_footer(home="../", label="Back to all sections", arrow="&larr;"):
+    return '<div class="pagefoot"><a href="' + home + '">' + arrow + ' ' + label + '</a></div>\n'
 
 
 def build_page(page):
@@ -133,6 +143,8 @@ def build_page(page):
     out += '<div class="phead"><span class="pico">' + page["icon"] + "</span><h1>" + esc(page["title"]) + "</h1></div>\n"
     if badge:
         out += badge + "\n"
+    if page["slug"] in AR:
+        out += '<a class="langswitch" href="ar/' + page["slug"] + '.html">العربية</a>\n' 
     out += md_body(os.path.join(HERE, "content", page["file"])) + "\n"
     out += page_footer()
     out += "</main>\n" + site_footer() + "</body></html>\n"
@@ -177,6 +189,21 @@ def build_quiz(page):
     out += page_footer()
     out += "</main>\n" + site_footer() + "</body></html>\n"
     with open(os.path.join(HERE, "content", "quiz.html"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+
+
+def build_ar_page(slug):
+    pg = next(p for p in PAGES if p["slug"] == slug)
+    ar_title, ar_desc = AR[slug]
+    out = head(ar_title + " | " + COURSE, ar_desc, "../../style.css", rtl=True)
+    out += nav("../../", [("الرئيسية", "../../"), ("الاختبار", "../quiz.html")])
+    out += '<main class="wrap prose" style="--cat:' + pg["color"] + '">\n'
+    out += '<div class="phead"><span class="pico">' + pg["icon"] + "</span><h1>" + esc(ar_title) + "</h1></div>\n"
+    out += '<a class="langswitch" href="../' + slug + '.html">English</a>\n'
+    out += md_body(os.path.join(HERE, "content", "ar", slug + ".md")) + "\n"
+    out += page_footer("../../", "العودة إلى كل الأقسام", "&rarr;")
+    out += "</main>\n" + site_footer() + "</body></html>\n"
+    with open(os.path.join(HERE, "content", "ar", slug + ".html"), "w", encoding="utf-8") as fh:
         fh.write(out)
 
 
@@ -228,6 +255,16 @@ def build_index():
                 '<span class="go">Open &rarr;</span></a>\n')
     out += "</div></section>\n"
     # agenda
+    out += '<section id="arabic"><div class="sec-head"><h2>Arabic study notes</h2><p>The core domain notes in Arabic, for Arabic speaking students. \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629.</p></div>\n'
+    out += '<div class="cards">\n'
+    for slug in AR:
+        apg = next(p for p in PAGES if p["slug"] == slug)
+        at, ad = AR[slug]
+        out += ('<a class="card reveal" dir="rtl" style="--cat:' + apg["color"] + '" href="content/ar/' + slug + '.html">'
+                '<span class="chip">' + apg["icon"] + "</span>"
+                "<h3>" + esc(at) + "</h3><p>" + esc(ad) + "</p>"
+                '<span class="go">افتح الملاحظات &larr;</span></a>\n')
+    out += "</div></section>\n"
     out += '<section id="agenda"><div class="sec-head"><h2>Training agenda</h2><p>A suggested plan for the session on ' + esc(DATE) + '. Times are a guide.</p></div>\n'
     out += '<div class="agenda reveal">\n'
     for t, act in AGENDA:
@@ -244,6 +281,8 @@ def build():
             build_quiz(p)
         else:
             build_page(p)
+    for slug in AR:
+        build_ar_page(slug)
     build_index()
     print("built index.html and", len(PAGES), "pages,", len(parse_quiz()), "quiz questions")
 
