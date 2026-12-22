@@ -17,15 +17,13 @@ Open it at https://siteq8.github.io/AZ-900-Azure-Fundamentals/.
 
 ## The exam
 
-| | |
+| Domain | Share of the exam |
 | --- | --- |
 | Cloud concepts | 25 to 30% |
 | Azure architecture and services | 35 to 40% |
 | Management and governance | 30 to 35% |
-| Pass mark | 700 out of 1000 |
-| Length | 45 minutes, and usually 40 to 60 questions |
-| Fee | set by the country you take it in, 99 USD in the United States |
-| Prerequisites | none, and the exam has no hands-on labs |
+
+You have 45 minutes for what is usually 40 to 60 questions, and the pass mark is 700 out of 1000. The fee depends on the country you take it in and is 99 USD in the United States. There are no prerequisites and no hands-on labs.
 
 The notes follow the [skills measured](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900) as Microsoft published them on 20 July 2026. Check the [official exam page](https://learn.microsoft.com/credentials/certifications/exams/az-900/) before you book, because Microsoft changes these details.
 
