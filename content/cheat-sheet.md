@@ -9,7 +9,7 @@
 ## Deployment models
 - **Public** is shared and offered to anyone, **private** serves one organization, **hybrid** combines the two.
 
-## Money
+## Cost
 - **CapEx** is paid upfront for assets, **OpEx** is ongoing and follows use. The cloud is OpEx.
 - Estimate with the **Pricing Calculator**, follow and budget in **Cost Management**, organize with **tags**.
 - Pay as you go has no commitment, reservations and savings plans give a discount for 1 or 3 years, spot is cheap and can be interrupted, Azure Hybrid Benefit reuses your licenses.
@@ -19,7 +19,7 @@
 - A **region** groups datacenters, an **availability zone** protects within a region, a **region pair** protects across two regions.
 
 ## Compute, what to use when
-- **VM** for full control, **App Service** for web apps, **Container Instances** for one container, **AKS** for many, **Functions** for event driven code, **Virtual Desktop** for desktops.
+- **VM** for full control, **App Service** for web apps, **Container Instances** for one container, **AKS** for many, **Functions** for event-driven code, **Virtual Desktop** for desktops.
 - **A VM needs** a size, an OS disk, a network interface, a VNet and subnet, and a network security group. Data disks and a public IP are optional.
 
 ## Networking
@@ -31,11 +31,11 @@
 - **Blob** for unstructured data, **Files** for shares, **Queue** for messages, **Table** for NoSQL, **Disk** for VM disks.
 - Tiers: **Hot, Cool, Cold, Archive**. Storage gets cheaper and access gets dearer.
 - Redundancy: **LRS, ZRS, GRS, GZRS**. Resilience and cost both rise.
-- The usual account is **general purpose v2**. **Standard** is on hard disks, **Premium** on solid state disks for low latency. **Data Box** moves very large amounts offline.
+- The usual account is **general-purpose v2**. **Standard** is on hard disks, **Premium** on solid-state disks for low latency. **Data Box** moves very large amounts offline.
 
 ## Identity and security
 - **Microsoft Entra ID** (was Azure AD) is cloud identity. **Authentication** is who you are, **authorization** is what you can do.
-- **MFA** adds a second proof, **SSO** is one sign in for many apps, **Conditional Access** sets rules for sign in, **passwordless** is more secure than a password, **Entra Domain Services** gives managed domain join and group policy.
+- **MFA** adds a second proof, **SSO** is one sign-in for many apps, **Conditional Access** sets rules for sign-in, **passwordless** is more secure than a password, **Entra Domain Services** gives managed domain join and group policy.
 - **RBAC** grants least privilege with a role at a scope, and access is inherited below it.
 - **Zero Trust** always verifies, **defense in depth** layers protection, **Defender for Cloud** watches your posture.
 
@@ -49,4 +49,4 @@
 
 ## About the exam
 - Three domains: cloud concepts (25 to 30%), architecture and services (35 to 40%), management and governance (30 to 35%).
-- The pass mark is **700 out of 1000**, in **45 minutes**, usually with **40 to 60 questions**, no hands on labs and no prerequisites.
+- The pass mark is **700 out of 1000**, in **45 minutes**, usually with **40 to 60 questions**, with no hands-on labs and no prerequisites.

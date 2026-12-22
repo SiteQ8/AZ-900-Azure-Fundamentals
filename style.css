@@ -102,7 +102,7 @@ th,td{padding:12px 24px 12px 0;border-bottom:1px solid var(--line);text-align:st
 .text ol li::marker{color:var(--soft)}
 .text strong{font-weight:600}
 .text a{overflow-wrap:anywhere}
-.text code{padding:1px 6px;border-radius:4px;background:var(--tint);font:400 .9375em/1.5 var(--mono);direction:ltr;unicode-bidi:isolate}
+.text code{padding:1px 6px;border-radius:4px;background:var(--tint);font:400 .9375em/1.5 var(--mono);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .wide{margin-top:18px;overflow-x:auto}
 .wide th{background:var(--tint);font-weight:600}
 .wide :is(th,td){padding:11px 14px}
@@ -166,15 +166,19 @@ th,td{padding:12px 24px 12px 0;border-bottom:1px solid var(--line);text-align:st
   .foot .w{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
-  .top{gap:8px 16px;min-height:68px}
+  .top{gap:8px 14px;min-height:68px}
+  .top .lnk{font-size:.875rem}
   .far{display:none}
-  .home{gap:12px}
+  .home{gap:10px}
+  .home b{font-size:1rem}
   .text h2{margin-top:44px;font-size:1.375rem}
   .quiz h2{font-size:1.25rem}
   .wide table{font-size:.875rem}
   .wide :is(th,td){padding:10px 4px;hyphens:auto}
   #day th{width:4.500rem}
 }
+/* on a narrow phone the mark stands alone on the front page, its title is right below */
+@media(max-width:400px){span.home b{display:none}}
 @media print{
   @page{size:A4;margin:12mm}
   :root,html[data-theme="dark"]{--paper:#fff;--ink:#111;--soft:#333;--line:#bbb;--edge:#888;--tint:#fff;--link:#0c4a8a}

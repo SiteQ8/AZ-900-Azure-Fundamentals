@@ -27,13 +27,13 @@ Policy and locks complete each other: a policy decides what resources may look l
 
 ## Managing and deploying resources
 
-- **Azure portal:** the web based graphical console for managing everything.
-- **Azure Cloud Shell:** a browser based shell with tools preinstalled, running either **Azure CLI** (cross platform commands) or **Azure PowerShell** (cmdlets).
-- **Azure CLI and PowerShell:** command line ways to automate management from your own machine.
+- **Azure portal:** the web-based graphical console for managing everything.
+- **Azure Cloud Shell:** a browser-based shell with tools preinstalled, running either **Azure CLI** (cross-platform commands) or **Azure PowerShell** (cmdlets).
+- **Azure CLI and PowerShell:** command-line ways to automate management from your own machine.
 - **Azure Arc:** extend Azure management and governance to servers, Kubernetes, and services running on-premises, at the edge, or in other clouds.
 - **ARM templates and Bicep:** infrastructure as code, declaring what you want in a file so deployments are repeatable and consistent.
 
-Use the portal to learn and for one off tasks, and the command line and code for what repeats and grows.
+Use the portal to learn and for one-off tasks, and the command line and code for what repeats and grows.
 
 ## Monitoring
 
@@ -48,7 +48,7 @@ In short: **Advisor** recommends improvements, **Service Health** tells you if A
 
 ## What infrastructure as code gives you
 
-Declaring your resources in an ARM template or a Bicep file makes deployments **repeatable**, so you get the same result every time, **consistent** across environments like test and production, and **reviewable and version controlled** like any other code. You describe the desired state, and Azure Resource Manager makes it real.
+Declaring your resources in an ARM template or a Bicep file makes deployments **repeatable**, so you get the same result every time, **consistent** across environments like test and production, and **reviewable and version-controlled** like any other code. You describe the desired state, and Azure Resource Manager makes it real.
 
 ## Domain 3 in short
 

@@ -16,13 +16,13 @@
 - [x] Scaling up (vertical scaling)
 - [ ] Scaling out (horizontal scaling)
 - [ ] Load balancing
-- [ ] Geo replication
+- [ ] Geo-replication
 > Adding more power to one machine is scaling up, or vertical scaling. Adding more machines is scaling out.
 
 ## Which cost type describes an upfront purchase of physical servers?
 - [x] Capital expenditure (CapEx)
 - [ ] Operational expenditure (OpEx)
-- [ ] Consumption based cost
+- [ ] Consumption-based cost
 - [ ] Reserved cost
 > A large upfront purchase of physical assets is CapEx. The cloud shifts spending to OpEx, paid as you use.
 
@@ -52,7 +52,7 @@
 - [x] Azure App Service
 - [ ] Virtual Machine Scale Sets
 - [ ] Azure Virtual Desktop
-> App Service is PaaS for hosting web apps and APIs with no server management, with built in scaling.
+> App Service is PaaS for hosting web apps and APIs with no server management and with built-in scaling.
 
 ## You need a private, dedicated connection to Azure that does not use the public internet. Which service?
 - [ ] VPN Gateway
@@ -80,7 +80,7 @@
 - [ ] ZRS
 - [x] GZRS
 - [ ] Snapshot
-> Geo zone redundant storage (GZRS) combines zone redundancy in your region with a copy in the paired region, the most resilient option.
+> Geo-zone-redundant storage (GZRS) combines zone redundancy in your region with a copy in the paired region, the most resilient option.
 
 ## What is the difference between authentication and authorization?
 - [x] Authentication proves who you are, authorization decides what you can do
@@ -96,12 +96,12 @@
 - [ ] Azure Arc
 > Azure Active Directory was renamed Microsoft Entra ID. It is not the same as on-premises Active Directory Domain Services.
 
-## Which feature applies sign in rules based on signals such as user, location, and risk?
-- [ ] Single sign on
-- [ ] Role based access control
+## Which feature applies sign-in rules based on signals such as user, location, and risk?
+- [ ] Single sign-on
+- [ ] Role-based access control
 - [x] Conditional Access
-- [ ] Multi factor authentication
-> Conditional Access evaluates signals like user, device, location, and risk to decide whether and how to allow sign in.
+- [ ] Multifactor authentication
+> Conditional Access evaluates signals like user, device, location, and risk to decide whether and how to allow sign-in.
 
 ## RBAC grants access by assigning a role at a scope. Which is NOT a valid scope?
 - [ ] Management group
@@ -166,12 +166,12 @@
 - [ ] 600 out of 1000
 > AZ-900 uses a scaled score, and you need 700 on a scale that goes up to 1000 to pass.
 
-## Which serverless option runs small pieces of event driven code and charges only while it runs?
+## Which serverless option runs small pieces of event-driven code and charges only while it runs?
 - [ ] Azure Virtual Machines
 - [ ] Azure App Service
 - [x] Azure Functions
 - [ ] Azure Kubernetes Service
-> Azure Functions runs event driven code on demand, and you pay only for the time it executes.
+> Azure Functions runs event-driven code on demand, and you pay only for the time it executes.
 
 ## A company runs a steady workload for the next three years and wants the lowest price. Which option?
 - [ ] Pay as you go
@@ -206,7 +206,7 @@
 - [x] Signing in with Windows Hello or a security key
 - [ ] A password plus a security question
 - [ ] A password saved in a browser
-> Passwordless sign in uses something you have, together with something you are or know, such as Windows Hello, the Authenticator app, or a security key.
+> Passwordless sign-in uses something you have, together with something you are or know, such as Windows Hello, the Authenticator app, or a security key.
 
 ## Which resource is required when you create a virtual machine?
 - [ ] An Azure Policy assignment
@@ -229,12 +229,12 @@
 - [ ] A tool to estimate cost
 > Entra Domain Services offers managed domain services in Azure so you do not build and patch your own domain controllers.
 
-## Which performance tier of a storage account uses solid state disks for low latency?
+## Which performance tier of a storage account uses solid-state disks for low latency?
 - [ ] Standard
 - [x] Premium
 - [ ] Archive
 - [ ] Cool
-> Premium storage runs on solid state disks for low latency, while Standard runs on hard disks for general workloads.
+> Premium storage runs on solid-state disks for low latency, while Standard runs on hard disks for general workloads.
 
 ## A company wants to migrate gradually and keep sensitive data on-premises while scaling in the cloud. Which model?
 - [ ] Public cloud
@@ -264,7 +264,7 @@
 - [ ] Azure Functions
 > AKS is managed Kubernetes for orchestrating many containers. Container Instances runs a single container.
 
-## Which service is a group of identical, load balanced VMs that scale automatically?
+## Which service is a group of identical, load-balanced VMs that scale automatically?
 - [x] Virtual Machine Scale Sets
 - [ ] Availability sets
 - [ ] Availability zones
@@ -281,7 +281,7 @@
 ## Why does Azure link two regions as a region pair?
 - [x] For resilience, including staggered updates and disaster recovery
 - [ ] To lower the price of storage
-- [ ] To provide single sign on
+- [ ] To provide single sign-on
 - [ ] To manage tags
 > Region pairs improve resilience, with updates rolled out to one region at a time and replication for disaster recovery. Some newer regions have no pair and rely on availability zones.
 
@@ -321,11 +321,11 @@
 > Microsoft Purview governs data across the organization, including classification and lineage.
 
 ## What is Azure Cloud Shell?
-- [x] A browser based shell with Azure tools preinstalled, running CLI or PowerShell
+- [x] A browser-based shell with Azure tools preinstalled, running CLI or PowerShell
 - [ ] A physical device for moving data
 - [ ] A private network connection
 - [ ] A storage redundancy option
-> Cloud Shell is a browser based shell with the Azure command line tools already installed, in either Bash with CLI or PowerShell.
+> Cloud Shell is a browser-based shell with the Azure command-line tools already installed, in either Bash with CLI or PowerShell.
 
 ## Which part of Azure Monitor focuses on the performance and behavior of your applications?
 - [ ] Log Analytics
@@ -341,19 +341,19 @@
 - [ ] Azure Policy
 > Microsoft Defender for Cloud assesses your security posture, provides a secure score, and protects workloads.
 
-## What does single sign on (SSO) allow?
+## What does single sign-on (SSO) allow?
 - [x] Signing in once to access many applications
 - [ ] Using two passwords for one app
 - [ ] Encrypting a virtual network
 - [ ] Storing files offline
-> Single sign on lets a user authenticate once and then access many applications without signing in again.
+> Single sign-on lets a user authenticate once and then access many applications without signing in again.
 
 ## Which Microsoft Entra service lets guests, partners and the customers of your app sign in?
 - [ ] Microsoft Entra Domain Services
 - [x] Microsoft Entra External ID
-- [ ] Role based access control
+- [ ] Role-based access control
 - [ ] Conditional Access
-> External ID covers business to business (B2B) sign in for guests and partners, and sign in for the customers of your app. The older service for customers is Azure AD B2C, which has not been sold to new customers since 1 May 2025.
+> External ID covers business-to-business (B2B) sign-in for guests and partners, and sign-in for the customers of your app. The older service for customers is Azure AD B2C, which has not been sold to new customers since 1 May 2025.
 
 ## You must move a very large amount of data to Azure where the network would be too slow. What do you use?
 - [x] Azure Data Box

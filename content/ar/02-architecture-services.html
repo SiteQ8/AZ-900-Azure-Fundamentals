@@ -41,7 +41,7 @@
 <ul>
 <li><strong>مركز البيانات (datacenter):</strong> مبنى فيه الخوادم وله كهرباؤه وتبريده وشبكته، ولا تختاره باسمه، بل تختار المنطقة أو منطقة التوافر التي داخلها.</li>
 <li><strong>المنطقة (region):</strong> مجموعة مراكز بيانات في نطاق جغرافي واحد مثل West Europe، وفيها تنشئ مواردك.</li>
-<li><strong>زوج المناطق (region pair):</strong> منطقتان تربط مايكروسوفت بينهما، وهما في العادة في جغرافيا واحدة وبينهما 300 ميل على الأقل، فتنسخ بعض الخدمات بياناتها إلى المنطقة الثانية كالتخزين بتكرار GRS، ولا تصل التحديثات المخطط لها إلى المنطقتين معا، وليس لكل منطقة زوج، فالمناطق الأحدث مثل Qatar Central تعتمد على مناطق التوافر.</li>
+<li><strong>زوج المناطق (region pair):</strong> منطقتان تربط مايكروسوفت بينهما، وهما في العادة في رقعة جغرافية واحدة (geography) وبينهما 300 ميل على الأقل، فتنسخ بعض الخدمات بياناتها إلى المنطقة الثانية كالتخزين بتكرار GRS، ولا تصل التحديثات المخطط لها إلى المنطقتين معا، وليس لكل منطقة زوج، فالمناطق الأحدث مثل Qatar Central تعتمد على مناطق التوافر.</li>
 <li><strong>منطقة التوافر (availability zone):</strong> مركز بيانات أو أكثر داخل المنطقة، بكهرباء وتبريد وشبكة منفصلة عن غيرها، وفي المنطقة التي تدعمها ثلاث منها على الأقل، وتوزيع الموارد على أكثر من واحدة يحمي التطبيق من تعطل مركز بيانات كامل.</li>
 <li><strong>المناطق السيادية (sovereign regions):</strong> نسخ معزولة من Azure لمتطلبات امتثال بعينها، مثل Azure Government وAzure China.</li>
 </ul>
@@ -52,26 +52,26 @@
 <li><strong>مجموعات الموارد (resource groups):</strong> حاويات منطقية تضم موارد التطبيق الواحد، وكل مورد في مجموعة واحدة فقط، وحذف المجموعة يحذف كل ما فيها.</li>
 <li><strong>الموارد (resources):</strong> الخدمات التي تنشئها، كجهاز افتراضي أو قاعدة بيانات أو حساب تخزين.</li>
 </ol>
-<p><strong>Azure Resource Manager (ARM)</strong> هو طبقة النشر والإدارة التي تمر بها كل الطلبات، من البوابة كانت أو من CLI أو PowerShell أو القوالب، وهو الذي يطبق صلاحيات الوصول وينشر الموارد معا كمجموعة واحدة عن طريق <strong>قوالب ARM</strong>، وهذا ما يسمى البنية التحتية كشيفرة (infrastructure as code).</p>
+<p><strong>Azure Resource Manager (ARM)</strong> هو طبقة النشر والإدارة التي تمر بها كل الطلبات، من البوابة كانت أو من CLI أو PowerShell أو القوالب، وهو الذي يطبق صلاحيات الوصول وينشر الموارد معا مجموعة واحدة بـ <strong>قوالب ARM</strong>، وهذا ما يسمى البنية التحتية كشيفرة (infrastructure as code).</p>
 <h2 id="compute-services">خدمات الحوسبة</h2>
 <ul>
-<li><strong>Virtual Machines (VMs):</strong> خدمة IaaS تتحكم فيها بنظام التشغيل تحكما كاملا، وتستخدمها حين تحتاج إعدادا بعينه أو تنقل خادما كما هو.</li>
+<li><strong>Virtual Machines (VMs):</strong> خدمة IaaS تتحكم فيها بنظام التشغيل تحكما كاملا، وتستخدمها حين تحتاج إلى إعداد بعينه أو تنقل خادما كما هو.</li>
 <li><strong>Virtual Machine Scale Sets:</strong> مجموعة أجهزة افتراضية متطابقة يوزع الحمل بينها، ويزيد عددها وينقص تلقائيا مع الطلب.</li>
 <li><strong>Availability sets:</strong> توزع الأجهزة الافتراضية على نطاقات الأعطال ونطاقات التحديث داخل مركز البيانات، فلا يوقفها كلها عطل في العتاد أو صيانة.</li>
-<li><strong>Azure App Service:</strong> خدمة PaaS تستضيف مواقع الويب والواجهات البرمجية وخلفيات تطبيقات الهاتف دون أن تدير خوادم، وفيها التوسع والنشر مدمجان.</li>
+<li><strong>Azure App Service:</strong> خدمة PaaS تستضيف مواقع الويب وواجهات البرمجة والخدمات الخلفية لتطبيقات الهاتف دون أن تدير خوادم، والتوسع والنشر مدمجان فيها.</li>
 <li><strong>Azure Container Instances (ACI):</strong> تشغل حاوية واحدة بسرعة دون أن تدير أي بنية.</li>
 <li><strong>Azure Kubernetes Service (AKS):</strong> خدمة Kubernetes مدارة لتشغيل حاويات كثيرة وتنسيقها.</li>
 <li><strong>Azure Functions:</strong> شيفرة تعمل حين يقع حدث دون خادم تديره (serverless)، وتدفع عن وقت تشغيلها فقط.</li>
 <li><strong>Azure Virtual Desktop:</strong> أسطح مكتب وتطبيقات تعمل في Azure ويستخدمها الموظف من أي جهاز.</li>
 </ul>
 <p>قاعدة سريعة: <strong>VM</strong> للتحكم الكامل، و<strong>App Service</strong> لتطبيقات الويب، و<strong>الحاويات</strong> لحزم التطبيق وتوسيعه، و<strong>Functions</strong> للمهام الصغيرة التي يشغلها حدث.</p>
-<h3>ما يحتاجه الجهاز الافتراضي</h3>
-<p>حين تنشئ جهازا افتراضيا تنشئ Azure معه ما يعتمد عليه أو تربطه به: <strong>الحجم</strong> أي المعالج والذاكرة، و<strong>قرص نظام التشغيل</strong> وأقراص للبيانات إن احتجتها، و<strong>بطاقة شبكة</strong>، و<strong>شبكة افتراضية وشبكة فرعية</strong>، و<strong>عنوان IP عام</strong> إن احتجته، و<strong>مجموعة أمان الشبكة (network security group)</strong> التي تحدد ما يسمح بدخوله وخروجه.</p>
+<h3>ما يحتاج إليه الجهاز الافتراضي</h3>
+<p>حين تنشئ جهازا افتراضيا تنشئ Azure معه ما يعتمد عليه أو تربطه به: <strong>الحجم</strong> أي المعالج والذاكرة، و<strong>قرص نظام التشغيل</strong> وأقراص للبيانات إن احتجت إليها، و<strong>بطاقة شبكة</strong>، و<strong>شبكة افتراضية وشبكة فرعية</strong>، و<strong>عنوان IP عام</strong> إن احتجت إليه، و<strong>مجموعة أمان الشبكة (network security group)</strong> التي تحدد ما يسمح بدخوله وخروجه.</p>
 <h3>أين تستضيف التطبيق</h3>
 <ul>
 <li><strong>Virtual Machines:</strong> تحكم كامل في نظام التشغيل والبرامج، ومعه أكبر قدر من المسؤولية.</li>
 <li><strong>الحاويات (ACI أو AKS):</strong> تحزم التطبيق مع ما يعتمد عليه، فيعمل كما هو في أي مكان ويسهل توسيعه.</li>
-<li><strong>App Service:</strong> استضافة مدارة لتطبيقات الويب والواجهات البرمجية، وهي أقل الثلاثة في ما تديره من بنية.</li>
+<li><strong>App Service:</strong> استضافة مدارة لتطبيقات الويب وواجهات البرمجة، وهي أقل الثلاثة فيما تديره من بنية.</li>
 </ul>
 <h2 id="networking-services">خدمات الشبكات</h2>
 <ul>
@@ -94,7 +94,7 @@
 <li><strong>Disk storage:</strong> أقراص افتراضية مربوطة بالأجهزة الافتراضية.</li>
 </ul>
 <h3>أنواع حسابات التخزين</h3>
-<p>أكثر البيانات في حساب من نوع <strong>general purpose v2</strong>، وهو يدعم blobs وfiles وqueues وtables، وللأداء مستويان: <strong>Standard</strong> على أقراص صلبة لأكثر أحمال العمل، و<strong>Premium</strong> على أقراص SSD لما يحتاج استجابة سريعة، وحساب Premium لنوع واحد من البيانات فقط، إما block blobs وإما مجلدات مشتركة وإما page blobs.</p>
+<p>أكثر البيانات في حساب من نوع <strong>general-purpose v2</strong>، وهو يدعم blobs وfiles وqueues وtables، وللأداء مستويان: <strong>Standard</strong> على أقراص صلبة لأكثر أحمال العمل، و<strong>Premium</strong> على أقراص SSD لما يحتاج إلى استجابة سريعة، وحساب Premium لنوع واحد من البيانات فقط، إما block blobs وإما مجلدات مشتركة وإما page blobs.</p>
 <h3>طبقات الوصول في Blob بحسب عدد مرات القراءة</h3>
 <div class="wide"><table>
 <thead>
@@ -131,16 +131,16 @@
 <h3>التكرار، كم نسخة وأين</h3>
 <ul>
 <li><strong>LRS (Locally redundant):</strong> عدة نسخ في مركز بيانات واحد، وهو أرخصها وأقلها صمودا.</li>
-<li><strong>ZRS (Zone redundant):</strong> نسخ موزعة على مناطق التوافر في منطقة واحدة.</li>
-<li><strong>GRS (Geo redundant):</strong> تكرار LRS في منطقتك مع نسخة في المنطقة الثانية من الزوج.</li>
-<li><strong>GZRS (Geo zone redundant):</strong> تكرار ZRS في منطقتك مع نسخة في المنطقة الثانية من الزوج، وهو أكثرها صمودا، ويحتاج إلى منطقة لها مناطق توافر وزوج.</li>
+<li><strong>ZRS (Zone-redundant):</strong> نسخ موزعة على مناطق التوافر في منطقة واحدة.</li>
+<li><strong>GRS (Geo-redundant):</strong> تكرار LRS في منطقتك مع نسخة في المنطقة الثانية من الزوج.</li>
+<li><strong>GZRS (Geo-zone-redundant):</strong> تكرار ZRS في منطقتك مع نسخة في المنطقة الثانية من الزوج، وهو أكثرها صمودا، ويحتاج إلى منطقة لها مناطق توافر وزوج.</li>
 </ul>
 <h3>نقل البيانات إلى Azure</h3>
 <ul>
 <li><strong>AzCopy:</strong> أداة سطر أوامر تنسخ البيانات إلى التخزين ومنه.</li>
 <li><strong>Azure Storage Explorer:</strong> برنامج بواجهة رسومية لإدارة التخزين.</li>
 <li><strong>Azure File Sync:</strong> يجمع الملفات المشتركة في Azure ويبقي الوصول إليها محليا.</li>
-<li><strong>Azure Migrate:</strong> يقيم الخوادم وقواعد البيانات والتطبيقات ثم ينقلها إلى Azure.</li>
+<li><strong>Azure Migrate:</strong> يفحص الخوادم وقواعد البيانات والتطبيقات قبل نقلها، ثم ينقلها إلى Azure.</li>
 <li><strong>Azure Data Box:</strong> جهاز ترسله إليك مايكروسوفت لنقل كميات ضخمة من البيانات دون الاعتماد على الشبكة.</li>
 </ul>
 <h2 id="identity-access-and-security">الهوية والوصول والأمن</h2>
@@ -150,13 +150,13 @@
 <li><strong>الدخول الموحد (SSO):</strong> تسجل الدخول مرة واحدة فتصل إلى تطبيقات كثيرة.</li>
 <li><strong>المصادقة متعددة العوامل (MFA):</strong> دليلان أو أكثر على هويتك، مثل كلمة مرور ورمز على هاتفك.</li>
 <li><strong>الدخول دون كلمة مرور (passwordless):</strong> تسجل الدخول بشيء تملكه ومعه شيء تتصف به أو تعرفه، مثل Windows Hello أو تطبيق Microsoft Authenticator أو مفتاح أمان، وهو أكثر أمانا من كلمة المرور وأسهل منها.</li>
-<li><strong>Conditional Access:</strong> قواعد للدخول بحسب المستخدم والموقع والجهاز والمخاطرة، كأن تطلب MFA ممن يدخل من خارج المكتب.</li>
+<li><strong>Conditional Access:</strong> قواعد للدخول بحسب المستخدم والموقع والجهاز ومستوى الخطر، كأن تطلب MFA ممن يدخل من خارج المكتب.</li>
 <li><strong>الفرق بين Microsoft Entra ID وActive Directory Domain Services (AD DS):</strong> الأول سحابي بني للويب والتطبيقات الحديثة، والثاني هو الدليل التقليدي داخل المؤسسة، فهما خدمتان مختلفتان وكثيرا ما يربط بينهما في بيئة هجينة.</li>
 <li><strong>Microsoft Entra Domain Services:</strong> خدمات نطاق مدارة في Azure، كضم الأجهزة إلى النطاق وسياسات المجموعة، دون أن تبني خوادم النطاق (domain controllers) وتحدثها بنفسك.</li>
 <li><strong>الهويات الخارجية:</strong> تتيح خدمة <strong>Microsoft Entra External ID</strong> الدخول لمن هم خارج مؤسستك، من ضيوف وشركاء (B2B) ومن عملاء تطبيقك، أما خدمة العملاء الأقدم Azure AD B2C فلا تباع لعملاء جدد منذ 1 مايو 2025.</li>
 </ul>
 <h3>التحكم في الوصول بحسب الدور (RBAC)</h3>
-<p>يمنح RBAC كل شخص <strong>الحد الأدنى من الصلاحيات</strong> الذي يحتاجه، وذلك بإسناد <strong>دور</strong> إليه على <strong>نطاق (scope)</strong> هو مجموعة إدارة أو اشتراك أو مجموعة موارد أو مورد، فالدور والشخص والنطاق معا يكونون إسناد الدور (role assignment)، وتنتقل الصلاحية من النطاق إلى كل ما تحته.</p>
+<p>يمنح RBAC كل شخص <strong>الحد الأدنى من الصلاحيات</strong> الذي يحتاج إليه، وذلك بإسناد <strong>دور</strong> إليه على <strong>نطاق (scope)</strong> هو مجموعة إدارة أو اشتراك أو مجموعة موارد أو مورد، ومن الدور والشخص والنطاق معا يتألف إسناد الدور (role assignment)، وتنتقل الصلاحية من النطاق إلى كل ما تحته.</p>
 <h3>انعدام الثقة والدفاع في العمق</h3>
 <ul>
 <li><strong>انعدام الثقة (Zero Trust):</strong> لا تثق بأحد تلقائيا، وتحقق من كل طلب، وافترض أن الاختراق قد وقع.</li>
@@ -175,8 +175,8 @@
   </main>
 </div>
 <nav class="turn w" aria-label="صفحات أخرى">
-  <p class="prev">قبلها: <a href="01-cloud-concepts.html">مفاهيم السحابة</a></p>
-  <p class="next">بعدها: <a href="03-management-governance.html">الإدارة والحوكمة</a></p>
+  <p class="prev">السابقة: <a href="01-cloud-concepts.html">مفاهيم السحابة</a></p>
+  <p class="next">التالية: <a href="03-management-governance.html">الإدارة والحوكمة</a></p>
 </nav>
 <footer class="foot"><div class="w">
   <p>مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت.</p>

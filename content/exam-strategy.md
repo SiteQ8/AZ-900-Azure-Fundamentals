@@ -5,7 +5,7 @@
 - Three domains: Cloud Concepts (25 to 30%), Architecture and Services (35 to 40%), Management and Governance (30 to 35%).
 - You have 45 minutes for the questions, and you sit for about 65 with the instructions. Microsoft says that most of its exams have 40 to 60 questions, and that the number can change.
 - The passing score is 700 out of 1000. The score is scaled, so 700 does not mean 70% of the questions.
-- No hands on labs, and no prerequisites. It tests what you understand, and not how you administer Azure.
+- No hands-on labs, and no prerequisites. It tests what you understand, and not how you administer Azure.
 - You cannot open Microsoft Learn during the exam, as you can in the associate and expert ones.
 - Treat every domain as important, because one weak domain can cost you a good attempt.
 
@@ -36,7 +36,7 @@ Nothing is taken off for a wrong answer, so never leave a question blank.
 
 ## What people mix up
 
-- **VPN Gateway and ExpressRoute:** VPN is encrypted over the public internet, ExpressRoute is a private dedicated line that is not.
+- **VPN Gateway and ExpressRoute:** VPN Gateway is encrypted over the public internet, ExpressRoute is a private dedicated line that does not use it.
 - **Advisor, Service Health and Monitor:** Advisor recommends improvements, Service Health reports the status of Azure, Monitor collects and analyzes your telemetry.
 - **Policy, locks and RBAC:** Policy enforces rules on resources, locks stop change or deletion, RBAC controls who can do what.
 - **Availability zone, region pair and availability set:** a zone protects within a region, a region pair protects across regions, an availability set protects within a datacenter.
@@ -50,10 +50,10 @@ Nothing is taken off for a wrong answer, so never leave a question blank.
 
 - Skim the cheat sheet, take one more pass through the practice quiz, and then stop early, because sleep is worth more than cramming.
 - If you test online, check your room, your ID, and your connection ahead of time. If you go to a center, arrive early.
-- Read calmly, trust your preparation, and use the review flag instead of second guessing every answer.
+- Read calmly, trust your preparation, and use the review flag instead of second-guessing every answer.
 
 ## After the exam
 
 - You get your result within minutes. If you do not pass, you can try again after 24 hours, then after 14 days each time, up to five times in 12 months. Every attempt is paid for.
 - When you pass, you earn the Microsoft Certified: Azure Fundamentals certification. It does not expire.
-- A natural next step, once you have some hands on time, is a role based certification such as Azure Administrator.
+- A natural next step, once you have some hands-on time, is a role-based certification such as Azure Administrator.

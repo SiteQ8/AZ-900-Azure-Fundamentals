@@ -9,7 +9,7 @@
 
 # AZ-900
 
-A study site for AZ-900, the Microsoft Azure Fundamentals exam, in English and Arabic. It has notes on the three domains, seven labs, a practice quiz of 60 questions, a cheat sheet, advice for the day of the exam and a glossary. It was prepared for a one day course on 3 September 2026.
+A study site for AZ-900, the Microsoft Azure Fundamentals exam, in English and Arabic. It has notes on the three domains, seven labs, a practice quiz of 60 questions, a cheat sheet, advice for the day of the exam and a glossary. It was prepared for a one-day course on 3 September 2026.
 
 Open it at https://siteq8.github.io/AZ-900-Azure-Fundamentals/.
 
@@ -25,7 +25,7 @@ Open it at https://siteq8.github.io/AZ-900-Azure-Fundamentals/.
 | Pass mark | 700 out of 1000 |
 | Length | 45 minutes, and usually 40 to 60 questions |
 | Fee | set by the country you take it in, 99 USD in the United States |
-| Needed before it | nothing, and the exam has no hands on labs |
+| Prerequisites | none, and the exam has no hands-on labs |
 
 The notes follow the [skills measured](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900) as Microsoft published them on 20 July 2026. Check the [official exam page](https://learn.microsoft.com/credentials/certifications/exams/az-900/) before you book, because Microsoft changes these details.
 
@@ -34,7 +34,7 @@ The notes follow the [skills measured](https://learn.microsoft.com/credentials/c
 1. Read the three domains in order. Each one builds on the one before.
 2. Do the labs in the Azure free account, and delete what you created at the end.
 3. Take the quiz, then Microsoft's own practice assessment, until you pass both comfortably.
-4. Read the cheat sheet on the morning of the exam. It is also a one page PDF, in [English](AZ-900-Quick-Reference.pdf) and [Arabic](AZ-900-Quick-Reference-AR.pdf).
+4. Read the cheat sheet on the morning of the exam. It is also a one-page PDF, in [English](AZ-900-Quick-Reference.pdf) and [Arabic](AZ-900-Quick-Reference-AR.pdf).
 
 The quiz shuffles the options each time, explains every answer, and lists at the end what you missed.
 
@@ -91,6 +91,6 @@ The [About page](https://siteq8.github.io/AZ-900-Azure-Fundamentals/about/) show
 </div>
 <!-- /about -->
 
-## Licence
+## License
 
 MIT. Microsoft, Azure and AZ-900 are trademarks of Microsoft.

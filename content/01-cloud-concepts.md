@@ -49,7 +49,7 @@ In a serverless service you bring your code or a container, and the provider run
 - **Elasticity:** scale automatically up and down as load changes, so you pay for what you actually need.
 - **Reliability:** the system keeps working and recovers from failures, helped by a distributed, global design.
 - **Predictability:** predictable performance (through scaling) and predictable cost (through the consumption model and cost tools).
-- **Security:** a shared responsibility, with a large set of built in security tools and global compliance certifications.
+- **Security:** a shared responsibility, with a large set of built-in security tools and global compliance certifications.
 - **Governance:** enforce standards and stay compliant at scale with policies and templates.
 - **Manageability:** manage resources through the portal, command line, or code, and let the platform manage infrastructure for you.
 
@@ -67,7 +67,7 @@ In a serverless service you bring your code or a container, and the provider run
 
 ## Cloud pricing models
 
-- **Pay as you go:** pay for exactly what you use with no commitment, best for variable or short lived workloads.
+- **Pay as you go:** pay for exactly what you use with no commitment, best for variable or short-lived workloads.
 - **Reservations:** commit to one or three years for a large discount on steady, predictable workloads.
 - **Savings plan for compute:** commit to an hourly amount for one or three years, for steady use that moves between compute services.
 - **Spot pricing:** deep discounts on spare capacity for workloads that can tolerate interruption, such as batch jobs.
@@ -75,9 +75,9 @@ In a serverless service you bring your code or a container, and the provider run
 
 ## Domain 1 in short
 
-- Cloud computing is on demand, pay as you go computing over the internet.
+- Cloud computing is computing over the internet, on demand and paid for as you use it.
 - Service types: IaaS, PaaS, SaaS, in decreasing order of what you manage.
 - Serverless: the provider runs and scales the servers, and you pay for what runs.
 - Deployment models: public, private, hybrid.
-- CapEx is upfront and physical, OpEx is ongoing and consumption based.
+- CapEx is upfront and physical, OpEx is ongoing and follows what you consume.
 - In the shared responsibility model, you always own your data, identities, and devices.
