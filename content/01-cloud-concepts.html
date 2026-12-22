@@ -34,7 +34,7 @@
   </div>
 </div></header>
 <div class="w side">
-  <details class="toc"><summary>On this page</summary><ul><li><a href="#what-is-cloud-computing">What is cloud computing</a></li><li><a href="#the-shared-responsibility-model">The shared responsibility model</a></li><li><a href="#cloud-service-types">Cloud service types</a></li><li><a href="#cloud-deployment-models">Cloud deployment models</a></li><li><a href="#the-consumption-based-model-capex-and-opex">The consumption-based model, CapEx and OpEx</a></li><li><a href="#benefits-of-the-cloud">Benefits of the cloud</a></li><li><a href="#which-cloud-model-for-which-case">Which cloud model for which case</a></li><li><a href="#which-service-type-for-which-case">Which service type for which case</a></li><li><a href="#cloud-pricing-models">Cloud pricing models</a></li><li><a href="#domain-1-in-short">Domain 1 in short</a></li></ul></details>
+  <details class="toc"><summary>On this page</summary><ul><li><a href="#what-is-cloud-computing">What is cloud computing</a></li><li><a href="#the-shared-responsibility-model">The shared responsibility model</a></li><li><a href="#cloud-service-types">Cloud service types</a></li><li><a href="#serverless">Serverless</a></li><li><a href="#cloud-deployment-models">Cloud deployment models</a></li><li><a href="#the-consumption-based-model-capex-and-opex">The consumption-based model, CapEx and OpEx</a></li><li><a href="#benefits-of-the-cloud">Benefits of the cloud</a></li><li><a href="#which-cloud-model-for-which-case">Which cloud model for which case</a></li><li><a href="#which-service-type-for-which-case">Which service type for which case</a></li><li><a href="#cloud-pricing-models">Cloud pricing models</a></li><li><a href="#domain-1-in-short">Domain 1 in short</a></li></ul></details>
   <main class="text">
 <h2 id="what-is-cloud-computing">What is cloud computing</h2>
 <p>Cloud computing is delivering computing services (servers, storage, databases, networking, software, and more) over the internet, and paying only for what you use. Instead of buying and running your own datacenter, you rent capacity from a provider like Microsoft Azure and consume it on demand.</p>
@@ -89,10 +89,12 @@
 <li><strong>SaaS (Software as a Service):</strong> you use finished software over the internet and manage almost nothing. Example: Microsoft 365.</li>
 </ul>
 <p>To remember: <strong>IaaS = you manage most, SaaS = you manage least, PaaS = in between.</strong></p>
+<h2 id="serverless">Serverless</h2>
+<p>In a serverless service you bring your code or a container, and the provider runs the servers, adds more when the load grows, and takes them away when it falls. You usually pay only for what runs, so an idle app costs little or nothing. The servers still exist, but they are not yours to size, patch, or watch. <strong>Azure Functions</strong>, <strong>Azure Logic Apps</strong>, and <strong>Azure Container Apps</strong> work this way.</p>
 <h2 id="cloud-deployment-models">Cloud deployment models</h2>
 <ul>
 <li><strong>Public cloud:</strong> services run on the provider's shared infrastructure and are offered to anyone. No CapEx and easy to scale, but you do not control the hardware.</li>
-<li><strong>Private cloud:</strong> cloud infrastructure used by a single organization, on your own datacenter or hosted. More control and can meet strict requirements, but you carry the cost and maintenance.</li>
+<li><strong>Private cloud:</strong> cloud infrastructure used by a single organization, in its own datacenter or hosted for it. More control and can meet strict requirements, but you carry the cost and maintenance.</li>
 <li><strong>Hybrid cloud:</strong> combines public and private so workloads can move between them. Sensitive systems stay private, and you use the public cloud when you need more capacity.</li>
 <li>You will also hear <strong>multi-cloud</strong> (using more than one provider) and <strong>Azure Arc</strong> (manage resources across on-premises, multi-cloud, and edge from Azure).</li>
 </ul>
@@ -129,6 +131,7 @@
 <ul>
 <li><strong>Pay as you go:</strong> pay for exactly what you use with no commitment, best for variable or short lived workloads.</li>
 <li><strong>Reservations:</strong> commit to one or three years for a large discount on steady, predictable workloads.</li>
+<li><strong>Savings plan for compute:</strong> commit to an hourly amount for one or three years, for steady use that moves between compute services.</li>
 <li><strong>Spot pricing:</strong> deep discounts on spare capacity for workloads that can tolerate interruption, such as batch jobs.</li>
 <li><strong>Azure Hybrid Benefit:</strong> reuse existing Windows Server and SQL Server licenses to lower cost.</li>
 </ul>
@@ -136,6 +139,7 @@
 <ul>
 <li>Cloud computing is on demand, pay as you go computing over the internet.</li>
 <li>Service types: IaaS, PaaS, SaaS, in decreasing order of what you manage.</li>
+<li>Serverless: the provider runs and scales the servers, and you pay for what runs.</li>
 <li>Deployment models: public, private, hybrid.</li>
 <li>CapEx is upfront and physical, OpEx is ongoing and consumption based.</li>
 <li>In the shared responsibility model, you always own your data, identities, and devices.</li>

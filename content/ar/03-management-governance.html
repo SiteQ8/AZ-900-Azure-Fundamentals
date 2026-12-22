@@ -46,19 +46,18 @@
 </ul>
 <h3>أدوات تقدير التكلفة وضبطها</h3>
 <ul>
-<li><strong>Pricing Calculator:</strong> يقدر تكلفة الخدمات قبل نشرها.</li>
-<li><strong>Total Cost of Ownership (TCO) Calculator:</strong> يقارن تكلفة التشغيل داخل المؤسسة بتكلفته في Azure.</li>
+<li><strong>Pricing Calculator:</strong> يقدر تكلفة الخدمات قبل نشرها، أما TCO Calculator الذي تذكره الكتب الأقدم معه فقد أوقفته مايكروسوفت، وصار <strong>Azure Migrate</strong> هو الذي يقارن تكلفة خوادمك بتكلفتها في Azure في تقرير اسمه business case.</li>
 <li><strong>Microsoft Cost Management:</strong> يحلل ما تنفقه فعلا، وتضع فيه <strong>ميزانيات</strong> فينبهك حين تقترب من الحد.</li>
 <li><strong>الوسوم (tags):</strong> اسم وقيمة تضعهما على المورد، كالقسم أو المشروع، لترتيب التكلفة وعرضها في التقارير.</li>
 </ul>
-<p>وتنخفض التكلفة بطريقتين أخريين: <strong>الحجز</strong> وهو التزام لسنة أو ثلاث سنوات مقابل خصم، و<strong>Spot</strong> وهو سعة فائضة رخيصة لأحمال العمل التي لا يضرها الانقطاع.</p>
+<p>وتنخفض التكلفة بثلاث طرق أخرى: <strong>الحجز</strong> وهو التزام بمورد لسنة أو ثلاث سنوات مقابل خصم، و<strong>خطة التوفير (savings plan)</strong> وهي التزام بمبلغ في الساعة على الحوسبة للمدة نفسها، و<strong>Spot</strong> وهو سعة فائضة رخيصة لأحمال العمل التي لا يضرها الانقطاع.</p>
 <h2 id="governance-and-compliance">الحوكمة والامتثال</h2>
 <ul>
 <li><strong>Azure Policy:</strong> يفرض قواعد على الموارد، كحصر المناطق المسموح بها أو اشتراط وسم، ويبين مدى التزام مواردك بها.</li>
-<li><strong>أقفال الموارد (resource locks):</strong> تمنع التغيير أو الحذف بالخطأ، فقفل <strong>CanNotDelete</strong> يسمح بالتعديل ويمنع الحذف، وقفل <strong>ReadOnly</strong> يمنعهما معا، وتسري الأقفال حتى على المالك.</li>
+<li><strong>أقفال الموارد (resource locks):</strong> تمنع التغيير أو الحذف بالخطأ، فقفل <strong>CanNotDelete</strong> يسمح بالتعديل ويمنع الحذف، وقفل <strong>ReadOnly</strong> يمنعهما معا، واسمهما في البوابة Delete وRead-only، وتسري الأقفال حتى على المالك.</li>
 <li><strong>Microsoft Purview:</strong> لحوكمة بيانات المؤسسة وفهمها، ومن ذلك تصنيفها وتتبع مصدرها ومسارها (lineage).</li>
 <li><strong>Service Trust Portal:</strong> موقع مايكروسوفت لتقارير الامتثال ووثائق التدقيق.</li>
-<li><strong>Azure Blueprints:</strong> يساعد على تجهيز بيئات محكومة بالقواعد، وتحل محله template specs وdeployment stacks، لكنك قد تصادف اسمه.</li>
+<li><strong>Azure Blueprints:</strong> خدمة تذكرها الكتب الأقدم وتتوقف في 31 يناير 2027، وتحل محلها deployment stacks وtemplate specs.</li>
 </ul>
 <p>السياسة والقفل يكمل أحدهما الآخر، فالسياسة تحدد كيف تكون الموارد، والقفل يحمي ما هو قائم منها.</p>
 <h2 id="managing-and-deploying-resources">إدارة الموارد ونشرها</h2>
@@ -84,7 +83,7 @@
 <p>حين تصف مواردك في قالب ARM أو في ملف Bicep يصير النشر <strong>قابلا للتكرار</strong> بنتيجة واحدة كل مرة، و<strong>متطابقا</strong> بين البيئات كالاختبار والإنتاج، و<strong>قابلا للمراجعة وحفظ النسخ</strong> كأي شيفرة، فأنت تصف الحالة التي تريدها وAzure Resource Manager ينفذها.</p>
 <h2 id="domain-3-in-short">خلاصة المحور الثالث</h2>
 <ul>
-<li>تتوقف التكلفة على النوع والحجم والمنطقة والبيانات الخارجة، وتقدرها بـ Pricing Calculator وTCO Calculator، وتضبطها بـ Cost Management والميزانيات والوسوم.</li>
+<li>تتوقف التكلفة على النوع والحجم والمنطقة والبيانات الخارجة، وتقدرها بـ Pricing Calculator، وتضبطها بـ Cost Management والميزانيات والوسوم.</li>
 <li>يفرض Azure Policy القواعد ويبين مدى الالتزام بها، وتمنع الأقفال التغيير أو الحذف.</li>
 <li>تدير مواردك من البوابة وCloud Shell وCLI وPowerShell وArc وبالبنية التحتية كشيفرة.</li>
 <li>يوصي Advisor، ويبين Service Health حالة Azure، ويجمع Azure Monitor البيانات ويحللها.</li>

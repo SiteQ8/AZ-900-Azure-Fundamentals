@@ -3,24 +3,28 @@
 ## The shape of the exam
 
 - Three domains: Cloud Concepts (25 to 30%), Architecture and Services (35 to 40%), Management and Governance (30 to 35%).
-- About 45 minutes, roughly 40 to 60 questions, and a passing score of 700 out of 1000.
+- You have 45 minutes for the questions, and you sit for about 65 with the instructions. Microsoft says that most of its exams have 40 to 60 questions, and that the number can change.
+- The passing score is 700 out of 1000. The score is scaled, so 700 does not mean 70% of the questions.
 - No hands on labs, and no prerequisites. It tests what you understand, and not how you administer Azure.
-- The score is scaled, so treat every domain as important, because one weak domain can cost you a good attempt.
+- You cannot open Microsoft Learn during the exam, as you can in the associate and expert ones.
+- Treat every domain as important, because one weak domain can cost you a good attempt.
 
 ## Kinds of question
 
-- **Single answer multiple choice:** pick the one correct option.
-- **Multiple response:** pick every correct option, and the question tells you how many to choose.
-- **Build list or drag and drop:** place steps or items in the right order or the right box.
-- **Drop down:** choose the right word to complete a statement.
-- **Yes or No series:** several statements, each judged true or false, and each one counts.
+Microsoft does not say in advance which kinds an exam has. You can try them in its [exam sandbox](https://aka.ms/examdemo), on the same screen as the real exam. Expect some of these:
 
-There is no penalty for a wrong answer, so never leave a question blank.
+- **Multiple choice:** pick the one correct option, or several, and then the question tells you how many.
+- **Build list or drag and drop:** place steps or items in the right order or the right box.
+- **Hot area or active screen:** answer on the screen itself, for example by choosing the word that completes a statement.
+- **Several statements:** judge each one Yes or No. In most questions with parts, every right part earns its point.
+
+Nothing is taken off for a wrong answer, so never leave a question blank.
 
 ## Your time
 
 - You have about a minute per question, so do not get stuck on any single one.
 - Answer what you know first, mark the hard ones for review, and come back at the end.
+- You may take a break, but the clock keeps running, and you cannot return to the questions you saw before it.
 - On a long question, read the final sentence first, because it usually holds the question itself.
 
 ## How to read a question
@@ -50,6 +54,6 @@ There is no penalty for a wrong answer, so never leave a question blank.
 
 ## After the exam
 
-- You get your result at the end of the session. If you do not pass, you can retake after 24 hours, with longer waits for later attempts.
-- When you pass, you earn the Microsoft Certified: Azure Fundamentals badge.
+- You get your result within minutes. If you do not pass, you can try again after 24 hours, then after 14 days each time, up to five times in 12 months. Every attempt is paid for.
+- When you pass, you earn the Microsoft Certified: Azure Fundamentals certification. It does not expire.
 - A natural next step, once you have some hands on time, is a role based certification such as Azure Administrator.

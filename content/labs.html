@@ -37,9 +37,10 @@
   <main class="text">
 <h2 id="before-you-start-create-a-free-azure-account">Before you start: create a free Azure account</h2>
 <ol>
-<li>Go to the Azure free account page and sign up with a Microsoft account.</li>
+<li>Go to the Azure free account page and sign up with a Microsoft or GitHub account.</li>
 <li>You get a credit to spend in the first 30 days, 12 months of popular services free, and a set of always free services.</li>
-<li>A credit or debit card is used for identity verification only, and you are not charged unless you upgrade.</li>
+<li>A credit card is asked for to verify your identity only, and you are not charged unless you upgrade.</li>
+<li>After 30 days, or when the credit is spent, the subscription is disabled until you upgrade it.</li>
 </ol>
 <h2 id="lab-1-tour-the-portal-and-cloud-shell">Lab 1: Tour the portal and Cloud Shell</h2>
 <ol>
@@ -64,12 +65,12 @@
 <h2 id="lab-4-estimate-cost">Lab 4: Estimate cost</h2>
 <ol>
 <li>Open the <strong>Pricing Calculator</strong> and add a virtual machine and a storage account, then change the region and size to see cost move.</li>
-<li>Open the <strong>TCO Calculator</strong> and enter a small on-premises setup to compare it with Azure.</li>
+<li>In the savings options of the virtual machine, move from pay as you go to a reservation or a savings plan, for one year and then three, and compare the monthly cost.</li>
 </ol>
 <h2 id="lab-5-governance-basics">Lab 5: Governance basics</h2>
 <ol>
 <li>On your resource group, add a <strong>tag</strong> such as <code>project = az900</code>.</li>
-<li>Add a <strong>resource lock</strong> of type ReadOnly, then try to delete a resource and watch it get blocked. Remove the lock afterward.</li>
+<li>Add a <strong>resource lock</strong> of type Read-only, then try to delete a resource and watch it get blocked. Remove the lock afterward.</li>
 <li>Open <strong>Azure Policy</strong> and assign a built in policy such as allowed locations, then review the compliance view.</li>
 </ol>
 <h2 id="lab-6-identity-and-access">Lab 6: Identity and access</h2>

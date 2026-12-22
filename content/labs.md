@@ -1,9 +1,10 @@
 > The AZ-900 exam has no hands on labs, but doing a few makes the ideas easier to remember. All of these fit inside the free account, and you delete the resources at the end so that you are not charged.
 
 ## Before you start: create a free Azure account
-1. Go to the Azure free account page and sign up with a Microsoft account.
+1. Go to the Azure free account page and sign up with a Microsoft or GitHub account.
 2. You get a credit to spend in the first 30 days, 12 months of popular services free, and a set of always free services.
-3. A credit or debit card is used for identity verification only, and you are not charged unless you upgrade.
+3. A credit card is asked for to verify your identity only, and you are not charged unless you upgrade.
+4. After 30 days, or when the credit is spent, the subscription is disabled until you upgrade it.
 
 ## Lab 1: Tour the portal and Cloud Shell
 1. Sign in to the Azure portal.
@@ -24,11 +25,11 @@
 
 ## Lab 4: Estimate cost
 1. Open the **Pricing Calculator** and add a virtual machine and a storage account, then change the region and size to see cost move.
-2. Open the **TCO Calculator** and enter a small on-premises setup to compare it with Azure.
+2. In the savings options of the virtual machine, move from pay as you go to a reservation or a savings plan, for one year and then three, and compare the monthly cost.
 
 ## Lab 5: Governance basics
 1. On your resource group, add a **tag** such as `project = az900`.
-2. Add a **resource lock** of type ReadOnly, then try to delete a resource and watch it get blocked. Remove the lock afterward.
+2. Add a **resource lock** of type Read-only, then try to delete a resource and watch it get blocked. Remove the lock afterward.
 3. Open **Azure Policy** and assign a built in policy such as allowed locations, then review the compliance view.
 
 ## Lab 6: Identity and access

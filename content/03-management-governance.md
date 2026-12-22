@@ -9,20 +9,19 @@
 - **Billing model:** pay as you go, reservations, or the Azure Hybrid Benefit (reuse existing licenses).
 
 ### Tools to estimate and control cost
-- **Pricing Calculator:** estimate the cost of services before you deploy them.
-- **Total Cost of Ownership (TCO) Calculator:** compare the cost of running on-premises versus in Azure.
+- **Pricing Calculator:** estimate the cost of services before you deploy them. The TCO Calculator, which older books describe beside it, has been retired. **Azure Migrate** now compares the cost of your own servers with their cost in Azure, in what it calls a business case.
 - **Microsoft Cost Management:** analyze actual spending, set **budgets**, and get alerts when you approach a limit.
 - **Tags:** attach name and value labels to resources (for example, department or project) to organize and report cost.
 
-Reservations and spot pricing lower cost: a **reservation** commits to one or three years for a discount, and **spot** uses spare capacity cheaply for workloads that can be interrupted.
+Three choices lower the cost. A **reservation** commits to one resource for one or three years at a discount, a **savings plan** commits to an hourly amount on compute for the same time, and **spot** uses spare capacity cheaply for workloads that can be interrupted.
 
 ## Governance and compliance
 
 - **Azure Policy:** enforce rules on resources, such as "only allow these regions" or "require a tag," and report on compliance across your estate.
-- **Resource locks:** prevent accidental change or deletion. A **CanNotDelete** lock allows edits but blocks deletion, a **ReadOnly** lock blocks both. Locks apply even to owners.
+- **Resource locks:** prevent accidental change or deletion. A **CanNotDelete** lock allows edits but blocks deletion, a **ReadOnly** lock blocks both. The portal calls them Delete and Read-only. Locks apply even to owners.
 - **Microsoft Purview:** govern and understand your data across the organization, including classification and lineage.
 - **Service Trust Portal:** Microsoft's hub for compliance reports, audit documents, and trust information.
-- **Azure Blueprints** helps set up governed environments (note it is being replaced by template specs and deployment stacks, but you may still see it).
+- **Azure Blueprints**, which older books describe, retires on 31 January 2027. Deployment stacks and template specs take its place.
 
 Policy and locks complete each other: a policy decides what resources may look like, and a lock protects what already exists.
 
@@ -53,7 +52,7 @@ Declaring your resources in an ARM template or a Bicep file makes deployments **
 
 ## Domain 3 in short
 
-- Cost depends on type, size, region, and egress. Estimate with the Pricing and TCO calculators, control with Cost Management, budgets, and tags.
+- Cost depends on type, size, region, and egress. Estimate with the Pricing Calculator, control with Cost Management, budgets, and tags.
 - Azure Policy enforces rules and reports compliance, resource locks prevent change or deletion.
 - Manage through the portal, Cloud Shell, CLI, PowerShell, Arc, and infrastructure as code.
 - Advisor recommends, Service Health reports Azure status, Azure Monitor (Log Analytics, Alerts, Application Insights) collects and analyzes.

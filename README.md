@@ -23,11 +23,11 @@ Open it at https://siteq8.github.io/AZ-900-Azure-Fundamentals/.
 | Azure architecture and services | 35 to 40% |
 | Management and governance | 30 to 35% |
 | Pass mark | 700 out of 1000 |
-| Length | about 45 minutes, roughly 40 to 60 questions |
-| Fee | 99 USD in the United States, different in other countries |
+| Length | 45 minutes, and usually 40 to 60 questions |
+| Fee | set by the country you take it in, 99 USD in the United States |
 | Needed before it | nothing, and the exam has no hands on labs |
 
-Check the [official exam page](https://learn.microsoft.com/credentials/certifications/exams/az-900/) before you book, because Microsoft changes these details.
+The notes follow the [skills measured](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900) as Microsoft published them on 20 July 2026. Check the [official exam page](https://learn.microsoft.com/credentials/certifications/exams/az-900/) before you book, because Microsoft changes these details.
 
 ## The order to study in
 
@@ -56,7 +56,7 @@ python3 build.py
 
 AZ-900 is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The names of Azure services change over time, as Azure Active Directory became Microsoft Entra ID. A name corrected here points to what needs correcting in the chapters on cloud and identity. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The names of Azure services change over time, as Azure Active Directory became Microsoft Entra ID. When the book names one of them, it takes the current name from here. It adds:
 
 - How Microsoft Entra ID differs from Active Directory Domain Services, and where MFA, conditional access and roles fit (chapter 6, Identity, Access and National Digital Identity)
 - The Azure services that carry out cloud controls, such as Azure Policy, resource locks and private endpoints (chapter 8, Network and Cloud Security, Residency and Sovereignty)
@@ -72,15 +72,15 @@ The [About page](https://siteq8.github.io/AZ-900-Azure-Fundamentals/about/) show
 
 <a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-موقع دراسة لاختبار AZ-900 بالعربية والإنجليزية، فيه شرح للمحاور الثلاثة وسبعة مختبرات واختبار تدريبي من 60 سؤالا، لمن يبدأ مع السحابة.
+موقع للاستعداد لاختبار AZ-900 بالعربية والإنجليزية، فيه شرح للمحاور الثلاثة وسبعة مختبرات واختبار تدريبي من 60 سؤالا، وهو لمن يبدأ في الحوسبة السحابية.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-تتغير أسماء خدمات Azure مع الوقت، كما صار Azure Active Directory يسمى Microsoft Entra ID، فإذا صحح اسم هنا دل على ما يحتاج إلى تصحيح في فصلي السحابة والهوية.
+تتغير أسماء خدمات Azure مع الوقت، فقد صار اسم Azure Active Directory مثلا Microsoft Entra ID، فإذا ذكر الكتاب خدمة منها أخذ اسمها الحالي من هذا الموقع.
 
-- الفرق بين Microsoft Entra ID وActive Directory Domain Services، وموضع MFA والوصول المشروط والأدوار (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- الفرق بين Microsoft Entra ID وActive Directory Domain Services، وموضع المصادقة متعددة العوامل والوصول المشروط والأدوار (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
 - خدمات Azure التي تنفذ ضوابط السحابة، مثل Azure Policy وأقفال الموارد ونقاط الاتصال الخاصة (الفصل 10، أمن الحوسبة السحابية)
 - سبعة مختبرات على حساب مجاني لمن يبدأ في المجال (الفصل 19، المسيرة المهنية في أمن المعلومات)
 

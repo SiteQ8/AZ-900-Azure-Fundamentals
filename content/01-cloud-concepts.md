@@ -25,10 +25,14 @@ The further you move toward SaaS, the more the provider handles and the less you
 
 To remember: **IaaS = you manage most, SaaS = you manage least, PaaS = in between.**
 
+## Serverless
+
+In a serverless service you bring your code or a container, and the provider runs the servers, adds more when the load grows, and takes them away when it falls. You usually pay only for what runs, so an idle app costs little or nothing. The servers still exist, but they are not yours to size, patch, or watch. **Azure Functions**, **Azure Logic Apps**, and **Azure Container Apps** work this way.
+
 ## Cloud deployment models
 
 - **Public cloud:** services run on the provider's shared infrastructure and are offered to anyone. No CapEx and easy to scale, but you do not control the hardware.
-- **Private cloud:** cloud infrastructure used by a single organization, on your own datacenter or hosted. More control and can meet strict requirements, but you carry the cost and maintenance.
+- **Private cloud:** cloud infrastructure used by a single organization, in its own datacenter or hosted for it. More control and can meet strict requirements, but you carry the cost and maintenance.
 - **Hybrid cloud:** combines public and private so workloads can move between them. Sensitive systems stay private, and you use the public cloud when you need more capacity.
 - You will also hear **multi-cloud** (using more than one provider) and **Azure Arc** (manage resources across on-premises, multi-cloud, and edge from Azure).
 
@@ -65,6 +69,7 @@ To remember: **IaaS = you manage most, SaaS = you manage least, PaaS = in betwee
 
 - **Pay as you go:** pay for exactly what you use with no commitment, best for variable or short lived workloads.
 - **Reservations:** commit to one or three years for a large discount on steady, predictable workloads.
+- **Savings plan for compute:** commit to an hourly amount for one or three years, for steady use that moves between compute services.
 - **Spot pricing:** deep discounts on spare capacity for workloads that can tolerate interruption, such as batch jobs.
 - **Azure Hybrid Benefit:** reuse existing Windows Server and SQL Server licenses to lower cost.
 
@@ -72,6 +77,7 @@ To remember: **IaaS = you manage most, SaaS = you manage least, PaaS = in betwee
 
 - Cloud computing is on demand, pay as you go computing over the internet.
 - Service types: IaaS, PaaS, SaaS, in decreasing order of what you manage.
+- Serverless: the provider runs and scales the servers, and you pay for what runs.
 - Deployment models: public, private, hybrid.
 - CapEx is upfront and physical, OpEx is ongoing and consumption based.
 - In the shared responsibility model, you always own your data, identities, and devices.

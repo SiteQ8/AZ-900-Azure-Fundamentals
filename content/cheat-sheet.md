@@ -4,14 +4,15 @@
 - **IaaS:** you manage the OS and everything above it. Example: Virtual Machines.
 - **PaaS:** a managed platform you build your app on. Example: App Service, Azure SQL Database.
 - **SaaS:** finished software, the least to manage. Example: Microsoft 365.
+- **Serverless:** the provider runs and scales the servers, and you pay for what runs. Example: Azure Functions.
 
 ## Deployment models
 - **Public** is shared and offered to anyone, **private** serves one organization, **hybrid** combines the two.
 
 ## Money
 - **CapEx** is paid upfront for assets, **OpEx** is ongoing and follows use. The cloud is OpEx.
-- Estimate with the **Pricing Calculator**, compare with on-premises in the **TCO Calculator**, follow and budget in **Cost Management**, organize with **tags**.
-- Pay as you go has no commitment, reservations give a discount for 1 or 3 years, spot is cheap and can be interrupted, Azure Hybrid Benefit reuses your licenses.
+- Estimate with the **Pricing Calculator**, follow and budget in **Cost Management**, organize with **tags**.
+- Pay as you go has no commitment, reservations and savings plans give a discount for 1 or 3 years, spot is cheap and can be interrupted, Azure Hybrid Benefit reuses your licenses.
 
 ## Hierarchy and regions
 - **Management group, then subscription, then resource group, then resource**, all through **Azure Resource Manager**.
@@ -48,4 +49,4 @@
 
 ## About the exam
 - Three domains: cloud concepts (25 to 30%), architecture and services (35 to 40%), management and governance (30 to 35%).
-- The pass mark is **700 out of 1000**, in about **45 minutes**, with roughly **40 to 60 questions**, no hands on labs and no prerequisites.
+- The pass mark is **700 out of 1000**, in **45 minutes**, usually with **40 to 60 questions**, no hands on labs and no prerequisites.

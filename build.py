@@ -75,13 +75,13 @@ WORDS = {
 }
 
 QUIZ = {
-    "en": {"lead": "{} questions across the three domains. Choose an answer to see whether it is right and why. The pass mark is 70%.",
+    "en": {"lead": "{} questions across the three domains. Choose an answer to see whether it is right and why. The pass mark here is 70%.",
            "letters": ["A", "B", "C", "D"], "at": "Question {i} of {n}", "ok": "Correct.", "no": "Not this one.",
            "next": "Next question", "end": "See the result", "score": "{s} of {n}, or {p}%",
            "pass": "That is above the pass mark.", "fail": "That is below the 70% pass mark. Read the notes again, then come back.",
            "missed": "What you missed", "again": "Start again",
            "nojs": "The quiz needs JavaScript. The questions and answers are also in"},
-    "ar": {"lead": "{} سؤالا من المحاور الثلاثة، اختر إجابة لتعرف هل هي صحيحة ولماذا، ودرجة النجاح 70%.",
+    "ar": {"lead": "{} سؤالا من المحاور الثلاثة، اختر إجابة لتعرف هل هي صحيحة ولماذا، ودرجة النجاح هنا 70%.",
            "letters": ["أ", "ب", "ج", "د"], "at": "السؤال {i} من {n}", "ok": "صحيح.", "no": "ليست هذه.",
            "next": "السؤال التالي", "end": "النتيجة", "score": "{s} من {n}، أي {p}%",
            "pass": "هذه فوق درجة النجاح.", "fail": "هذه دون درجة النجاح وهي 70%، فراجع الشرح ثم ارجع إلى الاختبار.",

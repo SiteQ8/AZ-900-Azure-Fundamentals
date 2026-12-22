@@ -190,7 +190,7 @@ th,td{padding:12px 24px 12px 0;border-bottom:1px solid var(--line);text-align:st
   .side,.one,.terms{display:block;padding:0}
   .sheet{padding:0}
   .sheet .text{columns:2;column-gap:8mm}
-  .sheet h2{margin-top:4mm;padding-bottom:.8mm;font-size:10pt;color:#0c4a8a}
+  .sheet h2{margin-top:3.2mm;padding-bottom:.8mm;font-size:10pt;color:#0c4a8a}
   .sheet ul{margin-top:1mm}
   .sheet li,[lang="ar"] .sheet li{margin-top:1mm;font-size:8.600pt;line-height:1.5}
   [lang="ar"] .sheet li{font-size:8.800pt;line-height:1.65}

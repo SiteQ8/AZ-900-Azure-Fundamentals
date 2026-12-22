@@ -3,6 +3,7 @@
 - **IaaS (Infrastructure as a Service):** rent raw infrastructure like virtual machines and manage the OS yourself.
 - **PaaS (Platform as a Service):** a managed platform to build and run apps without managing servers.
 - **SaaS (Software as a Service):** finished software you use over the internet.
+- **Serverless:** a service whose servers the provider runs and scales, usually charged by use.
 - **CapEx (Capital Expenditure):** a large upfront purchase of physical assets.
 - **OpEx (Operational Expenditure):** ongoing pay as you use cost.
 - **VM (Virtual Machine):** a virtualized computer you run in the cloud, an IaaS service.
@@ -18,8 +19,8 @@
 - **Subscription:** a billing and access boundary for resources.
 - **Management group:** a container to govern multiple subscriptions.
 - **Region:** a set of datacenters in one geographic area.
-- **Availability zone:** a physically separate datacenter within a region.
-- **Region pair:** two linked regions in a geography for resilience.
+- **Availability zone:** one or more datacenters within a region, separate from the other zones.
+- **Region pair:** two regions linked for resilience, usually in the same geography. Some newer regions have none.
 - **Blob:** storage for large amounts of unstructured data.
 - **LRS, ZRS, GRS, GZRS:** storage redundancy options, from locally redundant to geo zone redundant.
 - **Entra ID (Microsoft Entra ID):** Azure's cloud identity service, formerly Azure Active Directory.
@@ -29,6 +30,7 @@
 - **MFA (Multi Factor Authentication):** requiring more than one proof of identity.
 - **SSO (Single Sign On):** signing in once to access many apps.
 - **Conditional Access:** sign in rules based on signals like user, location, and risk.
+- **External ID (Microsoft Entra External ID):** sign in for guests, partners, and the customers of your app.
 - **RBAC (Role Based Access Control):** granting least privilege by assigning roles at a scope.
 - **Zero Trust:** never trust automatically, always verify.
 - **Defense in depth:** layering multiple protections.
@@ -46,6 +48,7 @@
 - **SLA (Service Level Agreement):** the provider's commitment to uptime and performance.
 - **TCO (Total Cost of Ownership):** the full cost of a solution, used to compare on-premises with cloud.
 - **Reservation:** a one or three year commitment to a resource for a large discount on steady workloads.
+- **Savings plan for compute:** a one or three year commitment to an hourly amount, for steady use across compute services.
 - **Spot pricing:** deeply discounted spare capacity for workloads that can be interrupted.
 - **Azure Hybrid Benefit:** reusing existing Windows Server or SQL Server licenses to reduce cost.
 - **Public endpoint:** a service address reachable over the public internet.

@@ -39,9 +39,10 @@
 <h2 id="core-architectural-components">Core architectural components</h2>
 <h3>Regions, region pairs, and availability zones</h3>
 <ul>
+<li>A <strong>datacenter</strong> is a building full of servers with its own power, cooling, and networking. You never choose one by name. You choose a region, or a zone inside it.</li>
 <li>A <strong>region</strong> is a set of datacenters in one geographic area (for example, West Europe). You deploy resources into a region.</li>
-<li>A <strong>region pair</strong> is two regions in the same geography (usually 300 or more miles apart) that Azure links for resilience. Updates roll out to one at a time, and some services replicate to the pair for disaster recovery.</li>
-<li><strong>Availability zones</strong> are physically separate datacenters within a single region, each with independent power, cooling, and networking. Spreading resources across zones protects an app from a datacenter failure.</li>
+<li>A <strong>region pair</strong> is two regions that Microsoft links, usually in the same geography and at least 300 miles apart. Some services, such as geo redundant storage, copy data to the pair, and planned updates are staggered so that they do not reach both at once. Not every region has a pair. Newer ones, such as Qatar Central, rely on availability zones instead.</li>
+<li><strong>Availability zones</strong> are separate groups of one or more datacenters within a single region, each with independent power, cooling, and networking. A region that has them has at least three. Spreading resources across zones protects an app from a datacenter failure.</li>
 <li><strong>Sovereign regions</strong> are isolated instances of Azure (for example, Azure Government or Azure China) for specific compliance needs.</li>
 </ul>
 <h3>Management hierarchy, from top to bottom</h3>
@@ -84,7 +85,7 @@
 </ul>
 <p>The difference comes up often in the exam: VPN Gateway is encrypted and goes over the internet, and ExpressRoute is a private line that does not.</p>
 <h2 id="storage-services">Storage services</h2>
-<p>Everything lives in a <strong>storage account</strong>. The main data services are:</p>
+<p>Blobs, files, queues, and tables live in a <strong>storage account</strong>. Managed disks do not need one. The main data services are:</p>
 <ul>
 <li><strong>Blob storage:</strong> massive amounts of unstructured data such as images, video, backups, and logs.</li>
 <li><strong>Azure Files:</strong> fully managed file shares you can mount like a network drive.</li>
@@ -93,7 +94,7 @@
 <li><strong>Disk storage:</strong> virtual disks attached to VMs.</li>
 </ul>
 <h3>Storage account types</h3>
-<p>Most data lives in a <strong>general purpose v2</strong> account, which supports blobs, files, queues, and tables. Performance comes in two tiers: <strong>Standard</strong> (on hard disks, for most workloads) and <strong>Premium</strong> (on solid state disks, for low latency needs such as busy databases).</p>
+<p>Most data lives in a <strong>general purpose v2</strong> account, which supports blobs, files, queues, and tables. Performance comes in two tiers: <strong>Standard</strong> (on hard disks, for most workloads) and <strong>Premium</strong> (on solid state disks, for low latency). A Premium account holds one kind of data only: block blobs, file shares, or page blobs.</p>
 <h3>Blob access tiers, by how often you read the data</h3>
 <div class="wide"><table>
 <thead>
@@ -126,12 +127,13 @@
 </tr>
 </tbody>
 </table></div>
+<p>There is also a <strong>smart tier</strong>, which moves data between Hot, Cool, and Cold by itself as its use changes.</p>
 <h3>Redundancy, how many copies and where</h3>
 <ul>
-<li><strong>LRS (Locally redundant):</strong> three copies in one datacenter. Cheapest, least resilient.</li>
+<li><strong>LRS (Locally redundant):</strong> several copies in one datacenter. Cheapest, least resilient.</li>
 <li><strong>ZRS (Zone redundant):</strong> copies across availability zones in one region.</li>
 <li><strong>GRS (Geo redundant):</strong> LRS in your region plus a copy in the paired region.</li>
-<li><strong>GZRS (Geo zone redundant):</strong> ZRS in your region plus a copy in the paired region. Most resilient.</li>
+<li><strong>GZRS (Geo zone redundant):</strong> ZRS in your region plus a copy in the paired region. Most resilient. It needs a region that has both availability zones and a pair.</li>
 </ul>
 <h3>Moving data into Azure</h3>
 <ul>
@@ -147,11 +149,11 @@
 <li><strong>Authentication</strong> proves who you are. <strong>Authorization</strong> decides what you are allowed to do. Authentication first, then authorization.</li>
 <li><strong>Single sign on (SSO):</strong> sign in once and access many applications.</li>
 <li><strong>Multi factor authentication (MFA):</strong> require more than one proof of identity, such as a password plus a code on your phone.</li>
-<li><strong>Passwordless authentication:</strong> sign in without a password using something you have and something you are, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.</li>
+<li><strong>Passwordless authentication:</strong> the password gives way to something you have, together with something you are or know, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.</li>
 <li><strong>Conditional Access:</strong> apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).</li>
 <li><strong>Microsoft Entra ID and Active Directory Domain Services (AD DS):</strong> Entra ID is a cloud service built for web and modern apps, and AD DS is the traditional on-premises directory. They are two different services, often connected in a hybrid setup.</li>
 <li><strong>Microsoft Entra Domain Services:</strong> managed domain services in Azure (such as domain join and group policy) without you having to build and patch your own domain controllers.</li>
-<li><strong>External identities:</strong> let guests and partners (B2B) or customers (B2C) sign in.</li>
+<li><strong>External identities:</strong> <strong>Microsoft Entra External ID</strong> lets people from outside sign in, whether guests and partners (B2B) or the customers of your app. Azure AD B2C, the older service for customers, has not been sold to new customers since 1 May 2025.</li>
 </ul>
 <h3>Role based access control (RBAC)</h3>
 <p>RBAC grants the <strong>least privilege</strong> each person needs by assigning <strong>roles</strong> at a <strong>scope</strong> (management group, subscription, resource group, or resource). A role plus a person plus a scope makes a role assignment, and access inherits down the hierarchy.</p>

@@ -3,9 +3,10 @@
 ## Core architectural components
 
 ### Regions, region pairs, and availability zones
+- A **datacenter** is a building full of servers with its own power, cooling, and networking. You never choose one by name. You choose a region, or a zone inside it.
 - A **region** is a set of datacenters in one geographic area (for example, West Europe). You deploy resources into a region.
-- A **region pair** is two regions in the same geography (usually 300 or more miles apart) that Azure links for resilience. Updates roll out to one at a time, and some services replicate to the pair for disaster recovery.
-- **Availability zones** are physically separate datacenters within a single region, each with independent power, cooling, and networking. Spreading resources across zones protects an app from a datacenter failure.
+- A **region pair** is two regions that Microsoft links, usually in the same geography and at least 300 miles apart. Some services, such as geo redundant storage, copy data to the pair, and planned updates are staggered so that they do not reach both at once. Not every region has a pair. Newer ones, such as Qatar Central, rely on availability zones instead.
+- **Availability zones** are separate groups of one or more datacenters within a single region, each with independent power, cooling, and networking. A region that has them has at least three. Spreading resources across zones protects an app from a datacenter failure.
 - **Sovereign regions** are isolated instances of Azure (for example, Azure Government or Azure China) for specific compliance needs.
 
 ### Management hierarchy, from top to bottom
@@ -53,7 +54,7 @@ The difference comes up often in the exam: VPN Gateway is encrypted and goes ove
 
 ## Storage services
 
-Everything lives in a **storage account**. The main data services are:
+Blobs, files, queues, and tables live in a **storage account**. Managed disks do not need one. The main data services are:
 
 - **Blob storage:** massive amounts of unstructured data such as images, video, backups, and logs.
 - **Azure Files:** fully managed file shares you can mount like a network drive.
@@ -63,7 +64,7 @@ Everything lives in a **storage account**. The main data services are:
 
 ### Storage account types
 
-Most data lives in a **general purpose v2** account, which supports blobs, files, queues, and tables. Performance comes in two tiers: **Standard** (on hard disks, for most workloads) and **Premium** (on solid state disks, for low latency needs such as busy databases).
+Most data lives in a **general purpose v2** account, which supports blobs, files, queues, and tables. Performance comes in two tiers: **Standard** (on hard disks, for most workloads) and **Premium** (on solid state disks, for low latency). A Premium account holds one kind of data only: block blobs, file shares, or page blobs.
 
 ### Blob access tiers, by how often you read the data
 | Tier | Use for | Cost profile |
@@ -73,11 +74,13 @@ Most data lives in a **general purpose v2** account, which supports blobs, files
 | Cold | Rarely accessed, kept 90+ days | Even lower storage, higher access cost |
 | Archive | Rarely accessed, offline, kept 180+ days | Lowest storage, highest access and retrieval time |
 
+There is also a **smart tier**, which moves data between Hot, Cool, and Cold by itself as its use changes.
+
 ### Redundancy, how many copies and where
-- **LRS (Locally redundant):** three copies in one datacenter. Cheapest, least resilient.
+- **LRS (Locally redundant):** several copies in one datacenter. Cheapest, least resilient.
 - **ZRS (Zone redundant):** copies across availability zones in one region.
 - **GRS (Geo redundant):** LRS in your region plus a copy in the paired region.
-- **GZRS (Geo zone redundant):** ZRS in your region plus a copy in the paired region. Most resilient.
+- **GZRS (Geo zone redundant):** ZRS in your region plus a copy in the paired region. Most resilient. It needs a region that has both availability zones and a pair.
 
 ### Moving data into Azure
 - **AzCopy:** command line tool to copy data to and from storage.
@@ -92,11 +95,11 @@ Most data lives in a **general purpose v2** account, which supports blobs, files
 - **Authentication** proves who you are. **Authorization** decides what you are allowed to do. Authentication first, then authorization.
 - **Single sign on (SSO):** sign in once and access many applications.
 - **Multi factor authentication (MFA):** require more than one proof of identity, such as a password plus a code on your phone.
-- **Passwordless authentication:** sign in without a password using something you have and something you are, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.
+- **Passwordless authentication:** the password gives way to something you have, together with something you are or know, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.
 - **Conditional Access:** apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).
 - **Microsoft Entra ID and Active Directory Domain Services (AD DS):** Entra ID is a cloud service built for web and modern apps, and AD DS is the traditional on-premises directory. They are two different services, often connected in a hybrid setup.
 - **Microsoft Entra Domain Services:** managed domain services in Azure (such as domain join and group policy) without you having to build and patch your own domain controllers.
-- **External identities:** let guests and partners (B2B) or customers (B2C) sign in.
+- **External identities:** **Microsoft Entra External ID** lets people from outside sign in, whether guests and partners (B2B) or the customers of your app. Azure AD B2C, the older service for customers, has not been sold to new customers since 1 May 2025.
 
 ### Role based access control (RBAC)
 RBAC grants the **least privilege** each person needs by assigning **roles** at a **scope** (management group, subscription, resource group, or resource). A role plus a person plus a scope makes a role assignment, and access inherits down the hierarchy.

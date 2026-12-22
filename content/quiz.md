@@ -45,12 +45,12 @@
 - [x] Availability zones
 - [ ] Resource groups
 - [ ] Management groups
-> Availability zones are physically separate datacenters inside a region, so spreading across them survives a datacenter failure.
+> Each availability zone is one or more datacenters, separate from the other zones of the region, so an app spread across them survives the failure of a datacenter.
 
 ## Which service should you use to run a web application without managing servers?
 - [ ] Azure Virtual Machines
 - [x] Azure App Service
-- [ ] Azure Container Instances
+- [ ] Virtual Machine Scale Sets
 - [ ] Azure Virtual Desktop
 > App Service is PaaS for hosting web apps and APIs with no server management, with built in scaling.
 
@@ -112,10 +112,10 @@
 
 ## Which tool estimates the cost of Azure services before you deploy them?
 - [x] Pricing Calculator
-- [ ] TCO Calculator
+- [ ] Azure Monitor
 - [ ] Azure Advisor
 - [ ] Cost Management
-> The Pricing Calculator estimates the cost of services you plan to deploy. The TCO Calculator compares on-premises with Azure.
+> The Pricing Calculator estimates the cost of services you plan to deploy. Cost Management shows and controls what you already spend.
 
 ## You want to prevent a critical resource from being deleted but still allow edits. What do you use?
 - [ ] A ReadOnly lock
@@ -199,14 +199,14 @@
 - [x] A private endpoint
 - [ ] A VPN Gateway
 - [ ] Azure DNS
-> A private endpoint gives the service a private IP inside your VNet so its traffic stays off the public internet.
+> A private endpoint gives the service a private IP inside your VNet so its traffic stays off the public internet. Turn off public network access on the service as well, because the endpoint does not always close it.
 
 ## Which is an example of passwordless authentication?
 - [ ] A long, complex password
 - [x] Signing in with Windows Hello or a security key
 - [ ] A password plus a security question
 - [ ] A password saved in a browser
-> Passwordless sign in uses something you have and something you are, such as Windows Hello, the Authenticator app, or a security key.
+> Passwordless sign in uses something you have, together with something you are or know, such as Windows Hello, the Authenticator app, or a security key.
 
 ## Which resource is required when you create a virtual machine?
 - [ ] An Azure Policy assignment
@@ -229,7 +229,7 @@
 - [ ] A tool to estimate cost
 > Entra Domain Services offers managed domain services in Azure so you do not build and patch your own domain controllers.
 
-## Which storage performance tier uses solid state disks for low latency?
+## Which performance tier of a storage account uses solid state disks for low latency?
 - [ ] Standard
 - [x] Premium
 - [ ] Archive
@@ -283,7 +283,7 @@
 - [ ] To lower the price of storage
 - [ ] To provide single sign on
 - [ ] To manage tags
-> Region pairs improve resilience, with updates rolled out to one region at a time and replication for disaster recovery.
+> Region pairs improve resilience, with updates rolled out to one region at a time and replication for disaster recovery. Some newer regions have no pair and rely on availability zones.
 
 ## What is the purpose of a management group?
 - [x] Organize and apply governance across multiple subscriptions
@@ -306,12 +306,12 @@
 - [ ] Azure Monitor
 > Microsoft Cost Management analyzes spending and lets you set budgets with alerts. The Pricing Calculator only estimates in advance.
 
-## Which tool compares the cost of running on-premises with running in Azure?
-- [ ] Pricing Calculator
-- [x] Total Cost of Ownership (TCO) Calculator
-- [ ] Cost Management
-- [ ] Azure Advisor
-> The TCO Calculator compares on-premises cost with Azure. The Pricing Calculator estimates the cost of Azure services you plan to deploy.
+## What does serverless mean?
+- [ ] The application runs without a server anywhere
+- [x] The provider runs and scales the servers, and you usually pay for what runs
+- [ ] You rent virtual machines and patch them yourself
+- [ ] The application runs only on your own computer
+> The servers still exist, but running and scaling them is the provider's work, and you bring only your code or container. Azure Functions is an example.
 
 ## Which service helps you govern and understand your data, including classification?
 - [x] Microsoft Purview
@@ -348,12 +348,12 @@
 - [ ] Storing files offline
 > Single sign on lets a user authenticate once and then access many applications without signing in again.
 
-## Which external identity option lets customers sign in to your app?
-- [ ] Business to business (B2B)
-- [x] Business to consumer (B2C)
+## Which Microsoft Entra service lets guests, partners and the customers of your app sign in?
+- [ ] Microsoft Entra Domain Services
+- [x] Microsoft Entra External ID
 - [ ] Role based access control
 - [ ] Conditional Access
-> Business to consumer lets customers sign in, while business to business is for partners and guests.
+> External ID covers business to business (B2B) sign in for guests and partners, and sign in for the customers of your app. The older service for customers is Azure AD B2C, which has not been sold to new customers since 1 May 2025.
 
 ## You must move a very large amount of data to Azure where the network would be too slow. What do you use?
 - [x] Azure Data Box

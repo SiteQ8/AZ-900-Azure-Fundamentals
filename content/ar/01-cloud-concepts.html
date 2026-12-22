@@ -34,7 +34,7 @@
   </div>
 </div></header>
 <div class="w side">
-  <details class="toc"><summary>في هذه الصفحة</summary><ul><li><a href="#what-is-cloud-computing">ما الحوسبة السحابية</a></li><li><a href="#the-shared-responsibility-model">نموذج المسؤولية المشتركة</a></li><li><a href="#cloud-service-types">أنواع الخدمات السحابية</a></li><li><a href="#cloud-deployment-models">نماذج النشر</a></li><li><a href="#the-consumption-based-model-capex-and-opex">نموذج الاستهلاك والفرق بين CapEx وOpEx</a></li><li><a href="#benefits-of-the-cloud">فوائد السحابة</a></li><li><a href="#which-cloud-model-for-which-case">اختيار نموذج السحابة بحسب الحالة</a></li><li><a href="#which-service-type-for-which-case">اختيار نوع الخدمة بحسب الحالة</a></li><li><a href="#cloud-pricing-models">نماذج التسعير</a></li><li><a href="#domain-1-in-short">خلاصة المحور الأول</a></li></ul></details>
+  <details class="toc"><summary>في هذه الصفحة</summary><ul><li><a href="#what-is-cloud-computing">ما الحوسبة السحابية</a></li><li><a href="#the-shared-responsibility-model">نموذج المسؤولية المشتركة</a></li><li><a href="#cloud-service-types">أنواع الخدمات السحابية</a></li><li><a href="#serverless">الخدمات دون خادم (serverless)</a></li><li><a href="#cloud-deployment-models">نماذج النشر</a></li><li><a href="#the-consumption-based-model-capex-and-opex">نموذج الاستهلاك والفرق بين CapEx وOpEx</a></li><li><a href="#benefits-of-the-cloud">فوائد السحابة</a></li><li><a href="#which-cloud-model-for-which-case">اختيار نموذج السحابة بحسب الحالة</a></li><li><a href="#which-service-type-for-which-case">اختيار نوع الخدمة بحسب الحالة</a></li><li><a href="#cloud-pricing-models">نماذج التسعير</a></li><li><a href="#domain-1-in-short">خلاصة المحور الأول</a></li></ul></details>
   <main class="text">
 <h2 id="what-is-cloud-computing">ما الحوسبة السحابية</h2>
 <p>الحوسبة السحابية أن تحصل على خدمات الحوسبة من خوادم وتخزين وقواعد بيانات وشبكات وبرمجيات عبر الإنترنت، وأن تدفع ثمن ما تستخدمه فقط، فبدل أن تشتري مركز بيانات وتشغله تستأجر ما تحتاجه من مزود مثل Microsoft Azure حين تحتاجه.</p>
@@ -89,6 +89,8 @@
 <li><strong>البرمجيات كخدمة (SaaS):</strong> تستخدم برنامجا جاهزا عبر الإنترنت ولا تدير منه شيئا يذكر، ومثاله Microsoft 365.</li>
 </ul>
 <p>للحفظ: <strong>في IaaS تدير أكثر ما يمكن، وفي SaaS تدير أقل ما يمكن، وPaaS بينهما.</strong></p>
+<h2 id="serverless">الخدمات دون خادم (serverless)</h2>
+<p>في هذا النوع تأتي أنت بشيفرتك أو بحاويتك، ويشغل المزود الخوادم ويزيدها حين يكبر الحمل وينقصها حين يقل، وتدفع في الغالب عما يعمل فقط، فالتطبيق الذي لا يستخدمه أحد يكلف القليل أو لا يكلف شيئا، والخوادم موجودة لكن حجمها وتحديثها ومراقبتها ليست من عملك، ومن أمثلتها <strong>Azure Functions</strong> و<strong>Azure Logic Apps</strong> و<strong>Azure Container Apps</strong>.</p>
 <h2 id="cloud-deployment-models">نماذج النشر</h2>
 <ul>
 <li><strong>السحابة العامة:</strong> خدمات على بنية المزود المشتركة يقدمها لأي عميل، فلا نفقات رأسمالية فيها وتتوسع بسهولة، لكنك لا تتحكم في العتاد.</li>
@@ -129,6 +131,7 @@
 <ul>
 <li><strong>الدفع بحسب الاستخدام (pay as you go):</strong> تدفع ما تستهلكه دون التزام، وهو الأنسب لأحمال العمل المتغيرة أو القصيرة.</li>
 <li><strong>الحجوزات (reservations):</strong> تلتزم سنة أو ثلاث سنوات مقابل خصم كبير على أحمال العمل الثابتة.</li>
+<li><strong>خطة التوفير للحوسبة (savings plan):</strong> تلتزم بمبلغ في الساعة سنة أو ثلاث سنوات، وتناسب الاستخدام الثابت الذي يتنقل بين خدمات الحوسبة.</li>
 <li><strong>أسعار Spot:</strong> خصم كبير على السعة الفائضة، لأحمال العمل التي لا يضرها الانقطاع كالمعالجة على دفعات.</li>
 <li><strong>Azure Hybrid Benefit:</strong> تستخدم تراخيص Windows Server وSQL Server التي تملكها فتنخفض التكلفة.</li>
 </ul>
@@ -136,6 +139,7 @@
 <ul>
 <li>الحوسبة السحابية خدمات تطلبها عبر الإنترنت عند الحاجة وتدفع بقدر الاستخدام.</li>
 <li>أنواع الخدمات IaaS ثم PaaS ثم SaaS، ويقل ما تديره أنت من الأول إلى الأخير.</li>
+<li>في الخدمات دون خادم يشغل المزود الخوادم ويوسعها، وتدفع أنت عما يعمل.</li>
 <li>نماذج النشر عامة وخاصة وهجينة.</li>
 <li>نفقات CapEx تدفع مقدما لشراء أصول، ونفقات OpEx مستمرة بقدر الاستهلاك.</li>
 <li>في المسؤولية المشتركة تبقى بياناتك وهوياتك وأجهزتك مسؤوليتك دائما.</li>

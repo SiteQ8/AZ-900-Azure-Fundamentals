@@ -37,9 +37,10 @@
   <main class="text">
 <h2 id="before-you-start-create-a-free-azure-account">قبل أن تبدأ: حساب Azure المجاني</h2>
 <ol>
-<li>اذهب إلى صفحة الحساب المجاني في Azure وسجل بحساب Microsoft.</li>
+<li>اذهب إلى صفحة الحساب المجاني في Azure وسجل بحساب Microsoft أو GitHub.</li>
 <li>تحصل على رصيد تنفقه في أول 30 يوما، وخدمات شائعة مجانية لمدة 12 شهرا، وخدمات أخرى مجانية دائما.</li>
 <li>تطلب بطاقتك للتحقق من هويتك فقط، ولا يسحب منها شيء ما لم ترق الحساب بنفسك.</li>
+<li>بعد 30 يوما أو حين ينتهي الرصيد يتوقف الاشتراك إلى أن ترقيه.</li>
 </ol>
 <h2 id="lab-1-tour-the-portal-and-cloud-shell">المختبر 1: جولة في البوابة وCloud Shell</h2>
 <ol>
@@ -64,12 +65,12 @@
 <h2 id="lab-4-estimate-cost">المختبر 4: تقدير التكلفة</h2>
 <ol>
 <li>افتح <strong>Pricing Calculator</strong> وأضف جهازا افتراضيا وحساب تخزين، ثم غير المنطقة والحجم وانظر كيف تتغير التكلفة.</li>
-<li>افتح <strong>TCO Calculator</strong> وأدخل بيئة صغيرة داخل مؤسسة وقارنها بـ Azure.</li>
+<li>في خيارات التوفير للجهاز الافتراضي انتقل من الدفع بحسب الاستخدام إلى الحجز أو خطة التوفير، لسنة ثم لثلاث، وقارن التكلفة الشهرية.</li>
 </ol>
 <h2 id="lab-5-governance-basics">المختبر 5: أساسيات الحوكمة</h2>
 <ol>
 <li>أضف إلى مجموعة الموارد <strong>وسما</strong> مثل <code>project = az900</code>.</li>
-<li>أضف <strong>قفلا</strong> من نوع ReadOnly ثم حاول حذف مورد وانظر كيف يمنعك، ثم أزل القفل.</li>
+<li>أضف <strong>قفلا</strong> من نوع Read-only ثم حاول حذف مورد وانظر كيف يمنعك، ثم أزل القفل.</li>
 <li>افتح <strong>Azure Policy</strong> وأسند سياسة جاهزة مثل Allowed locations، ثم راجع صفحة الامتثال.</li>
 </ol>
 <h2 id="lab-6-identity-and-access">المختبر 6: الهوية والوصول</h2>
