@@ -1,302 +1,185 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<title>البنية والخدمات في Azure | AZ-900: Microsoft Azure Fundamentals</title>
-<meta name="description" content="المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية.">
-<meta property="og:title" content="البنية والخدمات في Azure | AZ-900: Microsoft Azure Fundamentals">
-<meta property="og:description" content="المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">
+<title>البنية والخدمات في Azure | AZ-900</title>
+<meta name="description" content="المناطق ومناطق التوافر والتسلسل الإداري وخدمات الحوسبة والشبكات والتخزين والهوية.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/AZ-900-Azure-Fundamentals/content/ar/02-architecture-services.html">
+<link rel="alternate" hreflang="en" href="https://siteq8.github.io/AZ-900-Azure-Fundamentals/content/02-architecture-services.html">
+<link rel="icon" type="image/svg+xml" href="../../about/mark.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="البنية والخدمات في Azure">
+<meta property="og:description" content="المناطق ومناطق التوافر والتسلسل الإداري وخدمات الحوسبة والشبكات والتخزين والهوية.">
+<meta property="og:url" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/content/ar/02-architecture-services.html">
+<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/about/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.dataset.theme=t;localStorage.setItem('az900-lang','ar')}catch(e){}</script>
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<button class="totop" id="totop" aria-label="Back to top">↑</button>
-<nav class="nav"><div class="wrap navrow"><a class="brand" href="../../"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="../../">الرئيسية</a><a href="../quiz.html">الاختبار</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
-<main class="wrap prose" style="--cat:#6b4fc9">
-<div class="phead"><span class="pico">🏗️</span><h1>البنية والخدمات في Azure</h1></div>
-<a class="langswitch" href="../02-architecture-services.html">English</a>
-<blockquote class="reveal">
-<p>النطاق الثاني من ثلاثة، وهو الأكبر بنسبة 35 إلى 40 بالمئة، وهو واسع يشمل البنية والحوسبة والشبكات والتخزين والهوية، ولذلك ركّز على أي خدمة تناسب أي حالة لا على الأسماء وحدها.</p>
-</blockquote>
-<h2 class="reveal">المكوّنات المعمارية الأساسية</h2>
-<h3>المناطق وأزواج المناطق ومناطق التوافر</h3>
+<header class="band"><div class="w">
+  <div class="top">
+    <a class="home" href="../../"><img src="../../about/mark.svg" width="42" height="42" alt=""><b>AZ-900</b></a>
+    <a class="lnk far" href="quiz.html">الاختبار التدريبي</a>
+    <a class="lnk far" href="cheat-sheet.html">الورقة السريعة</a>
+    <button type="button" class="lnk" id="theme" data-dark="داكن" data-light="فاتح">داكن</button>
+    <a class="lnk" href="../02-architecture-services.html" lang="en" hreflang="en">English</a>
+  </div>
+  <div class="title">
+    <h1>البنية والخدمات في Azure</h1>
+    <p class="wt">من 35 إلى 40% من الاختبار</p>
+    <p>المحور الثاني من ثلاثة، وهو أكبرها ووزنه من 35 إلى 40%، ويشمل البنية والحوسبة والشبكات والتخزين والهوية، فاسأل نفسك دائما أي خدمة تستخدم ومتى، ولا تكتف بحفظ الأسماء.</p>
+  </div>
+</div></header>
+<div class="w side">
+  <details class="toc"><summary>في هذه الصفحة</summary><ul><li><a href="#core-architectural-components">المكونات الأساسية للبنية</a></li><li><a href="#compute-services">خدمات الحوسبة</a></li><li><a href="#networking-services">خدمات الشبكات</a></li><li><a href="#storage-services">خدمات التخزين</a></li><li><a href="#identity-access-and-security">الهوية والوصول والأمن</a></li><li><a href="#domain-2-in-short">خلاصة المحور الثاني</a></li></ul></details>
+  <main class="text">
+<h2 id="core-architectural-components">المكونات الأساسية للبنية</h2>
+<h3>المناطق وأزواجها ومناطق التوافر</h3>
 <ul>
-<li><strong>المنطقة (Region)</strong> مجموعة من مراكز البيانات في نطاق جغرافي واحد تنشر فيها مواردك.</li>
-<li><strong>زوج المناطق (Region pair)</strong> منطقتان في الجغرافيا نفسها تربطهما Azure للمرونة، فتُطرح التحديثات على واحدة تلو الأخرى وتتكرّر بعض الخدمات إلى الزوج للتعافي من الكوارث.</li>
-<li><strong>مناطق التوافر (Availability zones)</strong> مراكز بيانات منفصلة ماديًا داخل المنطقة الواحدة، لكل منها طاقة وتبريد وشبكة مستقلة، فتوزيع الموارد عليها يحمي التطبيق من فشل مركز بيانات.</li>
-<li><strong>المناطق السيادية</strong> نسخ معزولة من Azure لاحتياجات امتثال محددة مثل Azure Government.</li>
+<li><strong>المنطقة (region):</strong> مجموعة مراكز بيانات في نطاق جغرافي واحد مثل West Europe، وفيها تنشئ مواردك.</li>
+<li><strong>زوج المناطق (region pair):</strong> منطقتان في جغرافيا واحدة تفصل بينهما في العادة 300 ميل أو أكثر، وتربطهما Azure لتصمد الخدمات عند الكوارث، فتصل التحديثات إلى إحداهما قبل الأخرى، وتنسخ بعض الخدمات بياناتها إلى المنطقة الثانية.</li>
+<li><strong>منطقة التوافر (availability zone):</strong> مركز بيانات منفصل داخل المنطقة له كهرباؤه وتبريده وشبكته، وتوزيع الموارد على أكثر من منطقة توافر يحمي التطبيق من تعطل مركز بيانات كامل.</li>
+<li><strong>المناطق السيادية (sovereign regions):</strong> نسخ معزولة من Azure لمتطلبات امتثال بعينها، مثل Azure Government وAzure China.</li>
 </ul>
-<h3>التسلسل الإداري من الأعلى للأسفل</h3>
+<h3>التسلسل الإداري من الأعلى إلى الأسفل</h3>
 <ol>
-<li><strong>مجموعات الإدارة (Management groups):</strong> حاويات تنظّم عدة اشتراكات وتطبّق الحوكمة عليها.</li>
-<li><strong>الاشتراكات (Subscriptions):</strong> حدود للفوترة والوصول تحوي الموارد، فتُحسب التكاليف وتُطبّق الحدود لكل اشتراك.</li>
-<li><strong>مجموعات الموارد (Resource groups):</strong> حاويات منطقية تجمع موارد تطبيق واحد، والمورد يقع في مجموعة واحدة فقط، وحذف المجموعة يحذف كل ما فيها.</li>
-<li><strong>الموارد (Resources):</strong> الخدمات التي تنشئها كجهاز افتراضي أو قاعدة بيانات أو حساب تخزين.</li>
+<li><strong>مجموعات الإدارة (management groups):</strong> تجمع عدة اشتراكات وتطبق عليها الحوكمة كالسياسات.</li>
+<li><strong>الاشتراكات (subscriptions):</strong> حد للفوترة والوصول يضم الموارد، فتحسب التكلفة وتطبق الحدود لكل اشتراك على حدة.</li>
+<li><strong>مجموعات الموارد (resource groups):</strong> حاويات منطقية تضم موارد التطبيق الواحد، وكل مورد في مجموعة واحدة فقط، وحذف المجموعة يحذف كل ما فيها.</li>
+<li><strong>الموارد (resources):</strong> الخدمات التي تنشئها، كجهاز افتراضي أو قاعدة بيانات أو حساب تخزين.</li>
 </ol>
-<p><strong>Azure Resource Manager (ARM)</strong> هو طبقة النشر والإدارة التي تمرّ عبرها كل الطلبات سواء من البوابة أو سطر الأوامر أو القوالب، فتفرض التحكم في الوصول وتتيح نشر الموارد معًا عبر قوالب ARM بوصفها بنية تحتية كشيفرة.</p>
-<h2 class="reveal">خدمات الحوسبة</h2>
+<p><strong>Azure Resource Manager (ARM)</strong> هو طبقة النشر والإدارة التي تمر بها كل الطلبات، من البوابة كانت أو من CLI أو PowerShell أو القوالب، وهو الذي يطبق صلاحيات الوصول وينشر الموارد معا كمجموعة واحدة عن طريق <strong>قوالب ARM</strong>، وهذا ما يسمى البنية التحتية كشيفرة (infrastructure as code).</p>
+<h2 id="compute-services">خدمات الحوسبة</h2>
 <ul>
-<li><strong>Virtual Machines:</strong> بنية تحتية كخدمة بتحكم كامل في نظام التشغيل، تستخدمها حين تحتاج إعدادًا محددًا أو نقل خادم قائم.</li>
-<li><strong>Virtual Machine Scale Sets:</strong> مجموعة أجهزة افتراضية متطابقة وموزّعة الحمل تتوسّع تلقائيًا مع الطلب.</li>
-<li><strong>Availability sets:</strong> توزّع الأجهزة على نطاقات الأعطال والتحديث داخل مركز البيانات لتفادي التوقّف بسبب عطل أو صيانة.</li>
-<li><strong>Azure App Service:</strong> منصة كخدمة لاستضافة تطبيقات الويب وواجهات البرمجة دون إدارة خوادم، مع توسّع مدمج.</li>
-<li><strong>Azure Container Instances (ACI):</strong> تشغيل حاوية واحدة بسرعة دون إدارة بنية.</li>
-<li><strong>Azure Kubernetes Service (AKS):</strong> Kubernetes مُدار لتنسيق كثير من الحاويات على نطاق واسع.</li>
-<li><strong>Azure Functions:</strong> شيفرة بلا خادم تعمل عند وقوع حدث، وتدفع فقط أثناء تشغيلها.</li>
-<li><strong>Azure Virtual Desktop:</strong> سطح مكتب وتطبيقات افتراضية تعمل في Azure وتصل إلى أي جهاز.</li>
+<li><strong>Virtual Machines (VMs):</strong> خدمة IaaS تتحكم فيها بنظام التشغيل تحكما كاملا، وتستخدمها حين تحتاج إعدادا بعينه أو تنقل خادما كما هو.</li>
+<li><strong>Virtual Machine Scale Sets:</strong> مجموعة أجهزة افتراضية متطابقة يوزع الحمل بينها، ويزيد عددها وينقص تلقائيا مع الطلب.</li>
+<li><strong>Availability sets:</strong> توزع الأجهزة الافتراضية على نطاقات الأعطال ونطاقات التحديث داخل مركز البيانات، فلا يوقفها كلها عطل في العتاد أو صيانة.</li>
+<li><strong>Azure App Service:</strong> خدمة PaaS تستضيف مواقع الويب والواجهات البرمجية وخلفيات تطبيقات الهاتف دون أن تدير خوادم، وفيها التوسع والنشر مدمجان.</li>
+<li><strong>Azure Container Instances (ACI):</strong> تشغل حاوية واحدة بسرعة دون أن تدير أي بنية.</li>
+<li><strong>Azure Kubernetes Service (AKS):</strong> خدمة Kubernetes مدارة لتشغيل حاويات كثيرة وتنسيقها.</li>
+<li><strong>Azure Functions:</strong> شيفرة تعمل حين يقع حدث دون خادم تديره (serverless)، وتدفع عن وقت تشغيلها فقط.</li>
+<li><strong>Azure Virtual Desktop:</strong> أسطح مكتب وتطبيقات تعمل في Azure ويستخدمها الموظف من أي جهاز.</li>
 </ul>
-<p>قاعدة عملية: <strong>VM</strong> للتحكم الكامل، و<strong>App Service</strong> لتطبيقات الويب، و<strong>الحاويات</strong> للتحزيم والتوسّع، و<strong>Functions</strong> للمهام المدفوعة بالأحداث.</p>
+<p>قاعدة سريعة: <strong>VM</strong> للتحكم الكامل، و<strong>App Service</strong> لتطبيقات الويب، و<strong>الحاويات</strong> لحزم التطبيق وتوسيعه، و<strong>Functions</strong> للمهام الصغيرة التي يشغلها حدث.</p>
 <h3>ما يحتاجه الجهاز الافتراضي</h3>
-<p>حين تنشئ جهازًا افتراضيًا تُنشأ أو تُربط موارد يعتمد عليها: <strong>حجم</strong> يحدد المعالج والذاكرة، و<strong>قرص نظام تشغيل</strong> وأقراص بيانات اختيارية، و<strong>بطاقة شبكة</strong>، و<strong>شبكة افتراضية ومقطع</strong>، و<strong>عنوان IP عام</strong> إن لزم، و<strong>مجموعة أمان شبكة</strong> تتحكم في حركة المرور المسموحة.</p>
+<p>حين تنشئ جهازا افتراضيا تنشئ Azure معه ما يعتمد عليه أو تربطه به: <strong>الحجم</strong> أي المعالج والذاكرة، و<strong>قرص نظام التشغيل</strong> وأقراص للبيانات إن احتجتها، و<strong>بطاقة شبكة</strong>، و<strong>شبكة افتراضية وشبكة فرعية</strong>، و<strong>عنوان IP عام</strong> إن احتجته، و<strong>مجموعة أمان الشبكة (network security group)</strong> التي تحدد ما يسمح بدخوله وخروجه.</p>
 <h3>أين تستضيف التطبيق</h3>
 <ul>
-<li><strong>Virtual Machines:</strong> تحكم كامل في نظام التشغيل والبرامج، وأكبر مسؤولية.</li>
-<li><strong>الحاويات (ACI أو AKS):</strong> تحزم التطبيق مع اعتمادياته فيعمل كما هو في أي مكان ويتوسّع بسهولة.</li>
-<li><strong>App Service:</strong> استضافة مُدارة لتطبيقات الويب بأقل بنية تحتية تديرها.</li>
+<li><strong>Virtual Machines:</strong> تحكم كامل في نظام التشغيل والبرامج، ومعه أكبر قدر من المسؤولية.</li>
+<li><strong>الحاويات (ACI أو AKS):</strong> تحزم التطبيق مع ما يعتمد عليه، فيعمل كما هو في أي مكان ويسهل توسيعه.</li>
+<li><strong>App Service:</strong> استضافة مدارة لتطبيقات الويب والواجهات البرمجية، وهي أقل الثلاثة في ما تديره من بنية.</li>
 </ul>
-<h2 class="reveal">خدمات الشبكات</h2>
+<h2 id="networking-services">خدمات الشبكات</h2>
 <ul>
-<li><strong>Virtual Network (VNet):</strong> شبكتك الخاصة في Azure، مقسّمة إلى <strong>مقاطع (subnets)</strong> تتواصل مواردك عبرها بأمان.</li>
-<li><strong>VNet peering:</strong> يربط شبكتين افتراضيتين لتتواصلا كشبكة واحدة.</li>
-<li><strong>VPN Gateway:</strong> اتصال مشفّر بين شبكتك داخل المؤسسة و Azure عبر الإنترنت العام.</li>
-<li><strong>ExpressRoute:</strong> اتصال خاص ومخصص بـ Azure لا يمرّ عبر الإنترنت العام، لموثوقية وسرعة أعلى.</li>
-<li><strong>Azure DNS:</strong> استضافة نطاقاتك وترجمة الأسماء إلى عناوين IP على بنية Azure.</li>
-<li><strong>النقاط العامة والخاصة (endpoints):</strong> النقطة العامة تُوصل عبر الإنترنت، بينما <strong>النقطة الخاصة</strong> تمنح الخدمة عنوان IP خاصًا داخل شبكتك فتبقى حركتها على شبكة Azure الداخلية.</li>
+<li><strong>Virtual Network (VNet):</strong> شبكتك الخاصة في Azure، تقسمها إلى <strong>شبكات فرعية (subnets)</strong> وتتواصل فيها مواردك بأمان.</li>
+<li><strong>VNet peering:</strong> ربط شبكتين افتراضيتين فتتواصلان كأنهما شبكة واحدة.</li>
+<li><strong>VPN Gateway:</strong> اتصال مشفر بين شبكة مؤسستك وAzure عبر الإنترنت العام.</li>
+<li><strong>ExpressRoute:</strong> خط خاص مخصص لك إلى Azure لا يمر بالإنترنت العام، فهو أسرع وأوثق.</li>
+<li><strong>Azure DNS:</strong> استضافة أسماء نطاقاتك وتحويلها إلى عناوين IP على بنية Azure.</li>
+<li><strong>نقاط الاتصال العامة والخاصة:</strong> النقطة العامة (public endpoint) يمكن الوصول إليها من الإنترنت، و<strong>النقطة الخاصة (private endpoint)</strong> تعطي الخدمة عنوان IP خاصا داخل شبكتك الافتراضية، فتبقى حركتها في شبكة Azure الداخلية ولا تمر بالإنترنت العام.</li>
+<li><strong>موازنة الحمل (load balancing):</strong> توزيع الطلبات على أكثر من مورد ليبقى التطبيق متاحا وسريعا.</li>
 </ul>
-<p>الفرق المتكرر في الاختبار: <strong>VPN Gateway</strong> مشفّر ويمرّ عبر الإنترنت، و<strong>ExpressRoute</strong> خط خاص لا يمرّ عبره.</p>
-<h2 class="reveal">خدمات التخزين</h2>
-<p>كل شيء يقع في <strong>حساب تخزين (storage account)</strong>، وأهم خدمات البيانات:
-- <strong>Blob:</strong> كميات هائلة من البيانات غير المهيكلة كالصور والفيديو والنسخ الاحتياطية.
-- <strong>Azure Files:</strong> مشاركات ملفات مُدارة تركّبها كمحرّك شبكة.
-- <strong>Queue:</strong> رسائل بين مكوّنات التطبيق.
-- <strong>Table:</strong> كميات كبيرة من البيانات المهيكلة غير العلائقية.
-- <strong>Disk:</strong> أقراص افتراضية تُربط بالأجهزة.</p>
+<p>الفرق الذي يتكرر في الاختبار أن VPN Gateway مشفر ويمر بالإنترنت، وأن ExpressRoute خط خاص لا يمر به.</p>
+<h2 id="storage-services">خدمات التخزين</h2>
+<p>كل ما تخزنه يكون في <strong>حساب تخزين (storage account)</strong>، وأهم خدمات البيانات فيه:</p>
+<ul>
+<li><strong>Blob storage:</strong> كميات ضخمة من البيانات غير المهيكلة كالصور والفيديو والنسخ الاحتياطية والسجلات.</li>
+<li><strong>Azure Files:</strong> مجلدات مشتركة مدارة تظهر في جهازك كقرص على الشبكة.</li>
+<li><strong>Queue storage:</strong> رسائل بين أجزاء التطبيق.</li>
+<li><strong>Table storage:</strong> كميات كبيرة من البيانات المهيكلة غير العلائقية (NoSQL).</li>
+<li><strong>Disk storage:</strong> أقراص افتراضية مربوطة بالأجهزة الافتراضية.</li>
+</ul>
 <h3>أنواع حسابات التخزين</h3>
-<p>معظم البيانات في حساب <strong>general purpose v2</strong> الذي يدعم blobs و files و queues و tables، وطبقتا الأداء هما <strong>Standard</strong> على الأقراص الصلبة لأغلب الأحمال، و<strong>Premium</strong> على أقراص الحالة الصلبة لزمن استجابة منخفض.</p>
-<h3>طبقات الوصول لـ Blob</h3>
-<div class="tablewrap reveal"><table>
+<p>أكثر البيانات في حساب من نوع <strong>general purpose v2</strong>، وهو يدعم blobs وfiles وqueues وtables، وللأداء مستويان: <strong>Standard</strong> على أقراص صلبة لأكثر أحمال العمل، و<strong>Premium</strong> على أقراص SSD لما يحتاج استجابة سريعة كقواعد البيانات المزدحمة.</p>
+<h3>طبقات الوصول في Blob بحسب عدد مرات القراءة</h3>
+<div class="wide"><table>
 <thead>
 <tr>
 <th>الطبقة</th>
-<th>الاستخدام</th>
-<th>ملمح التكلفة</th>
+<th>متى تستخدمها</th>
+<th>التكلفة</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Hot</td>
-<td>بيانات يُوصل إليها كثيرًا</td>
-<td>تخزين أعلى ووصول أقل</td>
+<td>بيانات تقرأ كثيرا</td>
+<td>تخزين أغلى ووصول أرخص</td>
 </tr>
 <tr>
 <td>Cool</td>
-<td>نادرة الوصول، تُحفظ 30 يومًا فأكثر</td>
-<td>تخزين أقل ووصول أعلى</td>
+<td>بيانات تقرأ قليلا وتحفظ 30 يوما أو أكثر</td>
+<td>تخزين أرخص ووصول أغلى</td>
 </tr>
 <tr>
 <td>Cold</td>
-<td>نادرة جدًا، تُحفظ 90 يومًا فأكثر</td>
-<td>تخزين أقل ووصول أعلى</td>
+<td>بيانات نادرا ما تقرأ وتحفظ 90 يوما أو أكثر</td>
+<td>تخزين أرخص من Cool ووصول أغلى</td>
 </tr>
 <tr>
 <td>Archive</td>
-<td>نادرة جدًا وغير متصلة، 180 يومًا فأكثر</td>
-<td>أقل تخزين وأعلى وصول ووقت استرجاع</td>
+<td>بيانات نادرا ما تقرأ، غير متصلة (offline) وتحفظ 180 يوما أو أكثر</td>
+<td>أرخص تخزين وأغلى وصول وأطول وقت للاسترجاع</td>
 </tr>
 </tbody>
 </table></div>
-<h3>خيارات التكرار</h3>
+<h3>التكرار، كم نسخة وأين</h3>
 <ul>
-<li><strong>LRS:</strong> ثلاث نسخ في مركز بيانات واحد، الأرخص والأقل مرونة.</li>
-<li><strong>ZRS:</strong> نسخ عبر مناطق التوافر في منطقة واحدة.</li>
-<li><strong>GRS:</strong> نسخ في منطقتك ونسخة في المنطقة المزدوجة.</li>
-<li><strong>GZRS:</strong> يجمع تكرار المناطق مع نسخة في المنطقة المزدوجة، وهو الأكثر مرونة.</li>
+<li><strong>LRS (Locally redundant):</strong> ثلاث نسخ في مركز بيانات واحد، وهو أرخصها وأقلها صمودا.</li>
+<li><strong>ZRS (Zone redundant):</strong> نسخ موزعة على مناطق التوافر في منطقة واحدة.</li>
+<li><strong>GRS (Geo redundant):</strong> تكرار LRS في منطقتك مع نسخة في المنطقة الثانية من الزوج.</li>
+<li><strong>GZRS (Geo zone redundant):</strong> تكرار ZRS في منطقتك مع نسخة في المنطقة الثانية من الزوج، وهو أكثرها صمودا.</li>
 </ul>
 <h3>نقل البيانات إلى Azure</h3>
 <ul>
-<li><strong>AzCopy</strong> أداة سطر أوامر للنسخ من وإلى التخزين، و<strong>Storage Explorer</strong> تطبيق رسومي، و<strong>Azure File Sync</strong> لمركزة المشاركات، و<strong>Azure Migrate</strong> لتقييم الخوادم والتطبيقات ونقلها، و<strong>Azure Data Box</strong> جهاز مادي تشحنه Microsoft لنقل كميات ضخمة دون اتصال.</li>
+<li><strong>AzCopy:</strong> أداة سطر أوامر تنسخ البيانات إلى التخزين ومنه.</li>
+<li><strong>Azure Storage Explorer:</strong> برنامج بواجهة رسومية لإدارة التخزين.</li>
+<li><strong>Azure File Sync:</strong> يجمع الملفات المشتركة في Azure ويبقي الوصول إليها محليا.</li>
+<li><strong>Azure Migrate:</strong> يقيم الخوادم وقواعد البيانات والتطبيقات ثم ينقلها إلى Azure.</li>
+<li><strong>Azure Data Box:</strong> جهاز ترسله إليك مايكروسوفت لنقل كميات ضخمة من البيانات دون الاعتماد على الشبكة.</li>
 </ul>
-<h2 class="reveal">الهوية والوصول والأمن</h2>
+<h2 id="identity-access-and-security">الهوية والوصول والأمن</h2>
 <ul>
-<li><strong>Microsoft Entra ID</strong> (المعروف سابقًا بـ Azure Active Directory) خدمة الهوية والوصول السحابية في Azure، تدير المستخدمين والمجموعات وتسجيل الدخول إلى Azure وآلاف التطبيقات.</li>
-<li><strong>المصادقة (Authentication)</strong> تثبت من أنت، و<strong>التخويل (Authorization)</strong> يحدّد ما يُسمح لك به، والمصادقة أولًا ثم التخويل.</li>
-<li><strong>الدخول الموحّد (SSO):</strong> تسجّل الدخول مرة واحدة فتصل إلى تطبيقات كثيرة.</li>
-<li><strong>المصادقة متعددة العوامل (MFA):</strong> تطلب أكثر من دليل على هويتك كرمز على هاتفك مع كلمة المرور.</li>
-<li><strong>المصادقة بلا كلمة مرور (Passwordless):</strong> تسجيل دخول دون كلمة مرور عبر Windows Hello أو تطبيق Authenticator أو مفتاح أمان، وهو أأمن وأسهل.</li>
-<li><strong>Conditional Access:</strong> يطبّق قواعد الدخول حسب إشارات كالمستخدم والموقع والجهاز والمخاطرة، مثل طلب MFA من خارج المكتب.</li>
-<li><strong>Microsoft Entra Domain Services:</strong> خدمات نطاق مُدارة في Azure كالانضمام للنطاق وسياسة المجموعة دون تشغيل وحدات تحكم نطاق بنفسك، وهي غير Active Directory Domain Services التقليدية داخل المؤسسة.</li>
-<li><strong>الهويات الخارجية:</strong> تتيح دخول الشركاء والضيوف والعملاء.</li>
+<li><strong>Microsoft Entra ID</strong> (واسمه السابق Azure Active Directory) هو خدمة الهوية والوصول السحابية في Azure، ويدير المستخدمين والمجموعات وتسجيل الدخول إلى Azure وإلى آلاف التطبيقات.</li>
+<li><strong>المصادقة (authentication)</strong> تثبت من أنت، و<strong>منح الصلاحيات (authorization)</strong> يحدد ما يسمح لك بفعله، والمصادقة تأتي أولا.</li>
+<li><strong>الدخول الموحد (SSO):</strong> تسجل الدخول مرة واحدة فتصل إلى تطبيقات كثيرة.</li>
+<li><strong>المصادقة متعددة العوامل (MFA):</strong> دليلان أو أكثر على هويتك، مثل كلمة مرور ورمز على هاتفك.</li>
+<li><strong>الدخول دون كلمة مرور (passwordless):</strong> تسجل الدخول بشيء تملكه وشيء تتصف به، مثل Windows Hello أو تطبيق Microsoft Authenticator أو مفتاح أمان، وهو أكثر أمانا من كلمة المرور وأسهل منها.</li>
+<li><strong>Conditional Access:</strong> قواعد للدخول بحسب المستخدم والموقع والجهاز والمخاطرة، كأن تطلب MFA ممن يدخل من خارج المكتب.</li>
+<li><strong>الفرق بين Microsoft Entra ID وActive Directory Domain Services (AD DS):</strong> الأول سحابي بني للويب والتطبيقات الحديثة، والثاني هو الدليل التقليدي داخل المؤسسة، فهما خدمتان مختلفتان وكثيرا ما يربط بينهما في بيئة هجينة.</li>
+<li><strong>Microsoft Entra Domain Services:</strong> خدمات نطاق مدارة في Azure، كضم الأجهزة إلى النطاق وسياسات المجموعة، دون أن تبني خوادم النطاق (domain controllers) وتحدثها بنفسك.</li>
+<li><strong>الهويات الخارجية:</strong> تتيح الدخول للضيوف والشركاء (B2B) أو للعملاء (B2C).</li>
 </ul>
-<h3>التحكم في الوصول المبني على الأدوار (RBAC)</h3>
-<p>يمنح RBAC كل شخص أقل صلاحية يحتاجها عبر إسناد <strong>دور</strong> عند <strong>نطاق</strong> يكون مجموعة إدارة أو اشتراكًا أو مجموعة موارد أو موردًا، ويُورَّث الوصول إلى ما تحت النطاق.</p>
-<h3>الثقة الصفرية والدفاع في العمق</h3>
+<h3>التحكم في الوصول بحسب الدور (RBAC)</h3>
+<p>يمنح RBAC كل شخص <strong>الحد الأدنى من الصلاحيات</strong> الذي يحتاجه، وذلك بإسناد <strong>دور</strong> إليه على <strong>نطاق (scope)</strong> هو مجموعة إدارة أو اشتراك أو مجموعة موارد أو مورد، فالدور والشخص والنطاق معا يكونون إسناد الدور (role assignment)، وتنتقل الصلاحية من النطاق إلى كل ما تحته.</p>
+<h3>انعدام الثقة والدفاع في العمق</h3>
 <ul>
-<li><strong>الثقة الصفرية:</strong> لا تثق تلقائيًا، وتحقّق من كل طلب، وافترض حدوث اختراق.</li>
-<li><strong>الدفاع في العمق:</strong> طبقات حماية متعددة من هوية وشبكة وحوسبة وتطبيق وبيانات، فإن سقطت واحدة صمدت التي تليها.</li>
-<li><strong>Microsoft Defender for Cloud:</strong> يراقب وضعك الأمني ويمنحك درجة أمان ويحمي الأحمال عبر Azure وخارجها.</li>
+<li><strong>انعدام الثقة (Zero Trust):</strong> لا تثق بأحد تلقائيا، وتحقق من كل طلب، وافترض أن الاختراق قد وقع.</li>
+<li><strong>الدفاع في العمق (defense in depth):</strong> طبقات حماية للهوية والشبكة والحوسبة والتطبيق والبيانات، فإن سقطت واحدة صمدت التي بعدها.</li>
+<li><strong>Microsoft Defender for Cloud:</strong> يراقب وضعك الأمني ويعطيك درجة أمان (secure score) ويحمي أحمال العمل في Azure وفي مؤسستك وفي السحب الأخرى.</li>
 </ul>
-<h2 class="reveal">خلاصة سريعة</h2>
+<h2 id="domain-2-in-short">خلاصة المحور الثاني</h2>
 <ul>
-<li>التسلسل: مجموعات الإدارة تحوي الاشتراكات التي تحوي مجموعات الموارد التي تحوي الموارد، كلها عبر Azure Resource Manager.</li>
-<li>المناطق تجمع مراكز البيانات، ومناطق التوافر تحمي داخل المنطقة، وأزواج المناطق تحمي عبر المناطق.</li>
-<li>الحوسبة: VM للتحكم، و App Service لتطبيقات الويب، والحاويات للتوسّع، و Functions للأحداث.</li>
-<li>VPN Gateway مشفّر عبر الإنترنت، و ExpressRoute خط خاص.</li>
-<li>طبقات التخزين تقايض تكلفة التخزين بتكلفة الوصول، والتكرار يقايض التكلفة بالمرونة من LRS إلى GZRS.</li>
-<li>Entra ID يدير الهوية، و MFA و Conditional Access يقوّيان الدخول، و RBAC يمنح أقل صلاحية عند نطاق.</li>
+<li>مجموعات الإدارة تضم الاشتراكات، والاشتراكات تضم مجموعات الموارد، ومجموعات الموارد تضم الموارد، وكلها تمر بـ Azure Resource Manager.</li>
+<li>المنطقة تضم مراكز البيانات، ومناطق التوافر تحمي داخل المنطقة، وأزواج المناطق تحمي بين منطقتين.</li>
+<li>في الحوسبة: VM للتحكم، وApp Service لتطبيقات الويب، والحاويات للتوسع، وFunctions للأحداث.</li>
+<li>VPN Gateway مشفر عبر الإنترنت، وExpressRoute خط خاص.</li>
+<li>في طبقات التخزين يرخص التخزين كلما غلا الوصول، وفي التكرار تزيد التكلفة مع الصمود من LRS إلى GZRS.</li>
+<li>يدير Entra ID الهوية، ويقوي MFA وConditional Access الدخول، ويمنح RBAC الحد الأدنى من الصلاحيات على نطاق محدد.</li>
 </ul>
-<div class="pagefoot"><a href="../../">&rarr; العودة إلى كل الأقسام</a></div>
-</main>
-<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
-<script>(function () {
-  var d = document, root = d.documentElement;
-  root.classList.add("js");
-  var slice = function (x) { return Array.prototype.slice.call(x); };
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  /* theme toggle (initial theme is set by an inline script in <head>) */
-  var tbtn = d.getElementById("theme-toggle");
-  function setIcon() {
-    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
-  }
-  setIcon();
-  if (tbtn) tbtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("az900-theme", next); } catch (e) {}
-    setIcon();
-  });
-
-  /* reading progress + back to top */
-  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
-  function onScroll() {
-    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
-    if (totop) totop.classList.toggle("show", scrollY > 500);
-  }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
-
-  /* scroll reveal */
-  var reveals = slice(d.querySelectorAll(".reveal"));
-  if (!reduce && "IntersectionObserver" in window && reveals.length) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else reveals.forEach(function (el) { el.classList.add("in"); });
-
-  /* animated counters */
-  var counters = slice(d.querySelectorAll("[data-count]"));
-  function runCounter(el) {
-    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
-    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
-    requestAnimationFrame(function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
-    });
-  }
-  if ("IntersectionObserver" in window && counters.length) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
-
-  /* confetti */
-  function confetti() {
-    if (reduce) return;
-    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
-    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
-    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
-    var parts = [];
-    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
-    var t0 = performance.now();
-    (function frame(ts) {
-      ctx.clearRect(0, 0, c.width, c.height);
-      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
-      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
-    })(t0);
-  }
-
-  /* multiple choice quiz */
-  var quizEl = d.getElementById("quiz");
-  if (quizEl) {
-    var data = [];
-    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
-    var I18N = { letters: ["A", "B", "C", "D", "E", "F"], prog: "Question {i} of {n}", ok: "Correct.", no: "Not quite.", next: "Next question", res: "See your result", pass: "That is a passing score. You are ready, keep it up.", fail: "Below the 70 percent pass mark, review the notes and try again.", retry: "Try again" };
-    try { var i18nEl = d.getElementById("quiz-i18n"); if (i18nEl) { var ov = JSON.parse(i18nEl.textContent); for (var k in ov) I18N[k] = ov[k]; } } catch (e) {}
-    var i = 0, score = 0, answered = false;
-    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
-      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
-      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
-      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
-      progwrap = d.getElementById("q-progwrap");
-    var letters = I18N.letters;
-    function render() {
-      answered = false;
-      var it = data[i];
-      qtext.textContent = it.q;
-      opts.innerHTML = "";
-      it.opts.forEach(function (o, idx) {
-        var b = d.createElement("button");
-        b.className = "q-opt";
-        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
-        b.addEventListener("click", function () { choose(idx, b); });
-        opts.appendChild(b);
-      });
-      fb.style.display = "none"; fb.className = "q-fb";
-      next.style.display = "none";
-      pv.textContent = I18N.prog.replace("{i}", i + 1).replace("{n}", data.length);
-      if (bar) bar.style.width = (i / data.length * 100) + "%";
-    }
-    function choose(idx, btn) {
-      if (answered) return;
-      answered = true;
-      var it = data[i], correct = it.opts[idx].c;
-      if (correct) score++;
-      var buttons = slice(opts.querySelectorAll(".q-opt"));
-      buttons.forEach(function (b, j) {
-        b.classList.add("done");
-        if (it.opts[j].c) b.classList.add("correct");
-      });
-      if (!correct) btn.classList.add("wrong");
-      fb.style.display = "block";
-      fb.className = "q-fb " + (correct ? "ok" : "no");
-      fb.innerHTML = "<b>" + (correct ? I18N.ok : I18N.no) + "</b> " + it.why;
-      next.style.display = "inline-flex";
-      next.textContent = (i < data.length - 1) ? I18N.next : I18N.res;
-      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
-    }
-    function showResult() {
-      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
-      result.style.display = "block";
-      var pct = Math.round(score / data.length * 100);
-      var pass = pct >= 70;
-      var msg = pass ? I18N.pass : I18N.fail;
-      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
-        + '<div class="q-score">' + score + " / " + data.length + '</div>'
-        + '<div class="q-pct">' + pct + '%</div>'
-        + '<p class="q-final">' + msg + "</p>"
-        + '<button class="q-retry">' + I18N.retry + "</button>";
-      if (pass) confetti();
-      result.querySelector(".q-retry").addEventListener("click", function () {
-        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
-        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-      });
-    }
-    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
-    render();
-  }
-})();
-</script>
-</body></html>
+  </main>
+</div>
+<nav class="turn w" aria-label="صفحات أخرى">
+  <p class="prev">قبلها: <a href="01-cloud-concepts.html">مفاهيم السحابة</a></p>
+  <p class="next">بعدها: <a href="03-management-governance.html">الإدارة والحوكمة</a></p>
+</nav>
+<footer class="foot"><div class="w">
+  <p>مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت.</p>
+  <nav><a href="../../">كل الصفحات</a><a href="../../about/ar/">عن الموقع</a></nav>
+</div></footer>
+<script src="../../app.js"></script>
+</body>
+</html>

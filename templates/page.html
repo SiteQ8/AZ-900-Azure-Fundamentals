@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | AZ-900</title>
+<meta name="description" content="{{desc}}">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="{{site}}{{here}}">
+<link rel="alternate" hreflang="{{other}}" href="{{site}}{{there}}">
+<link rel="icon" type="image/svg+xml" href="{{root}}about/mark.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{site}}{{here}}">
+<meta property="og:image" content="{{site}}about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.dataset.theme=t;localStorage.setItem('az900-lang','{{lang}}')}catch(e){}</script>
+<link rel="stylesheet" href="{{root}}style.css">
+</head>
+<body>
+<header class="band"><div class="w">
+  <div class="top">
+    <a class="home" href="{{root}}"><img src="{{root}}about/mark.svg" width="42" height="42" alt=""><b>AZ-900</b></a>
+    <a class="lnk far" href="quiz.html">{{quiz}}</a>
+    <a class="lnk far" href="cheat-sheet.html">{{sheet}}</a>
+    <button type="button" class="lnk" id="theme" data-dark="{{dark}}" data-light="{{light}}">{{dark}}</button>
+    <a class="lnk" href="{{switch}}" lang="{{other}}" hreflang="{{other}}">{{otherName}}</a>
+  </div>
+  <div class="title">
+    <h1>{{title}}</h1>
+    {{weight}}
+    {{lead}}
+  </div>
+</div></header>
+<div class="w {{layout}}">
+  {{toc}}
+  <main class="text">
+{{body}}
+  </main>
+</div>
+<nav class="turn w" aria-label="{{turn}}">
+  {{prev}}
+  {{next}}
+</nav>
+<footer class="foot"><div class="w">
+  <p>{{foot}}</p>
+  <nav><a href="{{root}}">{{all}}</a><a href="{{root}}about/{{aboutLang}}">{{about}}</a></nav>
+</div></footer>
+<script src="{{root}}app.js"></script>
+</body>
+</html>

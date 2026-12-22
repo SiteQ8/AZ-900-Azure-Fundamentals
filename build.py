@@ -1,332 +1,209 @@
 #!/usr/bin/env python3
-"""Build the AZ-900 student site from content/.
+"""Build the site from content/.
 
-Renders the domain notes, cheat sheet, labs, glossary, and resources into a clean
-professional study site, builds the landing with an exam facts strip and a training
-agenda, and generates an interactive multiple choice practice quiz. Markdown is the
-source of truth, and the shared behavior in app.js is inlined into every page.
+The notes are Markdown, in content/ for English and content/ar/ for Arabic, and
+both have the same sections in the same order. templates/page.html is the page
+around them and templates/index.html is the front page, where [[one||two]] holds
+a text in English and in Arabic.
 
     python3 build.py
+
+It needs the markdown package.
 """
 import html
 import json
-import os
 import re
+import sys
+from pathlib import Path
 
 import markdown
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = "SiteQ8/AZ-900-Azure-Fundamentals"
-COURSE = "AZ-900: Microsoft Azure Fundamentals"
-INSTRUCTOR = "Ali AlEnezi"
-DATE = "September 03, 2026"
+ROOT = Path(__file__).resolve().parent
+SITE = "https://siteq8.github.io/AZ-900-Azure-Fundamentals/"
 
+# In the order they are best read. A page with a weight is a domain of the exam.
 PAGES = [
-    {"slug": "01-cloud-concepts", "file": "01-cloud-concepts.md", "icon": "\u2601\uFE0F",
-     "title": "Domain 1: Cloud Concepts", "weight": "25 to 30%", "color": "#0078D4", "kind": "module",
-     "desc": "Cloud computing, the benefits of the cloud, service types (IaaS, PaaS, SaaS), deployment models, and the shared responsibility model."},
-    {"slug": "02-architecture-services", "file": "02-architecture-services.md", "icon": "\U0001F3D7\uFE0F",
-     "title": "Domain 2: Architecture and Services", "weight": "35 to 40%", "color": "#6b4fc9", "kind": "module",
-     "desc": "Regions and availability zones, the management hierarchy and Resource Manager, and compute, networking, storage, and identity services."},
-    {"slug": "03-management-governance", "file": "03-management-governance.md", "icon": "\u2699\uFE0F",
-     "title": "Domain 3: Management and Governance", "weight": "30 to 35%", "color": "#0b8a6b", "kind": "module",
-     "desc": "Managing cost, governance and compliance with Policy and locks, deploying and managing resources, and monitoring with Azure Monitor."},
-    {"slug": "cheat-sheet", "file": "cheat-sheet.md", "icon": "\U0001F4DD",
-     "title": "Cheat Sheet", "color": "#d9791f", "kind": "doc",
-     "desc": "A one page memory refresher covering every domain. Skim it the morning of the exam."},
-    {"slug": "exam-strategy", "file": "exam-strategy.md", "icon": "\U0001F9ED",
-     "title": "Exam Day Strategy", "color": "#ca8a04", "kind": "doc",
-     "desc": "How to read the questions, manage the 45 minutes, avoid the common traps, and what to do the day before and the day of."},
-    {"slug": "labs", "file": "labs.md", "icon": "\U0001F9EA",
-     "title": "Hands on Labs", "color": "#0ea5b7", "kind": "doc",
-     "desc": "Seven short exercises in the Azure free account that make the concepts real, with clean up so you are not charged."},
-    {"slug": "quiz", "file": "quiz.md", "icon": "\U0001F3AF",
-     "title": "Practice Quiz", "color": "#e11d48", "kind": "quiz",
-     "desc": "Sixty exam style questions across the three domains, with an explanation for every answer and a score at the end."},
-    {"slug": "glossary", "file": "glossary.md", "icon": "\U0001F4D6",
-     "title": "Glossary", "color": "#64748b", "kind": "doc",
-     "desc": "The acronyms and terms that show up most on AZ-900, in plain language."},
-    {"slug": "resources", "file": "resources.md", "icon": "\U0001F517",
-     "title": "Resources", "color": "#0891b2", "kind": "doc",
-     "desc": "The official Microsoft learning path, exam page, free practice assessment, and hands on tools."},
+    {"slug": "01-cloud-concepts", "weight": (25, 30),
+     "en": ("Cloud concepts", "What cloud computing is, its benefits, the service types and deployment models, and the shared responsibility model."),
+     "ar": ("مفاهيم السحابة", "الحوسبة السحابية وفوائدها وأنواع خدماتها ونماذج نشرها ونموذج المسؤولية المشتركة.")},
+    {"slug": "02-architecture-services", "weight": (35, 40),
+     "en": ("Azure architecture and services", "Regions and availability zones, the management hierarchy, and the compute, networking, storage and identity services."),
+     "ar": ("البنية والخدمات في Azure", "المناطق ومناطق التوافر والتسلسل الإداري وخدمات الحوسبة والشبكات والتخزين والهوية.")},
+    {"slug": "03-management-governance", "weight": (30, 35),
+     "en": ("Management and governance", "Managing cost, governance with Policy and locks, deploying resources, and monitoring with Azure Monitor."),
+     "ar": ("الإدارة والحوكمة", "إدارة التكلفة والحوكمة بـ Azure Policy والأقفال ونشر الموارد والمراقبة بـ Azure Monitor.")},
+    {"slug": "labs",
+     "en": ("Labs", "Seven short exercises in the Azure free account, with the clean up at the end."),
+     "ar": ("المختبرات", "سبعة تمارين قصيرة في حساب Azure المجاني تنتهي بحذف ما أنشأته.")},
+    {"slug": "quiz",
+     "en": ("Practice quiz", "Questions in the style of the AZ-900 exam, with the reason for every answer."),
+     "ar": ("الاختبار التدريبي", "أسئلة على نمط اختبار AZ-900، ومع كل إجابة سببها.")},
+    {"slug": "cheat-sheet",
+     "en": ("Cheat sheet", "One page to read on the morning of the AZ-900 exam."),
+     "ar": ("الورقة السريعة", "صفحة واحدة تراجعها صباح اختبار AZ-900.")},
+    {"slug": "exam-strategy",
+     "en": ("The day of the exam", "How to read the questions, use the 45 minutes, and tell apart what people mix up."),
+     "ar": ("يوم الاختبار", "كيف تقرأ الأسئلة وتوزع الوقت وتفرق بين ما يخلط الناس بينه.")},
+    {"slug": "glossary",
+     "en": ("Glossary", "The terms and acronyms that come up most in AZ-900, in plain words."),
+     "ar": ("المصطلحات", "المصطلحات والاختصارات التي تتكرر في اختبار AZ-900 ومعانيها.")},
+    {"slug": "resources",
+     "en": ("Resources", "The exam page, the free learning path and practice assessment from Microsoft, and the tools used in the labs."),
+     "ar": ("المصادر", "صفحة الاختبار ومسار مايكروسوفت المجاني وتقييمها التجريبي والأدوات المستخدمة في المختبرات.")},
 ]
 
 AGENDA = [
-    ("9:00", "Welcome, and why the cloud (Domain 1: Cloud Concepts)"),
-    ("10:30", "Break"),
-    ("10:45", "Azure architecture and core services (Domain 2)"),
-    ("12:30", "Lunch"),
-    ("13:30", "Management, cost, and governance (Domain 3)"),
-    ("15:00", "Hands on labs in the Azure free account"),
-    ("16:00", "Practice quiz and exam day tips"),
-    ("16:45", "Questions, answers, and next steps"),
+    ("9:00", "Welcome, then cloud concepts, the first domain", "الترحيب ثم مفاهيم السحابة، وهي المحور الأول"),
+    ("10:30", "Break", "استراحة"),
+    ("10:45", "Azure architecture and services, the second domain", "البنية والخدمات في Azure، وهي المحور الثاني"),
+    ("12:30", "Lunch", "الغداء"),
+    ("13:30", "Management, cost and governance, the third domain", "الإدارة والتكلفة والحوكمة، وهي المحور الثالث"),
+    ("15:00", "Labs in the Azure free account", "المختبرات في حساب Azure المجاني"),
+    ("16:00", "Practice quiz, and advice for the day of the exam", "الاختبار التدريبي ونصائح ليوم الاختبار"),
+    ("16:45", "Questions, and what to do next", "الأسئلة والخطوة التالية"),
 ]
 
-FACTS = [(3, "Domains"), (700, "Score to pass, of 1000"), (45, "Minutes, about"),
-         (50, "Questions, about"), (99, "USD to sit the exam")]
-
-AR = {
-    "01-cloud-concepts": ("مفاهيم السحابة", "الحوسبة السحابية وفوائدها، وأنواع الخدمات ونماذج النشر، ونموذج المسؤولية المشتركة."),
-    "02-architecture-services": ("البنية والخدمات في Azure", "المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية."),
-    "03-management-governance": ("الإدارة والحوكمة", "إدارة التكلفة، والحوكمة بـ Policy والأقفال، ونشر الموارد، والمراقبة بـ Azure Monitor."),
-    "cheat-sheet": ("المرجع السريع", "مراجعة سريعة من صفحة واحدة تغطي كل النطاقات، اقرأها صباح الاختبار."),
-    "labs": ("المختبرات العملية", "سبعة تمارين قصيرة في الحساب المجاني تجعل المفاهيم ملموسة، مع تنظيف في النهاية كي لا تُحاسب."),
-    "exam-strategy": ("استراتيجية يوم الاختبار", "كيف تقرأ الأسئلة وتدير الدقائق الخمس والأربعين وتتجنب الفخاخ الشائعة، وماذا تفعل قبل الموعد وبعده."),
-    "quiz": ("اختبار تدريبي بالعربية", "25 سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، مع شرح لكل إجابة ونتيجة في النهاية."),
-    "glossary": ("مسرد المصطلحات", "الاختصارات كما ستراها في الاختبار بالإنجليزية، ومعها الشرح المختصر بالعربية."),
-    "resources": ("المصادر", "مسار Microsoft الرسمي وصفحة الاختبار والتقييم التجريبي المجاني وأدوات التجربة العملية."),
+WORDS = {
+    "en": {"dir": "ltr", "other": "ar", "otherName": "العربية", "quiz": "Quiz", "sheet": "Cheat sheet",
+           "dark": "Dark", "light": "Light", "toc": "On this page", "turn": "Other pages", "all": "All pages",
+           "about": "About", "aboutLang": "", "weight": "{} to {}% of the exam", "prev": "Before it:", "next": "Next:",
+           "foot": "Study material by Ali AlEnezi. Microsoft, Azure and AZ-900 are trademarks of Microsoft."},
+    "ar": {"dir": "rtl", "other": "en", "otherName": "English", "quiz": "الاختبار التدريبي", "sheet": "الورقة السريعة",
+           "dark": "داكن", "light": "فاتح", "toc": "في هذه الصفحة", "turn": "صفحات أخرى", "all": "كل الصفحات",
+           "about": "عن الموقع", "aboutLang": "ar/", "weight": "من {} إلى {}% من الاختبار", "prev": "قبلها:", "next": "بعدها:",
+           "foot": "مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت."},
 }
 
-CHROME = ('<div class="progress" id="progress"></div>\n'
-          '<button class="totop" id="totop" aria-label="Back to top">\u2191</button>\n')
-THEME_INIT = "<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>\n"
+QUIZ = {
+    "en": {"lead": "{} questions across the three domains. Choose an answer to see whether it is right and why. The pass mark is 70%.",
+           "letters": ["A", "B", "C", "D"], "at": "Question {i} of {n}", "ok": "Correct.", "no": "Not this one.",
+           "next": "Next question", "end": "See the result", "score": "{s} of {n}, or {p}%",
+           "pass": "That is above the pass mark.", "fail": "That is below the 70% pass mark. Read the notes again, then come back.",
+           "missed": "What you missed", "again": "Start again",
+           "nojs": "The quiz needs JavaScript. The questions and answers are also in"},
+    "ar": {"lead": "{} سؤالا من المحاور الثلاثة، اختر إجابة لتعرف هل هي صحيحة ولماذا، ودرجة النجاح 70%.",
+           "letters": ["أ", "ب", "ج", "د"], "at": "السؤال {i} من {n}", "ok": "صحيح.", "no": "ليست هذه.",
+           "next": "السؤال التالي", "end": "النتيجة", "score": "{s} من {n}، أي {p}%",
+           "pass": "هذه فوق درجة النجاح.", "fail": "هذه دون درجة النجاح وهي 70%، فراجع الشرح ثم ارجع إلى الاختبار.",
+           "missed": "ما أخطأت فيه", "again": "أعد من البداية",
+           "nojs": "يحتاج الاختبار إلى JavaScript، وتجد الأسئلة وإجاباتها أيضا في"},
+}
 
 
-def esc(s):
-    return html.escape(str(s))
+def read(slug, lang):
+    return (ROOT / "content" / ("ar" if lang == "ar" else "") / f"{slug}.md").read_text(encoding="utf-8")
 
 
-def head(title, desc, css, rtl=False):
-    arfont = ('<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">\n') if rtl else ""
-    htmlopen = '<html lang="ar" dir="rtl">' if rtl else '<html lang="en">'
-    return (
-        '<!doctype html>\n' + htmlopen + '<head>\n'
-        '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        + THEME_INIT +
-        '<title>' + esc(title) + '</title>\n'
-        '<meta name="description" content="' + esc(desc) + '">\n'
-        '<meta property="og:title" content="' + esc(title) + '">\n'
-        '<meta property="og:description" content="' + esc(desc) + '">\n'
-        '<meta property="og:type" content="website">\n'
-        '<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">\n'
-        '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">\n'
-        + arfont +
-        '<link rel="stylesheet" href="' + css + '">\n'
-        '</head>\n<body>\n' + CHROME
-    )
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def nav(home, links):
-    ln = "".join('<a href="' + href + '">' + esc(text) + "</a>" for text, href in links)
-    return ('<nav class="nav"><div class="wrap navrow">'
-            '<a class="brand" href="' + home + '"><span class="mark">AZ-900</span>'
-            '<span class="bt">Azure Fundamentals</span></a>'
-            '<div class="navlinks">' + ln
-            + '<button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">\U0001F319</button>'
-            "</div></div></nav>\n")
+def sections(slug):
+    """The headings of a page in both languages, with one address for each pair."""
+    en, ar = (re.findall(r"^## (.+)$", read(slug, l), re.M) for l in ("en", "ar"))
+    if len(en) != len(ar):
+        sys.exit(f"{slug}: {len(en)} sections in English and {len(ar)} in Arabic")
+    return [(slugify(a), a, b) for a, b in zip(en, ar)]
 
 
-def site_footer():
-    js = open(os.path.join(HERE, "app.js"), encoding="utf-8").read()
-    return ('<footer class="foot"><div class="wrap footin">'
-            '<span>' + esc(COURSE) + '. Study material, open source.</span>'
-            '<span>By <a href="https://github.com/SiteQ8">' + esc(INSTRUCTOR) + '</a> &middot; '
-            '<a href="https://github.com/' + REPO + '">GitHub</a></span>'
-            "</div></footer>\n<script>" + js + "</script>\n")
-
-
-def md_body(path):
-    text = open(path, encoding="utf-8").read()
-    body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-    body = body.replace("<h2>", '<h2 class="reveal">')
-    body = body.replace("<table>", '<div class="tablewrap reveal"><table>').replace("</table>", "</table></div>")
-    body = body.replace("<blockquote>", '<blockquote class="reveal">')
-    return body
-
-
-def page_footer(home="../", label="Back to all sections", arrow="&larr;"):
-    return '<div class="pagefoot"><a href="' + home + '">' + arrow + ' ' + label + '</a></div>\n'
-
-
-def build_page(page):
-    out = head(page["title"] + " | " + COURSE, page["desc"], "../style.css")
-    out += nav("../", [("Home", "../"), ("Quiz", "quiz.html"), ("Cheat sheet", "cheat-sheet.html")])
-    out += '<main class="wrap prose" style="--cat:' + page["color"] + '">\n'
-    badge = '<span class="wbadge">' + page["weight"] + " of the exam</span>" if page.get("weight") else ""
-    out += '<div class="phead"><span class="pico">' + page["icon"] + "</span><h1>" + esc(page["title"]) + "</h1></div>\n"
-    if badge:
-        out += badge + "\n"
-    if page["slug"] in AR:
-        out += '<a class="langswitch" href="ar/' + page["slug"] + '.html">العربية</a>\n' 
-    out += md_body(os.path.join(HERE, "content", page["file"])) + "\n"
-    out += page_footer()
-    out += "</main>\n" + site_footer() + "</body></html>\n"
-    with open(os.path.join(HERE, "content", page["slug"] + ".html"), "w", encoding="utf-8") as fh:
-        fh.write(out)
-
-
-def parse_quiz(relpath="quiz.md"):
-    text = open(os.path.join(HERE, "content", relpath), encoding="utf-8").read()
-    questions = []
-    cur = None
-    for line in text.splitlines():
+def questions(lang):
+    """A heading is the question, [x] marks the right answer, and > gives the reason."""
+    out = []
+    for line in read("quiz", lang).splitlines():
         if line.startswith("## "):
-            cur = {"q": line[3:].strip(), "opts": [], "why": ""}
-            questions.append(cur)
-        elif cur is not None and re.match(r"^\s*-\s*\[[ xX]\]", line):
-            correct = "[x]" in line.lower()
-            t = re.sub(r"^\s*-\s*\[[ xX]\]\s*", "", line).strip()
-            cur["opts"].append({"t": t, "c": correct})
-        elif cur is not None and line.startswith("> "):
-            cur["why"] = line[2:].strip()
-    return questions
+            out.append({"q": line[3:].strip(), "opts": [], "why": ""})
+        elif m := re.match(r"- \[([ x])\] (.+)", line):
+            out[-1]["opts"].append({"t": m[2].strip(), "c": m[1] == "x"})
+        elif line.startswith("> "):
+            out[-1]["why"] = line[2:].strip()
+    for q in out:
+        if sum(o["c"] for o in q["opts"]) != 1 or not q["why"]:
+            sys.exit(f"quiz ({lang}): one right answer and a reason are needed in: {q['q']}")
+    return out
 
 
-def build_quiz(page):
-    data = parse_quiz()
-    out = head("Practice Quiz | " + COURSE, page["desc"], "../style.css")
-    out += nav("../", [("Home", "../"), ("Cheat sheet", "cheat-sheet.html"), ("Resources", "resources.html")])
-    out += '<main class="wrap prose quiz-page" style="--cat:#e11d48">\n'
-    out += '<div class="phead"><span class="pico">\U0001F3AF</span><h1>Practice Quiz</h1></div>\n'
-    out += '<a class="langswitch" href="ar/quiz.html">العربية</a>\n'
-    out += ('<p class="quiz-intro">' + str(len(data)) + ' exam style questions across the three domains. '
-            'Pick an answer to see whether it is right and why, then move to the next. '
-            'Aim for 70 percent or more, the exam pass mark.</p>\n')
-    out += '<div id="quiz">\n'
-    out += '<div id="q-progwrap"><div class="q-progbar"><span id="q-bar"></span></div><span id="q-prog"></span></div>\n'
-    out += '<div id="q-card" class="q-card"><div id="q-text" class="q-text"></div>'
-    out += '<div id="q-opts" class="q-opts"></div>'
-    out += '<div id="q-fb" class="q-fb"></div>'
-    out += '<button id="q-next" class="q-next"></button></div>\n'
-    out += '<div id="q-result" class="q-result"></div>\n'
-    out += '<script id="quiz-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
-    out += page_footer()
-    out += "</main>\n" + site_footer() + "</body></html>\n"
-    with open(os.path.join(HERE, "content", "quiz.html"), "w", encoding="utf-8") as fh:
-        fh.write(out)
+def both(text):
+    return re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", r'<span data-l="en" lang="en">\1</span><span data-l="ar" lang="ar">\2</span>', text, flags=re.S)
 
 
-def build_ar_page(slug):
-    pg = next(p for p in PAGES if p["slug"] == slug)
-    ar_title, ar_desc = AR[slug]
-    out = head(ar_title + " | " + COURSE, ar_desc, "../../style.css", rtl=True)
-    out += nav("../../", [("الرئيسية", "../../"), ("الاختبار", "../quiz.html")])
-    out += '<main class="wrap prose" style="--cat:' + pg["color"] + '">\n'
-    out += '<div class="phead"><span class="pico">' + pg["icon"] + "</span><h1>" + esc(ar_title) + "</h1></div>\n"
-    out += '<a class="langswitch" href="../' + slug + '.html">English</a>\n'
-    out += md_body(os.path.join(HERE, "content", "ar", slug + ".md")) + "\n"
-    out += page_footer("../../", "العودة إلى كل الأقسام", "&rarr;")
-    out += "</main>\n" + site_footer() + "</body></html>\n"
-    with open(os.path.join(HERE, "content", "ar", slug + ".html"), "w", encoding="utf-8") as fh:
-        fh.write(out)
+def fill(name, **values):
+    page = (ROOT / "templates" / name).read_text(encoding="utf-8")
+    for key, value in values.items():
+        if value == "":
+            page = re.sub(r"[ \t]*{{" + key + r"}}\n", "", page)
+        page = page.replace("{{" + key + "}}", str(value))
+    if left := re.findall(r"{{\w+}}", page):
+        sys.exit(f"{name}: nothing to put in {left}")
+    return page
 
 
-def build_ar_quiz():
-    data = parse_quiz("ar/quiz.md")
-    ar_title, ar_desc = AR["quiz"]
-    i18n = {"letters": ["\u0623", "\u0628", "\u062c", "\u062f", "\u0647\u0640", "\u0648"],
-            "prog": "السؤال {i} من {n}", "ok": "إجابة صحيحة.", "no": "ليست صحيحة.",
-            "next": "السؤال التالي", "res": "شاهد نتيجتك",
-            "pass": "هذه درجة نجاح، أنت جاهز فواصل على هذا المستوى.",
-            "fail": "أقل من حد النجاح 70 بالمئة، راجع الملاحظات وحاول مجددًا.",
-            "retry": "أعد المحاولة"}
-    out = head(ar_title + " | " + COURSE, ar_desc, "../../style.css", rtl=True)
-    out += nav("../../", [("الرئيسية", "../../"), ("الملاحظات", "01-cloud-concepts.html")])
-    out += '<main class="wrap prose quiz-page" style="--cat:#e11d48">\n'
-    out += '<div class="phead"><span class="pico">\U0001F3AF</span><h1>' + esc(ar_title) + "</h1></div>\n"
-    out += '<a class="langswitch" href="../quiz.html">English</a>\n'
-    out += '<p class="quiz-intro">' + str(len(data)) + ' سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، اختر إجابة لترى صحتها وسببها ثم انتقل إلى التالي، واستهدف 70 بالمئة فأكثر وهو حد النجاح.</p>\n'
-    out += '<div id="quiz">\n'
-    out += '<div id="q-progwrap"><div class="q-progbar"><span id="q-bar"></span></div><span id="q-prog"></span></div>\n'
-    out += '<div id="q-card" class="q-card"><div id="q-text" class="q-text"></div>'
-    out += '<div id="q-opts" class="q-opts"></div>'
-    out += '<div id="q-fb" class="q-fb"></div>'
-    out += '<button id="q-next" class="q-next"></button></div>\n'
-    out += '<div id="q-result" class="q-result"></div>\n'
-    out += '<script id="quiz-i18n" type="application/json">' + json.dumps(i18n, ensure_ascii=False) + "</script>\n"
-    out += '<script id="quiz-data" type="application/json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
-    out += page_footer("../../", "العودة إلى كل الأقسام", "&rarr;")
-    out += "</main>\n" + site_footer() + "</body></html>\n"
-    with open(os.path.join(HERE, "content", "ar", "quiz.html"), "w", encoding="utf-8") as fh:
-        fh.write(out)
+def body(slug, lang):
+    """The notes as HTML, and the opening paragraph, which goes into the header."""
+    text = markdown.markdown(read(slug, lang), extensions=["tables", "fenced_code", "sane_lists"])
+    lead = ""
+    if m := re.match(r"<blockquote>\s*(<p>.*?</p>)\s*</blockquote>\s*", text, re.S):
+        lead, text = m[1], text[m.end():]
+    ids = iter(sections(slug))
+    text = re.sub(r"<h2>", lambda _: f'<h2 id="{next(ids)[0]}">', text)
+    text = re.sub(r'(?<=[ >])(https://[^\s<]+)', r'<a href="\1" rel="noopener" dir="ltr">\1</a>', text)
+    return lead, text.replace("<table>", '<div class="wide"><table>').replace("</table>", "</table></div>")
+
+
+def quiz_body(lang):
+    data, words = questions(lang), QUIZ[lang]
+    payload = json.dumps({"words": words, "questions": data}, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<p>{words["lead"].format(len(data))}</p>',
+            f'<div id="quiz" class="quiz"></div>\n<noscript><p>{words["nojs"]} <a href="quiz.md">quiz.md</a></p></noscript>\n'
+            f'<script id="quiz-data" type="application/json">{payload}</script>')
+
+
+def build_page(i, lang):
+    page, words = PAGES[i], WORDS[lang]
+    slug, (title, desc) = page["slug"], page[lang]
+    lead, text = quiz_body(lang) if slug == "quiz" else body(slug, lang)
+    layout = {"quiz": "one", "cheat-sheet": "sheet", "glossary": "terms"}.get(slug, "side")
+    toc = ""
+    if layout == "side":
+        links = "".join(f'<li><a href="#{s}">{html.escape(b if lang == "ar" else a)}</a></li>' for s, a, b in sections(slug))
+        toc = f'<details class="toc"><summary>{words["toc"]}</summary><ul>{links}</ul></details>'
+
+    def turn(j, kind):
+        if not 0 <= j < len(PAGES):
+            return ""
+        return f'<p class="{kind}">{words[kind]} <a href="{PAGES[j]["slug"]}.html">{PAGES[j][lang][0]}</a></p>'
+
+    ar = lang == "ar"
+    here, there = (f"content/{'ar/' if a else ''}{slug}.html" for a in (ar, not ar))
+    values = dict(words, lang=lang, title=html.escape(title), desc=html.escape(desc), site=SITE, here=here, there=there,
+                  root="../../" if ar else "../", switch=f"../{slug}.html" if ar else f"ar/{slug}.html",
+                  layout=layout, lead=lead, body=text, toc=toc, prev=turn(i - 1, "prev"), next=turn(i + 1, "next"),
+                  weight=f'<p class="wt">{words["weight"].format(*page["weight"])}</p>' if "weight" in page else "")
+    (ROOT / here).write_text(fill("page.html", **values), encoding="utf-8")
 
 
 def build_index():
-    desc = ("Student resource for " + COURSE + ", a training by " + INSTRUCTOR + " on " + DATE
-            + ". Complete study notes for all three exam domains, a cheat sheet, hands on labs, a glossary, an interactive practice quiz, and official resources.")
-    modules = [p for p in PAGES if p.get("kind") == "module"]
-    aids = [p for p in PAGES if p.get("kind") != "module"]
-
-    out = head(COURSE + " | Student Resource", desc, "style.css")
-    out += nav("./", [("Modules", "#modules"), ("Quiz", "content/quiz.html"), ("Agenda", "#agenda")])
-    out += '<main class="wrap">\n<header class="hero">\n'
-    out += '<span class="kicker">Microsoft Certified Fundamentals</span>\n'
-    out += '<h1 class="htitle">' + esc(COURSE) + "</h1>\n"
-    out += ('<p class="lede">A complete, free student resource for the AZ-900 exam. '
-            'Study notes for every domain, hands on labs, a glossary, an interactive practice quiz, and the official resources, in one place.</p>\n')
-    out += ('<div class="meta"><span class="mpill">\U0001F468\u200D\U0001F3EB Instructor: <b>' + esc(INSTRUCTOR) + '</b></span>'
-            '<span class="mpill">\U0001F4C5 Training: <b>' + esc(DATE) + '</b></span></div>\n')
-    out += '<div class="cta"><a class="btn btn-primary" href="#modules">Start studying &darr;</a>'
-    out += '<a class="btn btn-ghost" href="content/quiz.html">Take the practice quiz</a>'
-    out += '<a class="btn btn-ghost" href="AZ-900-Quick-Reference.pdf">\U0001F4C4 Printable one page PDF</a></div>\n'
-    out += "</header>\n"
-    # exam facts strip
-    out += '<div class="facts reveal">'
-    for c, lbl in FACTS:
-        out += ('<div class="fact"><div class="fnum" data-count="' + str(c) + '">' + str(c) + "</div>"
-                '<div class="flbl">' + lbl + "</div></div>")
-    out += "</div>\n"
-    out += '<p class="facts-note">No prerequisites, and no hands on labs in the exam itself. Just conceptual knowledge, which this resource covers end to end.</p>\n'
-    # modules
-    out += '<section id="modules"><div class="sec-head"><h2>Course modules</h2><p>The three exam domains, weighted by how much of the exam they represent. Study them in order.</p></div>\n'
-    out += '<div class="cards">\n'
-    for p in modules:
-        out += ('<a class="card module reveal" style="--cat:' + p["color"] + '" href="content/' + p["slug"] + '.html">'
-                '<div class="ctop"><span class="chip">' + p["icon"] + "</span>"
-                '<span class="wtag">' + p["weight"] + "</span></div>"
-                "<h3>" + esc(p["title"]) + "</h3><p>" + esc(p["desc"]) + "</p>"
-                '<span class="go">Open notes &rarr;</span></a>\n')
-    out += "</div></section>\n"
-    # study aids
-    out += '<section><div class="sec-head"><h2>Study and practice</h2><p>Everything else you need to prepare and to test yourself.</p></div>\n'
-    out += '<div class="cards">\n'
-    for p in aids:
-        extra = " quizcard" if p.get("kind") == "quiz" else ""
-        pill = '<span class="tagpill">Interactive</span>' if p.get("kind") == "quiz" else ""
-        out += ('<a class="card reveal' + extra + '" style="--cat:' + p["color"] + '" href="content/' + p["slug"] + '.html">'
-                '<span class="chip">' + p["icon"] + "</span>"
-                "<h3>" + pill + esc(p["title"]) + "</h3><p>" + esc(p["desc"]) + "</p>"
-                '<span class="go">Open &rarr;</span></a>\n')
-    out += "</div></section>\n"
-    # agenda
-    out += '<section id="arabic"><div class="sec-head"><h2>Arabic study notes</h2><p>The core domain notes in Arabic, for Arabic speaking students. \u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0627\u062a \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629. &middot; <a href="AZ-900-Quick-Reference-AR.pdf">\u0627\u0644\u0645\u0631\u062c\u0639 \u0627\u0644\u0633\u0631\u064a\u0639 \u0644\u0644\u0637\u0628\u0627\u0639\u0629 PDF</a></p></div>\n'
-    out += '<div class="cards">\n'
-    for slug in AR:
-        apg = next(p for p in PAGES if p["slug"] == slug)
-        at, ad = AR[slug]
-        out += ('<a class="card reveal" dir="rtl" style="--cat:' + apg["color"] + '" href="content/ar/' + slug + '.html">'
-                '<span class="chip">' + apg["icon"] + "</span>"
-                "<h3>" + esc(at) + "</h3><p>" + esc(ad) + "</p>"
-                '<span class="go">افتح الملاحظات &larr;</span></a>\n')
-    out += "</div></section>\n"
-    out += '<section id="agenda"><div class="sec-head"><h2>Training agenda</h2><p>A suggested plan for the session on ' + esc(DATE) + '. Times are a guide.</p></div>\n'
-    out += '<div class="agenda reveal">\n'
-    for t, act in AGENDA:
-        out += '<div class="ag-row"><span class="ag-time">' + esc(t) + '</span><span class="ag-line"></span><span class="ag-act">' + esc(act) + "</span></div>\n"
-    out += "</div></section>\n"
-    out += "</main>\n" + site_footer() + "</body></html>\n"
-    with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(out)
+    parts = []
+    for page in (p for p in PAGES if "weight" in p):
+        slug, (low, high) = page["slug"], page["weight"]
+        link = f'href="content/{slug}.html{{0}}" data-ar="content/ar/{slug}.html{{0}}"'
+        items = "".join(f'<li><a {link.format("#" + s)}>[[{html.escape(a)}||{html.escape(b)}]]</a></li>' for s, a, b in sections(slug))
+        parts.append(f'      <div class="part" style="--w:{(low + high) / 2}"><i></i><h3><a {link.format("")}>[[{page["en"][0]}||{page["ar"][0]}]]</a></h3>'
+                     f'<p class="wt">[[{WORDS["en"]["weight"].format(low, high)}||{WORDS["ar"]["weight"].format(low, high)}]]</p><ul>{items}</ul></div>')
+    rows = [f"      <tr><th scope=\"row\">{t}</th><td>[[{a}||{b}]]</td></tr>" for t, a, b in AGENDA]
+    page = fill("index.html", site=SITE, domains="\n".join(parts), agenda="\n".join(rows),
+                questions=len(questions("en")), terms=len(re.findall(r"^- ", read("glossary", "en"), re.M)))
+    (ROOT / "index.html").write_text(both(page), encoding="utf-8")
 
 
-def build():
-    for p in PAGES:
-        if p.get("kind") == "quiz":
-            build_quiz(p)
-        else:
-            build_page(p)
-    for slug in AR:
-        if slug == "quiz":
-            build_ar_quiz()
-        else:
-            build_ar_page(slug)
+def main():
+    if len(questions("en")) != len(questions("ar")):
+        sys.exit("the two quizzes differ in length")
+    for lang in ("en", "ar"):
+        for i in range(len(PAGES)):
+            build_page(i, lang)
     build_index()
-    print("built index.html and", len(PAGES), "pages,", len(parse_quiz()), "quiz questions")
+    print(f"index.html and {len(PAGES)} pages in each language, {len(questions('en'))} questions")
 
 
 if __name__ == "__main__":
-    build()
+    main()

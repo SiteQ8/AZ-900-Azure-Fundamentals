@@ -1,216 +1,136 @@
-<!doctype html>
-<html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-title-en="AZ-900 | Study for the Microsoft Azure Fundamentals exam" data-title-ar="AZ-900 | ادرس لاختبار Microsoft Azure Fundamentals">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){try{var t=localStorage.getItem('az900-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<title>AZ-900: Microsoft Azure Fundamentals | Student Resource</title>
-<meta name="description" content="Student resource for AZ-900: Microsoft Azure Fundamentals, a training by Ali AlEnezi on September 03, 2026. Complete study notes for all three exam domains, a cheat sheet, hands on labs, a glossary, an interactive practice quiz, and official resources.">
-<meta property="og:title" content="AZ-900: Microsoft Azure Fundamentals | Student Resource">
-<meta property="og:description" content="Student resource for AZ-900: Microsoft Azure Fundamentals, a training by Ali AlEnezi on September 03, 2026. Complete study notes for all three exam domains, a cheat sheet, hands on labs, a glossary, an interactive practice quiz, and official resources.">
+<title>AZ-900 | Study for the Microsoft Azure Fundamentals exam</title>
+<meta name="description" content="Notes on the three domains of the Microsoft Azure Fundamentals exam, seven labs, a cheat sheet and a practice quiz of 60 questions, in English and Arabic.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/AZ-900-Azure-Fundamentals/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">
+<meta property="og:title" content="AZ-900, Microsoft Azure Fundamentals">
+<meta property="og:description" content="Notes on the three domains of the exam, seven labs and a practice quiz, in English and Arabic.">
+<meta property="og:url" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/">
+<meta property="og:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/about/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://siteq8.github.io/AZ-900-Azure-Fundamentals/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('az900-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('az900-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<button class="totop" id="totop" aria-label="Back to top">↑</button>
-<nav class="nav"><div class="wrap navrow"><a class="brand" href="./"><span class="mark">AZ-900</span><span class="bt">Azure Fundamentals</span></a><div class="navlinks"><a href="#modules">Modules</a><a href="content/quiz.html">Quiz</a><a href="#agenda">Agenda</a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button></div></div></nav>
-<main class="wrap">
-<header class="hero">
-<span class="kicker">Microsoft Certified Fundamentals</span>
-<h1 class="htitle">AZ-900: Microsoft Azure Fundamentals</h1>
-<p class="lede">A complete, free student resource for the AZ-900 exam. Study notes for every domain, hands on labs, a glossary, an interactive practice quiz, and the official resources, in one place.</p>
-<div class="meta"><span class="mpill">👨‍🏫 Instructor: <b>Ali AlEnezi</b></span><span class="mpill">📅 Training: <b>September 03, 2026</b></span></div>
-<div class="cta"><a class="btn btn-primary" href="#modules">Start studying &darr;</a><a class="btn btn-ghost" href="content/quiz.html">Take the practice quiz</a><a class="btn btn-ghost" href="AZ-900-Quick-Reference.pdf">📄 Printable one page PDF</a></div>
-</header>
-<div class="facts reveal"><div class="fact"><div class="fnum" data-count="3">3</div><div class="flbl">Domains</div></div><div class="fact"><div class="fnum" data-count="700">700</div><div class="flbl">Score to pass, of 1000</div></div><div class="fact"><div class="fnum" data-count="45">45</div><div class="flbl">Minutes, about</div></div><div class="fact"><div class="fnum" data-count="50">50</div><div class="flbl">Questions, about</div></div><div class="fact"><div class="fnum" data-count="99">99</div><div class="flbl">USD to sit the exam</div></div></div>
-<p class="facts-note">No prerequisites, and no hands on labs in the exam itself. Just conceptual knowledge, which this resource covers end to end.</p>
-<section id="modules"><div class="sec-head"><h2>Course modules</h2><p>The three exam domains, weighted by how much of the exam they represent. Study them in order.</p></div>
-<div class="cards">
-<a class="card module reveal" style="--cat:#0078D4" href="content/01-cloud-concepts.html"><div class="ctop"><span class="chip">☁️</span><span class="wtag">25 to 30%</span></div><h3>Domain 1: Cloud Concepts</h3><p>Cloud computing, the benefits of the cloud, service types (IaaS, PaaS, SaaS), deployment models, and the shared responsibility model.</p><span class="go">Open notes &rarr;</span></a>
-<a class="card module reveal" style="--cat:#6b4fc9" href="content/02-architecture-services.html"><div class="ctop"><span class="chip">🏗️</span><span class="wtag">35 to 40%</span></div><h3>Domain 2: Architecture and Services</h3><p>Regions and availability zones, the management hierarchy and Resource Manager, and compute, networking, storage, and identity services.</p><span class="go">Open notes &rarr;</span></a>
-<a class="card module reveal" style="--cat:#0b8a6b" href="content/03-management-governance.html"><div class="ctop"><span class="chip">⚙️</span><span class="wtag">30 to 35%</span></div><h3>Domain 3: Management and Governance</h3><p>Managing cost, governance and compliance with Policy and locks, deploying and managing resources, and monitoring with Azure Monitor.</p><span class="go">Open notes &rarr;</span></a>
-</div></section>
-<section><div class="sec-head"><h2>Study and practice</h2><p>Everything else you need to prepare and to test yourself.</p></div>
-<div class="cards">
-<a class="card reveal" style="--cat:#d9791f" href="content/cheat-sheet.html"><span class="chip">📝</span><h3>Cheat Sheet</h3><p>A one page memory refresher covering every domain. Skim it the morning of the exam.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" style="--cat:#ca8a04" href="content/exam-strategy.html"><span class="chip">🧭</span><h3>Exam Day Strategy</h3><p>How to read the questions, manage the 45 minutes, avoid the common traps, and what to do the day before and the day of.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" style="--cat:#0ea5b7" href="content/labs.html"><span class="chip">🧪</span><h3>Hands on Labs</h3><p>Seven short exercises in the Azure free account that make the concepts real, with clean up so you are not charged.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal quizcard" style="--cat:#e11d48" href="content/quiz.html"><span class="chip">🎯</span><h3><span class="tagpill">Interactive</span>Practice Quiz</h3><p>Sixty exam style questions across the three domains, with an explanation for every answer and a score at the end.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" style="--cat:#64748b" href="content/glossary.html"><span class="chip">📖</span><h3>Glossary</h3><p>The acronyms and terms that show up most on AZ-900, in plain language.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" style="--cat:#0891b2" href="content/resources.html"><span class="chip">🔗</span><h3>Resources</h3><p>The official Microsoft learning path, exam page, free practice assessment, and hands on tools.</p><span class="go">Open &rarr;</span></a>
-</div></section>
-<section id="arabic"><div class="sec-head"><h2>Arabic study notes</h2><p>The core domain notes in Arabic, for Arabic speaking students. الملاحظات الأساسية بالعربية. &middot; <a href="AZ-900-Quick-Reference-AR.pdf">المرجع السريع للطباعة PDF</a></p></div>
-<div class="cards">
-<a class="card reveal" dir="rtl" style="--cat:#0078D4" href="content/ar/01-cloud-concepts.html"><span class="chip">☁️</span><h3>مفاهيم السحابة</h3><p>الحوسبة السحابية وفوائدها، وأنواع الخدمات ونماذج النشر، ونموذج المسؤولية المشتركة.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#6b4fc9" href="content/ar/02-architecture-services.html"><span class="chip">🏗️</span><h3>البنية والخدمات في Azure</h3><p>المناطق ومناطق التوافر، والتسلسل الإداري، وخدمات الحوسبة والشبكات والتخزين والهوية.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#0b8a6b" href="content/ar/03-management-governance.html"><span class="chip">⚙️</span><h3>الإدارة والحوكمة</h3><p>إدارة التكلفة، والحوكمة بـ Policy والأقفال، ونشر الموارد، والمراقبة بـ Azure Monitor.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#d9791f" href="content/ar/cheat-sheet.html"><span class="chip">📝</span><h3>المرجع السريع</h3><p>مراجعة سريعة من صفحة واحدة تغطي كل النطاقات، اقرأها صباح الاختبار.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#0ea5b7" href="content/ar/labs.html"><span class="chip">🧪</span><h3>المختبرات العملية</h3><p>سبعة تمارين قصيرة في الحساب المجاني تجعل المفاهيم ملموسة، مع تنظيف في النهاية كي لا تُحاسب.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#ca8a04" href="content/ar/exam-strategy.html"><span class="chip">🧭</span><h3>استراتيجية يوم الاختبار</h3><p>كيف تقرأ الأسئلة وتدير الدقائق الخمس والأربعين وتتجنب الفخاخ الشائعة، وماذا تفعل قبل الموعد وبعده.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#e11d48" href="content/ar/quiz.html"><span class="chip">🎯</span><h3>اختبار تدريبي بالعربية</h3><p>25 سؤالًا بنمط الاختبار عبر النطاقات الثلاثة، مع شرح لكل إجابة ونتيجة في النهاية.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#64748b" href="content/ar/glossary.html"><span class="chip">📖</span><h3>مسرد المصطلحات</h3><p>الاختصارات كما ستراها في الاختبار بالإنجليزية، ومعها الشرح المختصر بالعربية.</p><span class="go">افتح الملاحظات &larr;</span></a>
-<a class="card reveal" dir="rtl" style="--cat:#0891b2" href="content/ar/resources.html"><span class="chip">🔗</span><h3>المصادر</h3><p>مسار Microsoft الرسمي وصفحة الاختبار والتقييم التجريبي المجاني وأدوات التجربة العملية.</p><span class="go">افتح الملاحظات &larr;</span></a>
-</div></section>
-<section id="agenda"><div class="sec-head"><h2>Training agenda</h2><p>A suggested plan for the session on September 03, 2026. Times are a guide.</p></div>
-<div class="agenda reveal">
-<div class="ag-row"><span class="ag-time">9:00</span><span class="ag-line"></span><span class="ag-act">Welcome, and why the cloud (Domain 1: Cloud Concepts)</span></div>
-<div class="ag-row"><span class="ag-time">10:30</span><span class="ag-line"></span><span class="ag-act">Break</span></div>
-<div class="ag-row"><span class="ag-time">10:45</span><span class="ag-line"></span><span class="ag-act">Azure architecture and core services (Domain 2)</span></div>
-<div class="ag-row"><span class="ag-time">12:30</span><span class="ag-line"></span><span class="ag-act">Lunch</span></div>
-<div class="ag-row"><span class="ag-time">13:30</span><span class="ag-line"></span><span class="ag-act">Management, cost, and governance (Domain 3)</span></div>
-<div class="ag-row"><span class="ag-time">15:00</span><span class="ag-line"></span><span class="ag-act">Hands on labs in the Azure free account</span></div>
-<div class="ag-row"><span class="ag-time">16:00</span><span class="ag-line"></span><span class="ag-act">Practice quiz and exam day tips</span></div>
-<div class="ag-row"><span class="ag-time">16:45</span><span class="ag-line"></span><span class="ag-act">Questions, answers, and next steps</span></div>
-</div></section>
+<header class="band"><div class="w">
+  <div class="top">
+    <span class="home"><img src="about/mark.svg" width="42" height="42" alt=""><b>AZ-900</b></span>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    <button type="button" class="lnk" id="theme" data-dark="Dark" data-light="Light" data-dark-ar="داكن" data-light-ar="فاتح">Dark</button>
+    <button type="button" class="lnk" id="lang" lang="ar">العربية</button>
+  </div>
+  <div class="intro">
+    <div>
+      <h1><span data-l="en" lang="en">Study for the <span class="nb">AZ-900</span> exam</span><span data-l="ar" lang="ar">ادرس لاختبار <span class="nb">AZ-900</span></span></h1>
+      <p><span data-l="en" lang="en">Notes on the three domains of the Microsoft Azure Fundamentals exam, seven labs and a practice quiz, in English and Arabic.</span><span data-l="ar" lang="ar">شرح للمحاور الثلاثة في اختبار Microsoft Azure Fundamentals، ومعه سبعة مختبرات واختبار تدريبي، بالعربية والإنجليزية.</span></p>
+      <div class="go">
+        <a class="btn" href="content/01-cloud-concepts.html" data-ar="content/ar/01-cloud-concepts.html"><span data-l="en" lang="en">Start with cloud concepts</span><span data-l="ar" lang="ar">ابدأ بمفاهيم السحابة</span></a>
+        <a class="lnk" href="content/quiz.html" data-ar="content/ar/quiz.html"><span data-l="en" lang="en">Take the practice quiz</span><span data-l="ar" lang="ar">جرب الاختبار التدريبي</span></a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt><span data-l="en" lang="en">Pass mark</span><span data-l="ar" lang="ar">درجة النجاح</span></dt><dd><span data-l="en" lang="en">700 of 1000</span><span data-l="ar" lang="ar">700 من 1000</span></dd></div>
+      <div><dt><span data-l="en" lang="en">Time</span><span data-l="ar" lang="ar">المدة</span></dt><dd><span data-l="en" lang="en">about 45 minutes</span><span data-l="ar" lang="ar">نحو 45 دقيقة</span></dd></div>
+      <div><dt><span data-l="en" lang="en">Questions</span><span data-l="ar" lang="ar">الأسئلة</span></dt><dd><span data-l="en" lang="en">about 40 to 60</span><span data-l="ar" lang="ar">من 40 إلى 60 تقريبا</span></dd></div>
+      <div><dt><span data-l="en" lang="en">Fee</span><span data-l="ar" lang="ar">الرسوم</span></dt><dd><span data-l="en" lang="en">99 USD in the United States</span><span data-l="ar" lang="ar">99 دولارا في الولايات المتحدة</span></dd></div>
+      <div><dt><span data-l="en" lang="en">Needed before it</span><span data-l="ar" lang="ar">ما يلزم قبله</span></dt><dd><span data-l="en" lang="en">nothing</span><span data-l="ar" lang="ar">لا شيء</span></dd></div>
+    </dl>
+  </div>
+</div></header>
+
+<main class="w front">
+  <section id="domains">
+    <div class="lead-in"><h2><span data-l="en" lang="en">The three domains</span><span data-l="ar" lang="ar">المحاور الثلاثة</span></h2>
+    <p><span data-l="en" lang="en">Read them in order, because each one builds on the one before.</span><span data-l="ar" lang="ar">اقرأها بالترتيب، فكل محور يبنى على ما قبله.</span></p></div>
+    <div class="parts">
+      <div class="part" style="--w:27.5"><i></i><h3><a href="content/01-cloud-concepts.html" data-ar="content/ar/01-cloud-concepts.html"><span data-l="en" lang="en">Cloud concepts</span><span data-l="ar" lang="ar">مفاهيم السحابة</span></a></h3><p class="wt"><span data-l="en" lang="en">25 to 30% of the exam</span><span data-l="ar" lang="ar">من 25 إلى 30% من الاختبار</span></p><ul><li><a href="content/01-cloud-concepts.html#what-is-cloud-computing" data-ar="content/ar/01-cloud-concepts.html#what-is-cloud-computing"><span data-l="en" lang="en">What is cloud computing</span><span data-l="ar" lang="ar">ما الحوسبة السحابية</span></a></li><li><a href="content/01-cloud-concepts.html#the-shared-responsibility-model" data-ar="content/ar/01-cloud-concepts.html#the-shared-responsibility-model"><span data-l="en" lang="en">The shared responsibility model</span><span data-l="ar" lang="ar">نموذج المسؤولية المشتركة</span></a></li><li><a href="content/01-cloud-concepts.html#cloud-service-types" data-ar="content/ar/01-cloud-concepts.html#cloud-service-types"><span data-l="en" lang="en">Cloud service types</span><span data-l="ar" lang="ar">أنواع الخدمات السحابية</span></a></li><li><a href="content/01-cloud-concepts.html#cloud-deployment-models" data-ar="content/ar/01-cloud-concepts.html#cloud-deployment-models"><span data-l="en" lang="en">Cloud deployment models</span><span data-l="ar" lang="ar">نماذج النشر</span></a></li><li><a href="content/01-cloud-concepts.html#the-consumption-based-model-capex-and-opex" data-ar="content/ar/01-cloud-concepts.html#the-consumption-based-model-capex-and-opex"><span data-l="en" lang="en">The consumption-based model, CapEx and OpEx</span><span data-l="ar" lang="ar">نموذج الاستهلاك والفرق بين CapEx وOpEx</span></a></li><li><a href="content/01-cloud-concepts.html#benefits-of-the-cloud" data-ar="content/ar/01-cloud-concepts.html#benefits-of-the-cloud"><span data-l="en" lang="en">Benefits of the cloud</span><span data-l="ar" lang="ar">فوائد السحابة</span></a></li><li><a href="content/01-cloud-concepts.html#which-cloud-model-for-which-case" data-ar="content/ar/01-cloud-concepts.html#which-cloud-model-for-which-case"><span data-l="en" lang="en">Which cloud model for which case</span><span data-l="ar" lang="ar">اختيار نموذج السحابة بحسب الحالة</span></a></li><li><a href="content/01-cloud-concepts.html#which-service-type-for-which-case" data-ar="content/ar/01-cloud-concepts.html#which-service-type-for-which-case"><span data-l="en" lang="en">Which service type for which case</span><span data-l="ar" lang="ar">اختيار نوع الخدمة بحسب الحالة</span></a></li><li><a href="content/01-cloud-concepts.html#cloud-pricing-models" data-ar="content/ar/01-cloud-concepts.html#cloud-pricing-models"><span data-l="en" lang="en">Cloud pricing models</span><span data-l="ar" lang="ar">نماذج التسعير</span></a></li><li><a href="content/01-cloud-concepts.html#domain-1-in-short" data-ar="content/ar/01-cloud-concepts.html#domain-1-in-short"><span data-l="en" lang="en">Domain 1 in short</span><span data-l="ar" lang="ar">خلاصة المحور الأول</span></a></li></ul></div>
+      <div class="part" style="--w:37.5"><i></i><h3><a href="content/02-architecture-services.html" data-ar="content/ar/02-architecture-services.html"><span data-l="en" lang="en">Azure architecture and services</span><span data-l="ar" lang="ar">البنية والخدمات في Azure</span></a></h3><p class="wt"><span data-l="en" lang="en">35 to 40% of the exam</span><span data-l="ar" lang="ar">من 35 إلى 40% من الاختبار</span></p><ul><li><a href="content/02-architecture-services.html#core-architectural-components" data-ar="content/ar/02-architecture-services.html#core-architectural-components"><span data-l="en" lang="en">Core architectural components</span><span data-l="ar" lang="ar">المكونات الأساسية للبنية</span></a></li><li><a href="content/02-architecture-services.html#compute-services" data-ar="content/ar/02-architecture-services.html#compute-services"><span data-l="en" lang="en">Compute services</span><span data-l="ar" lang="ar">خدمات الحوسبة</span></a></li><li><a href="content/02-architecture-services.html#networking-services" data-ar="content/ar/02-architecture-services.html#networking-services"><span data-l="en" lang="en">Networking services</span><span data-l="ar" lang="ar">خدمات الشبكات</span></a></li><li><a href="content/02-architecture-services.html#storage-services" data-ar="content/ar/02-architecture-services.html#storage-services"><span data-l="en" lang="en">Storage services</span><span data-l="ar" lang="ar">خدمات التخزين</span></a></li><li><a href="content/02-architecture-services.html#identity-access-and-security" data-ar="content/ar/02-architecture-services.html#identity-access-and-security"><span data-l="en" lang="en">Identity, access, and security</span><span data-l="ar" lang="ar">الهوية والوصول والأمن</span></a></li><li><a href="content/02-architecture-services.html#domain-2-in-short" data-ar="content/ar/02-architecture-services.html#domain-2-in-short"><span data-l="en" lang="en">Domain 2 in short</span><span data-l="ar" lang="ar">خلاصة المحور الثاني</span></a></li></ul></div>
+      <div class="part" style="--w:32.5"><i></i><h3><a href="content/03-management-governance.html" data-ar="content/ar/03-management-governance.html"><span data-l="en" lang="en">Management and governance</span><span data-l="ar" lang="ar">الإدارة والحوكمة</span></a></h3><p class="wt"><span data-l="en" lang="en">30 to 35% of the exam</span><span data-l="ar" lang="ar">من 30 إلى 35% من الاختبار</span></p><ul><li><a href="content/03-management-governance.html#managing-cost" data-ar="content/ar/03-management-governance.html#managing-cost"><span data-l="en" lang="en">Managing cost</span><span data-l="ar" lang="ar">إدارة التكلفة</span></a></li><li><a href="content/03-management-governance.html#governance-and-compliance" data-ar="content/ar/03-management-governance.html#governance-and-compliance"><span data-l="en" lang="en">Governance and compliance</span><span data-l="ar" lang="ar">الحوكمة والامتثال</span></a></li><li><a href="content/03-management-governance.html#managing-and-deploying-resources" data-ar="content/ar/03-management-governance.html#managing-and-deploying-resources"><span data-l="en" lang="en">Managing and deploying resources</span><span data-l="ar" lang="ar">إدارة الموارد ونشرها</span></a></li><li><a href="content/03-management-governance.html#monitoring" data-ar="content/ar/03-management-governance.html#monitoring"><span data-l="en" lang="en">Monitoring</span><span data-l="ar" lang="ar">المراقبة</span></a></li><li><a href="content/03-management-governance.html#what-infrastructure-as-code-gives-you" data-ar="content/ar/03-management-governance.html#what-infrastructure-as-code-gives-you"><span data-l="en" lang="en">What infrastructure as code gives you</span><span data-l="ar" lang="ar">فائدة البنية التحتية كشيفرة</span></a></li><li><a href="content/03-management-governance.html#domain-3-in-short" data-ar="content/ar/03-management-governance.html#domain-3-in-short"><span data-l="en" lang="en">Domain 3 in short</span><span data-l="ar" lang="ar">خلاصة المحور الثالث</span></a></li></ul></div>
+    </div>
+  </section>
+
+  <section id="aids">
+    <div class="lead-in"><h2><span data-l="en" lang="en">Practice and review</span><span data-l="ar" lang="ar">التدريب والمراجعة</span></h2></div>
+    <dl class="aids">
+      <div><dt><a href="content/quiz.html" data-ar="content/ar/quiz.html"><span data-l="en" lang="en">Practice quiz</span><span data-l="ar" lang="ar">الاختبار التدريبي</span></a></dt>
+        <dd><span data-l="en" lang="en">60 questions in the style of the exam, with the reason for every answer.</span><span data-l="ar" lang="ar">60 سؤالا على نمط الاختبار، ومع كل إجابة سببها.</span></dd></div>
+      <div><dt><a href="content/labs.html" data-ar="content/ar/labs.html"><span data-l="en" lang="en">Labs</span><span data-l="ar" lang="ar">المختبرات</span></a></dt>
+        <dd><span data-l="en" lang="en">Seven short exercises in the Azure free account. You delete everything at the end, so you are not charged.</span><span data-l="ar" lang="ar">سبعة تمارين قصيرة في حساب Azure المجاني، تحذف في آخرها كل ما أنشأته حتى لا تدفع شيئا.</span></dd></div>
+      <div><dt><a href="content/cheat-sheet.html" data-ar="content/ar/cheat-sheet.html"><span data-l="en" lang="en">Cheat sheet</span><span data-l="ar" lang="ar">الورقة السريعة</span></a></dt>
+        <dd><span data-l="en" lang="en">One page for the morning of the exam, also as</span><span data-l="ar" lang="ar">صفحة واحدة لصباح الاختبار، ومنها</span> <a href="AZ-900-Quick-Reference.pdf" data-ar="AZ-900-Quick-Reference-AR.pdf"><span data-l="en" lang="en">a PDF to print</span><span data-l="ar" lang="ar">نسخة PDF للطباعة</span></a>.</dd></div>
+      <div><dt><a href="content/exam-strategy.html" data-ar="content/ar/exam-strategy.html"><span data-l="en" lang="en">The day of the exam</span><span data-l="ar" lang="ar">يوم الاختبار</span></a></dt>
+        <dd><span data-l="en" lang="en">How to read the questions, use the 45 minutes and tell apart what people mix up.</span><span data-l="ar" lang="ar">كيف تقرأ الأسئلة وتوزع الوقت وتفرق بين ما يخلط الناس بينه.</span></dd></div>
+      <div><dt><a href="content/glossary.html" data-ar="content/ar/glossary.html"><span data-l="en" lang="en">Glossary</span><span data-l="ar" lang="ar">المصطلحات</span></a></dt>
+        <dd><span data-l="en" lang="en">59 terms and acronyms in plain words.</span><span data-l="ar" lang="ar">59 مصطلحا واختصارا ومعانيها.</span></dd></div>
+      <div><dt><a href="content/resources.html" data-ar="content/ar/resources.html"><span data-l="en" lang="en">Resources</span><span data-l="ar" lang="ar">المصادر</span></a></dt>
+        <dd><span data-l="en" lang="en">The exam page, Microsoft’s free learning path and practice assessment, and the tools used in the labs.</span><span data-l="ar" lang="ar">صفحة الاختبار ومسار مايكروسوفت المجاني وتقييمها التجريبي والأدوات المستخدمة في المختبرات.</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="day">
+    <div class="lead-in"><h2><span data-l="en" lang="en">The day of the course</span><span data-l="ar" lang="ar">يوم الدورة</span></h2>
+    <p><span data-l="en" lang="en">This site was prepared for a one day course on 3 September 2026, and this was its plan.</span><span data-l="ar" lang="ar">أعد هذا الموقع لدورة من يوم واحد في 3 سبتمبر 2026، وهذا جدولها.</span></p></div>
+    <table>
+      <tr><th scope="row">9:00</th><td><span data-l="en" lang="en">Welcome, then cloud concepts, the first domain</span><span data-l="ar" lang="ar">الترحيب ثم مفاهيم السحابة، وهي المحور الأول</span></td></tr>
+      <tr><th scope="row">10:30</th><td><span data-l="en" lang="en">Break</span><span data-l="ar" lang="ar">استراحة</span></td></tr>
+      <tr><th scope="row">10:45</th><td><span data-l="en" lang="en">Azure architecture and services, the second domain</span><span data-l="ar" lang="ar">البنية والخدمات في Azure، وهي المحور الثاني</span></td></tr>
+      <tr><th scope="row">12:30</th><td><span data-l="en" lang="en">Lunch</span><span data-l="ar" lang="ar">الغداء</span></td></tr>
+      <tr><th scope="row">13:30</th><td><span data-l="en" lang="en">Management, cost and governance, the third domain</span><span data-l="ar" lang="ar">الإدارة والتكلفة والحوكمة، وهي المحور الثالث</span></td></tr>
+      <tr><th scope="row">15:00</th><td><span data-l="en" lang="en">Labs in the Azure free account</span><span data-l="ar" lang="ar">المختبرات في حساب Azure المجاني</span></td></tr>
+      <tr><th scope="row">16:00</th><td><span data-l="en" lang="en">Practice quiz, and advice for the day of the exam</span><span data-l="ar" lang="ar">الاختبار التدريبي ونصائح ليوم الاختبار</span></td></tr>
+      <tr><th scope="row">16:45</th><td><span data-l="en" lang="en">Questions, and what to do next</span><span data-l="ar" lang="ar">الأسئلة والخطوة التالية</span></td></tr>
+    </table>
+  </section>
 </main>
-<footer class="foot"><div class="wrap footin"><span>AZ-900: Microsoft Azure Fundamentals. Study material, open source.</span><span>By <a href="https://github.com/SiteQ8">Ali AlEnezi</a> &middot; <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">GitHub</a></span></div></footer>
-<script>(function () {
-  var d = document, root = d.documentElement;
-  root.classList.add("js");
-  var slice = function (x) { return Array.prototype.slice.call(x); };
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  /* theme toggle (initial theme is set by an inline script in <head>) */
-  var tbtn = d.getElementById("theme-toggle");
-  function setIcon() {
-    if (tbtn) tbtn.textContent = root.getAttribute("data-theme") === "dark" ? "\u2600\uFE0F" : "\uD83C\uDF19";
-  }
-  setIcon();
-  if (tbtn) tbtn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("az900-theme", next); } catch (e) {}
-    setIcon();
-  });
-
-  /* reading progress + back to top */
-  var prog = d.getElementById("progress"), totop = d.getElementById("totop");
-  function onScroll() {
-    if (prog) { var h = d.body.scrollHeight - innerHeight; prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%"; }
-    if (totop) totop.classList.toggle("show", scrollY > 500);
-  }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  if (totop) totop.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
-
-  /* scroll reveal */
-  var reveals = slice(d.querySelectorAll(".reveal"));
-  if (!reduce && "IntersectionObserver" in window && reveals.length) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else reveals.forEach(function (el) { el.classList.add("in"); });
-
-  /* animated counters */
-  var counters = slice(d.querySelectorAll("[data-count]"));
-  function runCounter(el) {
-    if (reduce) { el.textContent = el.getAttribute("data-count"); return; }
-    var target = +el.getAttribute("data-count"), start = null, dur = 1000;
-    requestAnimationFrame(function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = target;
-    });
-  }
-  if ("IntersectionObserver" in window && counters.length) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
-
-  /* confetti */
-  function confetti() {
-    if (reduce) return;
-    var c = d.createElement("canvas"); c.className = "confetti-canvas"; d.body.appendChild(c);
-    var ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
-    var cols = ["#0078D4", "#6b4fc9", "#0b8a6b", "#d9791f", "#3b9eff", "#22c55e"];
-    var parts = [];
-    for (var k = 0; k < 150; k++) parts.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5, r: 5 + Math.random() * 7, col: cols[k % cols.length], vy: 2.5 + Math.random() * 4.5, vx: -2.5 + Math.random() * 5, rot: Math.random() * 6.28, vr: -0.25 + Math.random() * 0.5 });
-    var t0 = performance.now();
-    (function frame(ts) {
-      ctx.clearRect(0, 0, c.width, c.height);
-      parts.forEach(function (p) { p.y += p.vy; p.x += p.vx; p.rot += p.vr; p.vy += 0.04; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); ctx.restore(); });
-      if (ts - t0 < 2800) requestAnimationFrame(frame); else if (c.parentNode) c.parentNode.removeChild(c);
-    })(t0);
-  }
-
-  /* multiple choice quiz */
-  var quizEl = d.getElementById("quiz");
-  if (quizEl) {
-    var data = [];
-    try { data = JSON.parse(d.getElementById("quiz-data").textContent); } catch (e) {}
-    var I18N = { letters: ["A", "B", "C", "D", "E", "F"], prog: "Question {i} of {n}", ok: "Correct.", no: "Not quite.", next: "Next question", res: "See your result", pass: "That is a passing score. You are ready, keep it up.", fail: "Below the 70 percent pass mark, review the notes and try again.", retry: "Try again" };
-    try { var i18nEl = d.getElementById("quiz-i18n"); if (i18nEl) { var ov = JSON.parse(i18nEl.textContent); for (var k in ov) I18N[k] = ov[k]; } } catch (e) {}
-    var i = 0, score = 0, answered = false;
-    var card = d.getElementById("q-card"), qtext = d.getElementById("q-text"),
-      opts = d.getElementById("q-opts"), fb = d.getElementById("q-fb"),
-      next = d.getElementById("q-next"), pv = d.getElementById("q-prog"),
-      bar = d.getElementById("q-bar"), result = d.getElementById("q-result"),
-      progwrap = d.getElementById("q-progwrap");
-    var letters = I18N.letters;
-    function render() {
-      answered = false;
-      var it = data[i];
-      qtext.textContent = it.q;
-      opts.innerHTML = "";
-      it.opts.forEach(function (o, idx) {
-        var b = d.createElement("button");
-        b.className = "q-opt";
-        b.innerHTML = '<span class="q-let">' + letters[idx] + '</span><span class="q-otext">' + o.t.replace(/</g, "&lt;") + "</span>";
-        b.addEventListener("click", function () { choose(idx, b); });
-        opts.appendChild(b);
-      });
-      fb.style.display = "none"; fb.className = "q-fb";
-      next.style.display = "none";
-      pv.textContent = I18N.prog.replace("{i}", i + 1).replace("{n}", data.length);
-      if (bar) bar.style.width = (i / data.length * 100) + "%";
-    }
-    function choose(idx, btn) {
-      if (answered) return;
-      answered = true;
-      var it = data[i], correct = it.opts[idx].c;
-      if (correct) score++;
-      var buttons = slice(opts.querySelectorAll(".q-opt"));
-      buttons.forEach(function (b, j) {
-        b.classList.add("done");
-        if (it.opts[j].c) b.classList.add("correct");
-      });
-      if (!correct) btn.classList.add("wrong");
-      fb.style.display = "block";
-      fb.className = "q-fb " + (correct ? "ok" : "no");
-      fb.innerHTML = "<b>" + (correct ? I18N.ok : I18N.no) + "</b> " + it.why;
-      next.style.display = "inline-flex";
-      next.textContent = (i < data.length - 1) ? I18N.next : I18N.res;
-      if (bar) bar.style.width = ((i + 1) / data.length * 100) + "%";
-    }
-    function showResult() {
-      card.style.display = "none"; if (progwrap) progwrap.style.display = "none";
-      result.style.display = "block";
-      var pct = Math.round(score / data.length * 100);
-      var pass = pct >= 70;
-      var msg = pass ? I18N.pass : I18N.fail;
-      result.innerHTML = '<div class="q-emoji">' + (pass ? "\uD83C\uDF89" : "\uD83D\uDCDA") + "</div>"
-        + '<div class="q-score">' + score + " / " + data.length + '</div>'
-        + '<div class="q-pct">' + pct + '%</div>'
-        + '<p class="q-final">' + msg + "</p>"
-        + '<button class="q-retry">' + I18N.retry + "</button>";
-      if (pass) confetti();
-      result.querySelector(".q-retry").addEventListener("click", function () {
-        i = 0; score = 0; result.style.display = "none"; card.style.display = "";
-        if (progwrap) progwrap.style.display = ""; render(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-      });
-    }
-    next.addEventListener("click", function () { if (i < data.length - 1) { i++; render(); } else showResult(); });
-    render();
-  }
-})();
-</script>
-</body></html>
+<footer class="foot"><div class="w">
+  <p><span data-l="en" lang="en">Study material by Ali AlEnezi. Microsoft, Azure and AZ-900 are trademarks of Microsoft. Check the official exam page before you book.</span><span data-l="ar" lang="ar">مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت، فراجع صفحة الاختبار الرسمية قبل أن تحجز.</span></p>
+  <nav>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <a href="https://learn.microsoft.com/credentials/certifications/exams/az-900/" rel="noopener"><span data-l="en" lang="en">The official exam page</span><span data-l="ar" lang="ar">صفحة الاختبار الرسمية</span></a>
+    <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals"><span data-l="en" lang="en">The source on GitHub</span><span data-l="ar" lang="ar">الشيفرة في GitHub</span></a>
+  </nav>
+</div></footer>
+<script src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع مادة دراسية مستقلة أعدها علي العنزي ولا يمثل مايكروسوفت، وأسئلته للتدريب وليست من الاختبار الحقيقي، وقد تتغير محتويات الاختبار ورسومه فراجع صفحته الرسمية قبل أن تحجز، والمختبرات تنشئ موارد في حسابك أنت فاحذفها حين تنتهي.</span><span data-l="en" lang="en" dir="ltr">This is independent study material by Ali AlEnezi. It does not represent Microsoft, and its questions are for practice and do not come from the exam. The content and fee of the exam may change, so check the official page before you book. The labs create resources in your own account, so delete them when you finish.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#domains .parts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المحاور الثلاثة</span><span data-l="en" lang="en" dir="ltr">The three domains</span></h2><p><span data-l="ar" lang="ar" dir="rtl">عرض كل عمود بقدر وزن المحور في الاختبار، وتحته أقسامه، فاضغط قسما لتذهب إليه مباشرة.</span><span data-l="en" lang="en" dir="ltr">Each column is as wide as the weight of its domain. Its sections are listed below it, and each one takes you straight there.</span></p></div>
+      <div class="sq-step" data-at="#aids" hidden><h2><span data-l="ar" lang="ar" dir="rtl">التدريب والمراجعة</span><span data-l="en" lang="en" dir="ltr">Practice and review</span></h2><p><span data-l="ar" lang="ar" dir="rtl">المختبرات والاختبار التدريبي، ثم الورقة السريعة لصباح الاختبار.</span><span data-l="en" lang="en" dir="ltr">The labs and the practice quiz, then the cheat sheet for the morning of the exam.</span></p></div>
+      <div class="sq-step" data-at="#day" hidden><h2><span data-l="ar" lang="ar" dir="rtl">يوم الدورة</span><span data-l="en" lang="en" dir="ltr">The day of the course</span></h2><p><span data-l="ar" lang="ar" dir="rtl">جدول دورة من يوم واحد، ويصلح خطة لمن يدرس وحده.</span><span data-l="en" lang="en" dir="ltr">The plan of a one day course. It also works for studying alone.</span></p></div>
+      <div class="sq-step" data-at="#theme" hidden><h2><span data-l="ar" lang="ar" dir="rtl">داكن أو فاتح</span><span data-l="en" lang="en" dir="ltr">Dark or light</span></h2><p><span data-l="ar" lang="ar" dir="rtl">غير لون الصفحة للقراءة في الليل، ويبقى اختيارك محفوظا في متصفحك.</span><span data-l="en" lang="en" dir="ltr">Change the colours for reading at night. Your choice is kept in your browser.</span></p></div>
+      <div class="sq-step" data-at="#lang" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اللغتان</span><span data-l="en" lang="en" dir="ltr">Both languages</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل صفحة نسختان بالعربية والإنجليزية، وأقسامهما واحدة.</span><span data-l="en" lang="en" dir="ltr">Every page has an English and an Arabic version with the same sections.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="az-900-azure-fundamentals-notice" defer></script>
+<!-- /guide -->
+</body>
+</html>
