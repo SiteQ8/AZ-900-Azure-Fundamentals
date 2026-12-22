@@ -1,4 +1,4 @@
-> **Domain 3 of 3, at 30 to 35 percent.** Many candidates under study this one because the tools are Azure specific with no general IT equivalent. Give it as much time as Domain 2.
+> The last of three domains, at 30 to 35%. Many people study it too little, because its tools are specific to Azure and look like nothing they know from elsewhere. Give it as much time as the second domain.
 
 ## Managing cost
 
@@ -24,7 +24,7 @@ Reservations and spot pricing lower cost: a **reservation** commits to one or th
 - **Service Trust Portal:** Microsoft's hub for compliance reports, audit documents, and trust information.
 - **Azure Blueprints** helps set up governed environments (note it is being replaced by template specs and deployment stacks, but you may still see it).
 
-Policy and locks work together: policy enforces what resources may look like, locks protect what already exists.
+Policy and locks complete each other: a policy decides what resources may look like, and a lock protects what already exists.
 
 ## Managing and deploying resources
 
@@ -34,7 +34,7 @@ Policy and locks work together: policy enforces what resources may look like, lo
 - **Azure Arc:** extend Azure management and governance to servers, Kubernetes, and services running on-premises, at the edge, or in other clouds.
 - **ARM templates and Bicep:** infrastructure as code, declaring what you want in a file so deployments are repeatable and consistent.
 
-Portal for learning and one off tasks, command line and code for repeatable automation at scale.
+Use the portal to learn and for one off tasks, and the command line and code for what repeats and grows.
 
 ## Monitoring
 
@@ -45,13 +45,13 @@ Portal for learning and one off tasks, command line and code for repeatable auto
   - **Azure Monitor Alerts:** notify or act when a condition is met.
   - **Application Insights:** monitor the performance and behavior of your applications.
 
-Quick contrast: **Advisor** recommends improvements, **Service Health** tells you if Azure itself has a problem, **Azure Monitor** collects and analyzes your telemetry.
+In short: **Advisor** recommends improvements, **Service Health** tells you if Azure itself has a problem, **Azure Monitor** collects and analyzes your telemetry.
 
-## Why infrastructure as code helps
+## What infrastructure as code gives you
 
 Declaring your resources in an ARM template or a Bicep file makes deployments **repeatable**, so you get the same result every time, **consistent** across environments like test and production, and **reviewable and version controlled** like any other code. You describe the desired state, and Azure Resource Manager makes it real.
 
-## Domain 3 quick recap
+## Domain 3 in short
 
 - Cost depends on type, size, region, and egress. Estimate with the Pricing and TCO calculators, control with Cost Management, budgets, and tags.
 - Azure Policy enforces rules and reports compliance, resource locks prevent change or deletion.

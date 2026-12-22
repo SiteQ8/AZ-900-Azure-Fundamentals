@@ -1,4 +1,4 @@
-> **Domain 2 of 3, and the largest at 35 to 40 percent.** It is broad: architecture, compute, networking, storage, and identity. Focus on "which service would you use when," not just names.
+> The second of three domains, and the largest at 35 to 40%. It covers architecture, compute, networking, storage and identity. Keep asking which service you would use, and when. Knowing the names is not enough.
 
 ## Core architectural components
 
@@ -8,7 +8,7 @@
 - **Availability zones** are physically separate datacenters within a single region, each with independent power, cooling, and networking. Spreading resources across zones protects an app from a datacenter failure.
 - **Sovereign regions** are isolated instances of Azure (for example, Azure Government or Azure China) for specific compliance needs.
 
-### Management hierarchy (top to bottom)
+### Management hierarchy, from top to bottom
 1. **Management groups:** containers to organize multiple subscriptions and apply governance (like policy) across them.
 2. **Subscriptions:** a billing and access boundary that holds resources. Costs are reported and limits are applied per subscription.
 3. **Resource groups:** logical containers that hold related resources for an application. A resource lives in exactly one resource group, and deleting the group deletes everything in it.
@@ -27,7 +27,7 @@
 - **Azure Functions:** serverless, event driven code that runs on demand, and you pay only while it runs.
 - **Azure Virtual Desktop:** a full desktop and app virtualization service running in Azure, delivered to any device.
 
-Rule of thumb: **VM** for full control, **App Service** for web apps, **Containers** to package and scale, **Functions** for small event driven tasks.
+A quick rule: **VM** for full control, **App Service** for web apps, **containers** to package and scale, **Functions** for small event driven tasks.
 
 ### What a virtual machine needs
 
@@ -49,11 +49,12 @@ When you create a VM, Azure also creates or attaches the resources it depends on
 - **Public and private endpoints:** a public endpoint is reachable over the internet, while a **private endpoint** gives a service a private IP address inside your virtual network so its traffic stays on the Azure backbone and never touches the public internet.
 - **Load balancing** distributes traffic across resources for availability and performance.
 
-VPN Gateway goes over the internet and is encrypted, ExpressRoute is a private line that does not. That contrast is a common exam point.
+The difference comes up often in the exam: VPN Gateway is encrypted and goes over the internet, and ExpressRoute is a private line that does not.
 
 ## Storage services
 
 Everything lives in a **storage account**. The main data services are:
+
 - **Blob storage:** massive amounts of unstructured data such as images, video, backups, and logs.
 - **Azure Files:** fully managed file shares you can mount like a network drive.
 - **Queue storage:** messages between application components.
@@ -64,7 +65,7 @@ Everything lives in a **storage account**. The main data services are:
 
 Most data lives in a **general purpose v2** account, which supports blobs, files, queues, and tables. Performance comes in two tiers: **Standard** (on hard disks, for most workloads) and **Premium** (on solid state disks, for low latency needs such as busy databases).
 
-### Blob access tiers (by how often you read the data)
+### Blob access tiers, by how often you read the data
 | Tier | Use for | Cost profile |
 |---|---|---|
 | Hot | Frequently accessed data | Higher storage cost, lowest access cost |
@@ -72,7 +73,7 @@ Most data lives in a **general purpose v2** account, which supports blobs, files
 | Cold | Rarely accessed, kept 90+ days | Even lower storage, higher access cost |
 | Archive | Rarely accessed, offline, kept 180+ days | Lowest storage, highest access and retrieval time |
 
-### Redundancy (how many copies, and where)
+### Redundancy, how many copies and where
 - **LRS (Locally redundant):** three copies in one datacenter. Cheapest, least resilient.
 - **ZRS (Zone redundant):** copies across availability zones in one region.
 - **GRS (Geo redundant):** LRS in your region plus a copy in the paired region.
@@ -93,7 +94,7 @@ Most data lives in a **general purpose v2** account, which supports blobs, files
 - **Multi factor authentication (MFA):** require more than one proof of identity, such as a password plus a code on your phone.
 - **Passwordless authentication:** sign in without a password using something you have and something you are, such as Windows Hello, the Microsoft Authenticator app, or a security key. It is both more secure and more convenient than a password.
 - **Conditional Access:** apply sign in rules based on signals like user, location, device, and risk (for example, require MFA from outside the office).
-- **Microsoft Entra ID vs Active Directory Domain Services (AD DS):** Entra ID is cloud based and built for web and modern apps, AD DS is the traditional on-premises directory. They are not the same, and are often connected in a hybrid setup.
+- **Microsoft Entra ID and Active Directory Domain Services (AD DS):** Entra ID is a cloud service built for web and modern apps, and AD DS is the traditional on-premises directory. They are two different services, often connected in a hybrid setup.
 - **Microsoft Entra Domain Services:** managed domain services in Azure (such as domain join and group policy) without you having to build and patch your own domain controllers.
 - **External identities:** let guests and partners (B2B) or customers (B2C) sign in.
 
@@ -105,7 +106,7 @@ RBAC grants the **least privilege** each person needs by assigning **roles** at 
 - **Defense in depth:** layer protections (identity, network, compute, application, data) so if one fails the next holds.
 - **Microsoft Defender for Cloud:** monitors your security posture, gives a secure score, and protects workloads across Azure, on-premises, and other clouds.
 
-## Domain 2 quick recap
+## Domain 2 in short
 
 - Hierarchy: management groups hold subscriptions, which hold resource groups, which hold resources, all through Azure Resource Manager.
 - Regions group datacenters, availability zones protect within a region, region pairs protect across regions.

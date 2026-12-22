@@ -1,13 +1,13 @@
-> Everything you need to walk in confident. Read this once before the exam.
+> Read this page once before the exam.
 
-## Know the exam shape
+## The shape of the exam
 
 - Three domains: Cloud Concepts (25 to 30%), Architecture and Services (35 to 40%), Management and Governance (30 to 35%).
 - About 45 minutes, roughly 40 to 60 questions, and a passing score of 700 out of 1000.
-- No hands on labs, and no prerequisites. It tests understanding, not administration.
-- The score is scaled, so treat every domain as important, because a weak domain can sink an otherwise strong attempt.
+- No hands on labs, and no prerequisites. It tests what you understand, and not how you administer Azure.
+- The score is scaled, so treat every domain as important, because one weak domain can cost you a good attempt.
 
-## Question formats you will see
+## Kinds of question
 
 - **Single answer multiple choice:** pick the one correct option.
 - **Multiple response:** pick every correct option, and the question tells you how many to choose.
@@ -17,34 +17,34 @@
 
 There is no penalty for a wrong answer, so never leave a question blank.
 
-## Manage your time
+## Your time
 
 - You have about a minute per question, so do not get stuck on any single one.
 - Answer what you know first, mark the hard ones for review, and come back at the end.
-- On a long question, read the final sentence first, because it usually asks the actual thing.
+- On a long question, read the final sentence first, because it usually holds the question itself.
 
-## Read questions the smart way
+## How to read a question
 
-- Hunt for the keywords that decide the answer: "least cost", "most secure", "highly available", "with the least administrative effort", "private", "over the internet".
+- Look for the words that decide the answer: "least cost", "most secure", "highly available", "with the least administrative effort", "private", "over the internet".
 - Be careful with absolutes like "always", "never", and "only", as they are often the wrong choice.
 - Eliminate the obviously wrong options first, then choose between what remains.
-- Ask "which service fits this use case", not "which name have I heard before".
+- Ask which service fits the case, and do not pick a name because you have heard it before.
 
-## Traps that catch people, know the difference
+## What people mix up
 
-- **VPN Gateway vs ExpressRoute:** VPN is encrypted over the public internet, ExpressRoute is a private dedicated line that is not.
-- **Advisor vs Service Health vs Monitor:** Advisor recommends improvements, Service Health reports the status of Azure, Monitor collects and analyzes your telemetry.
-- **Policy vs locks vs RBAC:** Policy enforces rules on resources, locks stop change or deletion, RBAC controls who can do what.
-- **Availability zone vs region pair vs availability set:** a zone protects within a region, a region pair protects across regions, an availability set protects within a datacenter.
+- **VPN Gateway and ExpressRoute:** VPN is encrypted over the public internet, ExpressRoute is a private dedicated line that is not.
+- **Advisor, Service Health and Monitor:** Advisor recommends improvements, Service Health reports the status of Azure, Monitor collects and analyzes your telemetry.
+- **Policy, locks and RBAC:** Policy enforces rules on resources, locks stop change or deletion, RBAC controls who can do what.
+- **Availability zone, region pair and availability set:** a zone protects within a region, a region pair protects across regions, an availability set protects within a datacenter.
 - **Hot, Cool, Cold, Archive:** storage cost falls and access cost rises as you move down.
 - **LRS to GZRS:** resilience and cost rise as you add zones and then a paired region.
-- **Authentication vs authorization:** who you are, versus what you are allowed to do.
-- **CapEx vs OpEx:** an upfront physical purchase, versus an ongoing consumption based cost.
-- **Management group vs subscription vs resource group:** governance across many subscriptions, a billing and access boundary, and a container for related resources.
+- **Authentication and authorization:** the first proves who you are, the second decides what you are allowed to do.
+- **CapEx and OpEx:** the first is an upfront purchase of assets, the second an ongoing cost based on what you use.
+- **Management group, subscription and resource group:** the first governs many subscriptions, the second is a billing and access boundary, the third a container for related resources.
 
 ## The day before, and the day of
 
-- Skim the cheat sheet, take one more pass through the practice quiz, and then stop early, because sleep beats cramming.
+- Skim the cheat sheet, take one more pass through the practice quiz, and then stop early, because sleep is worth more than cramming.
 - If you test online, check your room, your ID, and your connection ahead of time. If you go to a center, arrive early.
 - Read calmly, trust your preparation, and use the review flag instead of second guessing every answer.
 

@@ -1,4 +1,4 @@
-> The acronyms and terms that show up most on AZ-900, in plain language.
+> The terms and acronyms that come up most in AZ-900, in plain words.
 
 - **IaaS (Infrastructure as a Service):** rent raw infrastructure like virtual machines and manage the OS yourself.
 - **PaaS (Platform as a Service):** a managed platform to build and run apps without managing servers.

@@ -1,4 +1,4 @@
-> The AZ-900 exam has **no hands on labs**, but doing a few builds the intuition that makes the concepts stick. All of these fit inside the free account, and you delete resources at the end so you are not charged.
+> The AZ-900 exam has no hands on labs, but doing a few makes the ideas easier to remember. All of these fit inside the free account, and you delete the resources at the end so that you are not charged.
 
 ## Before you start: create a free Azure account
 1. Go to the Azure free account page and sign up with a Microsoft account.
@@ -19,8 +19,8 @@
 
 ## Lab 3: Create and delete a virtual machine
 1. Create a small **Virtual Machine** (the smallest size) in the same resource group.
-2. Look at the options you are asked for: region, size, disk, networking. This is IaaS responsibility in action.
-3. **Delete the VM and its disk** right away so it does not run up cost. Better yet, delete the whole resource group when the lab is done.
+2. Look at the options you are asked for: region, size, disk, networking. This is what responsibility means in IaaS.
+3. **Delete the VM and its disk** right away so it does not run up cost. Better still, delete the whole resource group when you finish the lab.
 
 ## Lab 4: Estimate cost
 1. Open the **Pricing Calculator** and add a virtual machine and a storage account, then change the region and size to see cost move.
@@ -43,5 +43,5 @@
 ## Clean up
 Delete the resource group `rg-az900-lab`. Deleting the group deletes everything inside it, so you return to zero cost.
 
-## Finish with the official practice assessment
+## Then the official practice assessment
 Take Microsoft's free AZ-900 practice assessment (linked in Resources) until you score comfortably above the pass mark.
