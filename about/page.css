@@ -100,6 +100,7 @@ bdi,[dir=ltr]{unicode-bidi:isolate}
 .tab th:last-child,.tab td:last-child{padding-inline-end:0}
 .tab thead th{font-weight:500;color:var(--soft);font-size:15px;border-bottom-color:color-mix(in srgb,var(--ink) 55%,transparent)}
 .tab tbody th{font-weight:600}
+.tab th,.tab td{text-wrap:pretty}
 .tab caption{text-align:start;font-weight:600;padding-bottom:10px}
 .bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
 .state{white-space:nowrap}
@@ -108,6 +109,8 @@ bdi,[dir=ltr]{unicode-bidi:isolate}
 /* a command to copy, and what a terminal says */
 .cmd{position:relative;margin-block:16px 0;background:var(--panel);color:var(--on);direction:ltr;text-align:left}
 .cmd pre,.term pre{padding:16px 20px;overflow-x:auto;font-size:clamp(13.5px,1.15vw,16px);line-height:1.65;tab-size:4}
+.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd.src pre{white-space:pre;overflow-wrap:normal}
 .cmd+p,.cmd+.cmd,.term+p{margin-top:16px}
 .cmd button{min-width:44px;min-height:36px;padding:0 12px;background:var(--panel);color:var(--on);border:1px solid color-mix(in srgb,var(--on) 40%,transparent);font:500 14px var(--text);cursor:pointer}
 .cmd button:hover{border-color:var(--on)}
@@ -124,6 +127,7 @@ bdi,[dir=ltr]{unicode-bidi:isolate}
 .lines>li:last-child{border-bottom:1px solid var(--line)}
 .lines code,.lines pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(13.5px,1.1vw,15.5px);line-height:1.6}
 [dir=rtl] .lines>li>:first-child{order:2}
+[dir=rtl] .lines>li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .lines p{color:var(--soft);font-size:.96em}
 
 /* two or more parties and what passes between them. n parties take 2n columns, and a party stands on the line between its two */
@@ -188,8 +192,9 @@ dialog.note button{margin-top:20px;min-height:46px;padding:0 22px;border:0;backg
 
 @media (max-width:860px){
   .two,.halves{grid-template-columns:minmax(0,1fr)}
+  .halves{row-gap:clamp(44px,7vw,60px)}
   .two>*,.two>h2,.two>.side{grid-column:1;grid-row:auto}
-  .lines>li{grid-template-columns:minmax(0,1fr)}
+  .lines>li,[dir=rtl] .lines>li{grid-template-columns:minmax(0,1fr)}
   [dir=rtl] .lines>li>:first-child{order:0}
   .foot .wrap{grid-template-columns:minmax(0,1fr)}
   .foot ul{display:flex;flex-wrap:wrap;gap:0 22px}
@@ -217,6 +222,10 @@ dialog.note button{margin-top:20px;min-height:46px;padding:0 22px;border:0;backg
   .anat>span>small{max-width:none;padding:0;font-size:15px;justify-self:end;text-align:end}
   [lang=ar] .anat>span>small{text-align:right}
 }
+/* between a phone and a desk the words of a wide drawing would come out too small, so the drawing for the phone stands there at its own size */
+@media (min-width:641px) and (max-width:960px){:root svg.desk:has(+svg.phone){display:none}:root svg.desk+svg.phone{display:block;max-width:460px}}
+@media (max-width:430px){.bar.long .by{display:none}}
+@media (max-width:389px){.bar .by{display:none}.bar>.wrap{gap:0 10px}.bar nav{gap:0 12px}.bar .go{padding:0 12px}.bar.long>.wrap{font-size:14px}}
 @media print{.bar nav,.film,.cmd button{display:none}html{background:#fff;color:#000}}
 /* == guide == what is asked, how much of it, and one question worked */
 .f-guide .bar{border-bottom:1px solid var(--line)}
