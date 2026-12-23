@@ -12,9 +12,9 @@
 <meta property="og:title" content="AZ-900, Microsoft Azure Fundamentals">
 <meta property="og:description" content="Notes on the three domains of the exam, seven labs and a practice quiz, in English and Arabic.">
 <meta property="og:url" content="{{site}}">
-<meta property="og:image" content="{{site}}about/share.jpg">
+<meta property="og:image" content="{{site}}about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{var d=document.documentElement,t=localStorage.getItem('az900-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('az900-lang')==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('az900-theme');if(t)d.dataset.theme=t;var q=/[?&]lang=(ar|en)/.exec(location.search);if((q?q[1]:localStorage.getItem('az900-lang'))==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="about/guide.css">
 </head>
@@ -22,27 +22,18 @@
 <header class="band"><div class="w">
   <div class="top">
     <span class="home"><img src="about/mark.svg" width="42" height="42" alt=""><b>AZ-900</b></span>
-    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     <button type="button" class="lnk" id="theme" data-dark="Dark" data-light="Light" data-dark-ar="داكن" data-light-ar="فاتح">Dark</button>
     <button type="button" class="lnk" id="lang" lang="ar">العربية</button>
   </div>
   <div class="intro">
-    <div>
-      <h1>[[Study for the <span class="nb">AZ-900</span> exam||استعد لاختبار <span class="nb">AZ-900</span>]]</h1>
-      <p>[[Notes on the three domains of the Microsoft Azure Fundamentals exam, seven labs and a practice quiz, in English and Arabic.||شرح للمحاور الثلاثة في اختبار Microsoft Azure Fundamentals، ومعه سبعة مختبرات واختبار تدريبي، بالعربية والإنجليزية.]]</p>
-      <div class="go">
-        <a class="btn" href="content/01-cloud-concepts.html" data-ar="content/ar/01-cloud-concepts.html">[[Start with cloud concepts||ابدأ بمفاهيم السحابة]]</a>
-        <a class="lnk" href="content/quiz.html" data-ar="content/ar/quiz.html">[[Take the practice quiz||جرب الاختبار التدريبي]]</a>
-      </div>
+    <h1>[[Study for the <span class="nb">AZ-900</span> exam||استعد لاختبار <span class="nb">AZ-900</span>]]</h1>
+    <p>[[Three parts to read, seven labs to do and a quiz to take.||ثلاثة محاور تقرؤها وسبعة مختبرات تطبقها ثم اختبار تجرب نفسك فيه.]]</p>
+    <div class="go">
+      <a class="btn" href="content/01-cloud-concepts.html" data-ar="content/ar/01-cloud-concepts.html">[[Start with cloud concepts||ابدأ بمفاهيم السحابة]]</a>
+      <a class="lnk" href="content/quiz.html" data-ar="content/ar/quiz.html">[[Take the practice quiz||جرب الاختبار التدريبي]]</a>
     </div>
-    <dl class="facts">
-      <div><dt>[[Pass mark||درجة النجاح]]</dt><dd>[[700 of 1000||700 من 1000]]</dd></div>
-      <div><dt>[[Time||المدة]]</dt><dd>[[45 minutes||45 دقيقة]]</dd></div>
-      <div><dt>[[Questions||الأسئلة]]</dt><dd>[[usually 40 to 60||من 40 إلى 60 في العادة]]</dd></div>
-      <div><dt>[[Fee||الرسوم]]</dt><dd>[[99 USD in the United States||99 دولارا في الولايات المتحدة]]</dd></div>
-      <div><dt>[[Prerequisites||الشروط المسبقة]]</dt><dd>[[none||لا شيء]]</dd></div>
-    </dl>
   </div>
 </div></header>
 
@@ -73,6 +64,18 @@
     </dl>
   </section>
 
+  <div class="two">
+  <section id="exam">
+    <div class="lead-in"><h2>[[The exam||الاختبار]]</h2></div>
+    <dl class="facts">
+      <div><dt>[[Pass mark||درجة النجاح]]</dt><dd>[[700 of 1000||700 من 1000]]</dd></div>
+      <div><dt>[[Time||المدة]]</dt><dd>[[45 minutes||45 دقيقة]]</dd></div>
+      <div><dt>[[Questions||الأسئلة]]</dt><dd>[[usually 40 to 60||من 40 إلى 60 في العادة]]</dd></div>
+      <div><dt>[[Fee||الرسوم]]</dt><dd>[[99 USD in the United States||99 دولارا في الولايات المتحدة]]</dd></div>
+      <div><dt>[[Prerequisites||الشروط المسبقة]]</dt><dd>[[none||لا شيء]]</dd></div>
+    </dl>
+  </section>
+
   <section id="day">
     <div class="lead-in"><h2>[[The day of the course||يوم الدورة]]</h2>
     <p>[[This site was prepared for a one-day course on 3 September 2026, and this was its plan.||كتبت مادة هذا الموقع لدورة من يوم واحد في 3 سبتمبر 2026، وهذا جدولها.]]</p></div>
@@ -80,12 +83,13 @@
 {{agenda}}
     </table>
   </section>
+  </div>
 </main>
 
 <footer class="foot"><div class="w">
   <p>[[Study material by Ali AlEnezi. Microsoft, Azure and AZ-900 are trademarks of Microsoft. Check the official exam page before you book.||مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت، وراجع صفحة الاختبار الرسمية قبل أن تحجز.]]</p>
   <nav>
-    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <a href="https://learn.microsoft.com/credentials/certifications/exams/az-900/" rel="noopener">[[The official exam page||صفحة الاختبار الرسمية]]</a>
     <a href="https://github.com/SiteQ8/AZ-900-Azure-Fundamentals">[[The source on GitHub||الشيفرة على GitHub]]</a>
   </nav>

@@ -66,11 +66,11 @@ AGENDA = [
 WORDS = {
     "en": {"dir": "ltr", "other": "ar", "otherName": "العربية", "quiz": "Quiz", "sheet": "Cheat sheet",
            "dark": "Dark", "light": "Light", "toc": "On this page", "turn": "Other pages", "all": "All pages",
-           "about": "About", "aboutLang": "", "weight": "{} to {}% of the exam", "prev": "Previous:", "next": "Next:",
+           "about": "How it works", "aboutLang": "", "weight": "{} to {}% of the exam", "prev": "Previous:", "next": "Next:",
            "foot": "Study material by Ali AlEnezi. Microsoft, Azure and AZ-900 are trademarks of Microsoft."},
     "ar": {"dir": "rtl", "other": "en", "otherName": "English", "quiz": "الاختبار التدريبي", "sheet": "الورقة السريعة",
            "dark": "داكن", "light": "فاتح", "toc": "في هذه الصفحة", "turn": "صفحات أخرى", "all": "كل الصفحات",
-           "about": "عن الموقع", "aboutLang": "ar/", "weight": "من {} إلى {}% من الاختبار", "prev": "السابقة:", "next": "التالية:",
+           "about": "كيف يعمل", "aboutLang": "ar/", "weight": "من {} إلى {}% من الاختبار", "prev": "السابقة:", "next": "التالية:",
            "foot": "مادة دراسية من إعداد علي العنزي، وMicrosoft وAzure وAZ-900 علامات تجارية لشركة مايكروسوفت."},
 }
 
